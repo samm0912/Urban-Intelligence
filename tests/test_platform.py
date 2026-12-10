@@ -119,3 +119,11 @@ def test_api_endpoints_and_pdf_export(client):
     assert pdf_resp.status_code == 200
     assert pdf_resp.mimetype == "application/pdf"
     assert len(pdf_resp.data) > 1000
+
+
+def test_vercel_entrypoint_import():
+    from api.index import app as vercel_app
+    with vercel_app.test_client() as vc:
+        resp = vc.get("/api/health")
+        assert resp.status_code == 200
+        assert resp.get_json()["status"] == "ok"

@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.git/
+.env
+.env.*
+tests/
+notebooks/
+data/raw/
+data/cache/
+data/processed/*.csv
+static/reports/*.pdf
+*.log

@@ -6,29 +6,35 @@ from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
-os.environ.setdefault("MPLCONFIGDIR", str(BASE_DIR / "data" / "cache" / "mpl"))
+IS_VERCEL = bool(os.getenv("VERCEL") or os.getenv("VERCEL_ENV"))
 
 DATA_DIR = BASE_DIR / "data"
 RAW_DATA_DIR = DATA_DIR / "raw"
 PROCESSED_DATA_DIR = DATA_DIR / "processed"
 EXTERNAL_DATA_DIR = DATA_DIR / "external"
 DEMO_DATA_DIR = DATA_DIR / "demo"
-CACHE_DIR = DATA_DIR / "cache"
+CACHE_DIR = Path("/tmp/urban_cache") if IS_VERCEL else (DATA_DIR / "cache")
 
 MODELS_DIR = BASE_DIR / "models"
 ARTIFACTS_DIR = MODELS_DIR / "artifacts"
-REPORTS_DIR = BASE_DIR / "static" / "reports"
+REPORTS_DIR = Path("/tmp/urban_reports") if IS_VERCEL else (BASE_DIR / "static" / "reports")
 
-for _dir in [
-    RAW_DATA_DIR,
-    PROCESSED_DATA_DIR,
-    EXTERNAL_DATA_DIR,
-    DEMO_DATA_DIR,
-    CACHE_DIR,
-    ARTIFACTS_DIR,
-    REPORTS_DIR,
-]:
-    _dir.mkdir(parents=True, exist_ok=True)
+os.environ.setdefault("MPLCONFIGDIR", str(CACHE_DIR / "mpl"))
+
+if IS_VERCEL:
+    for _dir in [CACHE_DIR, REPORTS_DIR]:
+        _dir.mkdir(parents=True, exist_ok=True)
+else:
+    for _dir in [
+        RAW_DATA_DIR,
+        PROCESSED_DATA_DIR,
+        EXTERNAL_DATA_DIR,
+        DEMO_DATA_DIR,
+        CACHE_DIR,
+        ARTIFACTS_DIR,
+        REPORTS_DIR,
+    ]:
+        _dir.mkdir(parents=True, exist_ok=True)
 
 
 class Config:

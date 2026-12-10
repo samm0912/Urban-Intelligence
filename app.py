@@ -1,5 +1,6 @@
 """Urban Intelligence - AI-Powered City Brain Flask Application Entry Point."""
 
+from pathlib import Path
 from flask import Flask, jsonify
 from config import Config
 from routes.pages import pages_bp
@@ -7,9 +8,15 @@ from routes.api_core import api_core_bp
 from routes.api_domains import api_domains_bp
 from routes.api_intelligence import api_intel_bp
 
+_BASE_DIR = Path(__file__).resolve().parent
+
 
 def create_app() -> Flask:
-    app = Flask(__name__)
+    app = Flask(
+        __name__,
+        template_folder=str(_BASE_DIR / "templates"),
+        static_folder=str(_BASE_DIR / "static"),
+    )
     app.config.from_object(Config)
 
     app.register_blueprint(pages_bp)
