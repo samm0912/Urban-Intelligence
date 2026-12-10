@@ -58,18 +58,18 @@ async function loadCompare() {
 
   document.getElementById('cmpTable').innerHTML = `
     <table>
-      <thead><tr><th>City</th><th>Brain Score</th><th>Mean PM2.5</th><th>Mean AQI</th><th>2025 Pop (M)</th><th>Growth '11–'25</th><th>Hospital</th><th>Transit</th><th>Peak Traffic</th><th>Water (MLD)</th><th>Power (MW)</th></tr></thead>
+      <thead><tr><th>City</th><th>Mean PM2.5</th><th>Mean AQI</th><th>2025 Pop (M)</th><th>Growth '11–'25</th><th>Hospital</th><th>Parks</th><th>Transit</th><th>Peak Traffic</th><th>Water (MLD)</th><th>Power (MW)</th></tr></thead>
       <tbody>
         ${cs.map(c => {
           const d = c.indicators;
           return `<tr>
             <td><strong>${c.city_name}</strong></td>
-            <td class="mono" style="color:var(--accent-cyan)">${c.brain_indices.overall_city_intelligence_score}</td>
             <td class="mono">${d.mean_pm25_ug_m3}</td>
-            <td class="mono">${d.mean_indian_aqi}</td>
+            <td class="mono" style="color:var(--accent-cyan)">${d.mean_indian_aqi}</td>
             <td class="mono">${d.population_2025_millions}M</td>
             <td class="mono">+${d.pop_growth_2011_2025_pct}%</td>
             <td class="mono">${d.hospital_access_score}</td>
+            <td class="mono">${d.park_access_score}</td>
             <td class="mono">${d.transit_access_score}</td>
             <td class="mono">${d.mean_peak_traffic_vol}</td>
             <td class="mono">${d.mean_water_demand_mld}</td>

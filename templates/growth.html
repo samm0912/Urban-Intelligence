@@ -1,27 +1,29 @@
 {% extends "base.html" %}
-{% block page_title %}Population &amp; Urban Expansion Intelligence{% endblock %}
+{% block page_title %}Population &amp; Urban Growth{% endblock %}
 
 {% block content %}
 <div class="provenance-bar">
   <div>
-    <span class="badge badge-real">REAL SERIES: Census of India + UN WUP + World Bank API</span>
-    <span style="margin-left:8px;">Strict geographic rule: Agglomeration / City level ONLY. Ward-level population is never fabricated from city totals.</span>
+    <span class="badge badge-real">Census of India + UN WUP + World Bank</span>
+    <span style="margin-left:8px;">City / Urban Agglomeration level ONLY (ward-level population is never extrapolated from city totals).</span>
   </div>
 </div>
 
+<div class="kpi-grid" id="growthKpis"></div>
+
 <div class="grid-2">
   <div class="card">
-    <div class="card-header"><div class="card-title">City Population Growth Trajectory (1991–2025)</div></div>
+    <div class="card-header"><div class="card-title">Population Growth &amp; 2035 Projection</div></div>
     <div id="popTrendChart" class="chart-box"></div>
   </div>
   <div class="card">
-    <div class="card-header"><div class="card-title">Built-Up Expansion &amp; Density Dynamics</div></div>
+    <div class="card-header"><div class="card-title">Built-Up Expansion &amp; Water Demand Norm</div></div>
     <div id="builtupChart" class="chart-box"></div>
   </div>
 </div>
 
 <div class="card">
-  <div class="card-header"><div class="card-title">Cross-Metro Urban Scale Comparison (2025 Anchors)</div></div>
+  <div class="card-header"><div class="card-title">Cross-Metro Urban Scale Comparison (2025)</div></div>
   <div id="metroScaleChart" class="chart-box"></div>
 </div>
 {% endblock %}
@@ -31,23 +33,52 @@
 const cityId = UI.getCity();
 
 async function loadGrowth() {
-  const data = await UI.apiGet(`/api/growth/analytics?city=${cityId}`);
-  const s = data.series;
-  Plotly.newPlot('popTrendChart', [{
-    x: s.map(r => r.year), y: s.map(r => r.population / 1e6), type: 'scatter', mode: 'lines+markers',
-    fill: 'tozeroy', fillcolor: 'rgba(34,211,238,0.12)', line: { color: '#22d3ee', width: 2.5 }, name: 'Population (Millions)'
-  }], UI.plotlyLayout('Agglomeration Population Trajectory', { yaxis: { title: 'Population (Millions)' } }), UI.plotlyConfig);
+  try {
+    const data = await UI.apiGet(`/api/growth/analytics?city=${cityId}`);
+    const s = data.series || [];
+    const proj = data.ml_projections || [];
+    const latest = s[s.length - 1] || {};
+    const p2030 = proj.find(p => p.year === 2030) || {};
+    const p2035 = proj.find(p => p.year === 2035) || {};
 
-  Plotly.newPlot('builtupChart', [
-    { x: s.map(r => r.year), y: s.map(r => r.built_up_area_km2), name: 'Built-Up Area (km2)', type: 'bar', marker: { color: '#3b82f6' } },
-    { x: s.map(r => r.year), y: s.map(r => r.cpheeo_norm_water_mld / 5), name: 'CPHEEO Water Norm (/5 MLD)', type: 'scatter', line: { color: '#14b8a6', width: 2.2 } }
-  ], UI.plotlyLayout('Built-Up Expansion & Infrastructure Demand Norm', { yaxis: { title: 'km2 / Scaled MLD' } }), UI.plotlyConfig);
+    document.getElementById('growthKpis').innerHTML = [
+      ['2025 Population', `${((latest.population || 0) / 1e6).toFixed(2)}M`, `Density: ${Math.round(latest.population_density_per_km2 || 0).toLocaleString()} / km²`],
+      ['2025 Built-Up Area', `${latest.built_up_area_km2 || 0} km²`, `${((latest.built_up_share || 0) * 100).toFixed(1)}% of city boundary`],
+      ['2030 Projected Pop', `${((p2030.projected_population || 0) / 1e6).toFixed(2)}M`, `Built-up ~${p2030.projected_built_up_km2 || 0} km²`],
+      ['2035 Projected Pop', `${((p2035.projected_population || 0) / 1e6).toFixed(2)}M`, `CPHEEO Water Norm: ${p2035.cpheeo_water_norm_mld || 0} MLD`]
+    ].map(([lbl, val, foot]) => `
+      <div class="kpi-card">
+        <div class="kpi-label">${lbl}</div>
+        <div class="kpi-value">${val}</div>
+        <div class="kpi-foot">${foot}</div>
+      </div>
+    `).join('');
 
-  const c25 = data.city_comparison_2025;
-  Plotly.newPlot('metroScaleChart', [
-    { x: c25.map(r => r.city_name), y: c25.map(r => r.population / 1e6), name: 'Population (M)', type: 'bar', marker: { color: '#22d3ee' } },
-    { x: c25.map(r => r.city_name), y: c25.map(r => r.population_density_per_km2 / 1000), name: 'Density (k/km2)', type: 'bar', marker: { color: '#8b5cf6' } }
-  ], UI.plotlyLayout('Indian Metro Scale & Density (2025)', { barmode: 'group' }), UI.plotlyConfig);
+    Plotly.newPlot('popTrendChart', [
+      {
+        x: s.map(r => r.year), y: s.map(r => r.population / 1e6), type: 'scatter', mode: 'lines+markers',
+        fill: 'tozeroy', fillcolor: 'rgba(34,211,238,0.12)', line: { color: '#22d3ee', width: 2.5 }, name: 'Historical / Anchor (M)'
+      },
+      {
+        x: [latest.year, ...proj.map(p => p.year)],
+        y: [latest.population / 1e6, ...proj.map(p => p.projected_population / 1e6)],
+        type: 'scatter', mode: 'lines+markers', line: { color: '#10b981', width: 2.5, dash: 'dash' }, name: 'Projected (M)'
+      }
+    ], UI.plotlyLayout('Agglomeration Population Trajectory (1991–2035)', { yaxis: { title: 'Population (Millions)' } }), UI.plotlyConfig);
+
+    Plotly.newPlot('builtupChart', [
+      { x: s.map(r => r.year), y: s.map(r => r.built_up_area_km2), name: 'Built-Up Area (km²)', type: 'bar', marker: { color: '#3b82f6' } },
+      { x: s.map(r => r.year), y: s.map(r => r.cpheeo_norm_water_mld / 5), name: 'Water Norm (/5 MLD)', type: 'scatter', line: { color: '#14b8a6', width: 2.2 } }
+    ], UI.plotlyLayout('Built-Up Expansion & Infrastructure Demand Norm', { yaxis: { title: 'km² / Scaled MLD' } }), UI.plotlyConfig);
+
+    const c25 = data.city_comparison_2025 || [];
+    Plotly.newPlot('metroScaleChart', [
+      { x: c25.map(r => r.city_name), y: c25.map(r => r.population / 1e6), name: 'Population (M)', type: 'bar', marker: { color: '#22d3ee' } },
+      { x: c25.map(r => r.city_name), y: c25.map(r => r.population_density_per_km2 / 1000), name: 'Density (k/km²)', type: 'bar', marker: { color: '#8b5cf6' } }
+    ], UI.plotlyLayout('Indian Metro Scale & Density (2025)', { barmode: 'group' }), UI.plotlyConfig);
+  } catch (err) {
+    document.getElementById('growthKpis').innerHTML = `<div class="card">Error loading growth analytics: ${err.message}</div>`;
+  }
 }
 loadGrowth();
 </script>

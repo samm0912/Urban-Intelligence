@@ -109,7 +109,10 @@ def test_api_endpoints_and_pdf_export(client):
     assert client.get("/api/safety/analytics?city=mumbai").status_code == 200
     assert client.get("/api/water/analytics?city=pune").status_code == 200
     assert client.get("/api/energy/analytics?city=hyderabad").status_code == 200
-    assert client.get("/api/growth/analytics?city=chennai").status_code == 200
+    growth_resp = client.get("/api/growth/analytics?city=chennai")
+    assert growth_resp.status_code == 200
+    assert "NaN" not in growth_resp.get_data(as_text=True)
+    assert len(growth_resp.get_json()["ml_projections"]) == 3
     assert client.get("/api/accessibility/analytics?city=bengaluru").status_code == 200
     assert client.get("/api/digital-twin?city=bengaluru").status_code == 200
     assert client.get("/api/models/registry").status_code == 200

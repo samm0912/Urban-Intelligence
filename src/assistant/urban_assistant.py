@@ -41,11 +41,10 @@ def answer_urban_query(query: str, city_id: str = "bengaluru") -> dict[str, Any]
         c1, c2 = comp["cities"][0], comp["cities"][1]
         text = (
             f"**Cross-City Comparison ({c1['city_name']} vs {c2['city_name']})**\n\n"
-            f"- **City Intelligence Score:** {c1['city_name']} = {c1['brain_indices']['overall_city_intelligence_score']}/100 vs "
-            f"{c2['city_name']} = {c2['brain_indices']['overall_city_intelligence_score']}/100\n"
             f"- **Mean Indian AQI (Open-Meteo CAMS ~11 km grid):** {c1['city_name']} = {c1['indicators']['mean_indian_aqi']} (PM2.5: {c1['indicators']['mean_pm25_ug_m3']} ug/m3) vs "
             f"{c2['city_name']} = {c2['indicators']['mean_indian_aqi']} (PM2.5: {c2['indicators']['mean_pm25_ug_m3']} ug/m3)\n"
-            f"- **Hospital Accessibility (OSM 0-100):** {c1['city_name']} = {c1['indicators']['hospital_access_score']} vs {c2['city_name']} = {c2['indicators']['hospital_access_score']}\n"
+            f"- **2025 Agglomeration Population:** {c1['city_name']} = {c1['indicators']['population_2025_millions']}M vs {c2['city_name']} = {c2['indicators']['population_2025_millions']}M\n"
+            f"- **Hospital Accessibility (0-100):** {c1['city_name']} = {c1['indicators']['hospital_access_score']} vs {c2['city_name']} = {c2['indicators']['hospital_access_score']}\n"
             f"- **Peak Traffic Volume (Benchmark):** {c1['city_name']} = {c1['indicators']['mean_peak_traffic_vol']} veh/hr vs {c2['city_name']} = {c2['indicators']['mean_peak_traffic_vol']} veh/hr\n"
             f"- **Mean Water Demand (Benchmark):** {c1['city_name']} = {c1['indicators']['mean_water_demand_mld']} MLD vs {c2['city_name']} = {c2['indicators']['mean_water_demand_mld']} MLD\n\n"
             f"*All indicators verified on matching definitions, units, and observation windows.*"
@@ -179,17 +178,17 @@ def answer_urban_query(query: str, city_id: str = "bengaluru") -> dict[str, Any]
             "data_points": [],
         }
 
-    # 7. Default: Main urban problems & City Brain overview
+    # 7. Default: Main urban problems & City diagnostic overview
     brain = compute_city_brain_scores(target_city)
     radar = generate_risk_radar_and_recommendations(target_city)
-    idx = brain["indices"]
+    rm = brain["raw_metrics"]
     top_alerts = radar["risk_alerts"][:3]
     alerts_md = "\n".join(f"- **[{a['severity']}] {a['title']}** — {a['trigger']}" for a in top_alerts)
     text = (
-        f"**City Brain Overview & Top Urban Challenges for {city_name}**\n\n"
-        f"- **Overall City Intelligence Score:** **{idx['overall_city_intelligence_score']}/100**\n"
-        f"- **Environmental Health:** {idx['environmental_health_index']}/100 | **Mobility:** {idx['mobility_index']}/100 | "
-        f"**Infrastructure:** {idx['infrastructure_index']}/100 | **Sustainability:** {idx['sustainability_index']}/100\n\n"
+        f"**Urban Diagnostic Summary for {city_name}**\n\n"
+        f"- **Mean Indian AQI:** {rm['mean_recent_indian_aqi']} (PM2.5: {rm['mean_recent_pm25']} ug/m3) | "
+        f"**Peak Traffic V/C:** {rm['mean_peak_vc_ratio']} | **Water Stress Ratio:** {rm['mean_water_stress_ratio']} | "
+        f"**Facility Access:** {rm['mean_osm_accessibility']}/100\n\n"
         f"**Top Active Risk Radar Signals:**\n{alerts_md}"
     )
     return {

@@ -326,6 +326,51 @@ def predict_electricity_demand(
     }
 
 
+def predict_urban_growth(city_id: str, target_year: int = 2030) -> dict:
+    """Forecast city agglomeration population and built-up area for a future year."""
+    gr_df = _load_df(str(PROCESSED_DATA_DIR / "city_urban_growth.parquet"))
+    c_gr = gr_df[gr_df["city_id"] == city_id].sort_values("year")
+    latest = c_gr.iloc[-1]
+    city_enc = _load_artifact("population/city_encoder.joblib")
+    city_code = int(city_enc.transform([city_id])[0])
+
+    # Project macro urban % smoothly (~+0.45%/yr) & GDP per capita (~+5.5%/yr) from latest anchor
+    yrs_ahead = max(0, int(target_year) - int(latest["year"]))
+    urb_pct = float(latest["india_urban_pct"]) + 0.45 * yrs_ahead
+    gdp_pc = float(latest["india_gdp_per_capita_usd"]) * (1.055 ** yrs_ahead)
+
+    row = pd.DataFrame([{
+        "city_code": city_code,
+        "year": int(target_year),
+        "city_area_km2": float(CITIES[city_id]["area_sq_km"]),
+        "india_urban_pct": urb_pct,
+        "india_gdp_per_capita_usd": gdp_pc,
+    }])
+    m_pop = _load_artifact("population/best_population_growth.joblib")
+    m_bu = _load_artifact("population/best_builtup_growth.joblib")
+
+    # Tree models plateau past training max year, so blend ML tree estimate with city CAGR when extrapolating past 2025
+    base_pop_2025 = float(latest["population"])
+    pop_2015 = float(c_gr[c_gr["year"] == 2015]["population"].iloc[0]) if not c_gr[c_gr["year"] == 2015].empty else base_pop_2025 * 0.8
+    cagr = (base_pop_2025 / max(pop_2015, 1.0)) ** (1.0 / 10.0) - 1.0
+    ml_pop = float(m_pop.predict(row)[0])
+    proj_pop = round(max(ml_pop, base_pop_2025 * ((1.0 + cagr) ** yrs_ahead)))
+
+    base_bu_2025 = float(latest["built_up_area_km2"])
+    bu_2015 = float(c_gr[c_gr["year"] == 2015]["built_up_area_km2"].iloc[0]) if not c_gr[c_gr["year"] == 2015].empty else base_bu_2025 * 0.8
+    bu_rate = (base_bu_2025 - bu_2015) / 10.0
+    ml_bu = float(m_bu.predict(row)[0])
+    proj_bu = min(float(CITIES[city_id]["area_sq_km"]) * 0.98, round(max(ml_bu, base_bu_2025 + bu_rate * yrs_ahead), 1))
+
+    return {
+        "year": int(target_year),
+        "projected_population": int(proj_pop),
+        "projected_built_up_km2": proj_bu,
+        "projected_density_per_km2": round(proj_pop / max(float(CITIES[city_id]["area_sq_km"]), 1.0), 1),
+        "cpheeo_water_norm_mld": round(proj_pop * 0.000135, 1),
+    }
+
+
 def forecast_7_days(city_id: str) -> dict:
     """Combine live Open-Meteo 7-day weather forecast with trained ML models for 7-day multi-domain outlook."""
     try:

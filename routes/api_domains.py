@@ -277,15 +277,25 @@ def energy_predict():
 def growth_analytics():
     city_id = _city_arg()
     df = pd.read_parquet(PROCESSED_DATA_DIR / "city_urban_growth.parquet")
-    c_df = df[df["city_id"] == city_id].sort_values("year")
-    all_2025 = df[df["year"] == 2025][["city_id", "city_name", "population", "built_up_area_km2", "population_density_per_km2"]]
+    c_df = df[df["city_id"] == city_id].sort_values("year").copy()
+    # Fill trailing macro NaNs and convert any remaining NaNs to None for strict browser JSON
+    for col in ["india_urban_pct", "india_gdp_per_capita_usd", "india_elec_kwh_per_capita", "india_mean_pm25"]:
+        if col in c_df.columns:
+            c_df[col] = c_df[col].ffill().bfill()
+    c_df = c_df.round(2).replace({np.nan: None})
+    all_2025 = df[df["year"] == 2025][["city_id", "city_name", "population", "built_up_area_km2", "population_density_per_km2"]].round(2).replace({np.nan: None})
+
+    # Add ML-projected 2030 & 2035 city-level estimates from trained population/built-up models
+    from src.prediction.predictor import predict_urban_growth
+    projections = [predict_urban_growth(city_id, yr) for yr in [2026, 2030, 2035]]
 
     return jsonify({
         "city_id": city_id,
         "provenance": "REAL_REFERENCE_SERIES (Census of India + UN WUP + World Bank API)",
         "geo_resolution": "City / Urban Agglomeration level ONLY (never extrapolated to wards)",
-        "series": c_df.round(2).to_dict(orient="records"),
-        "city_comparison_2025": all_2025.round(2).to_dict(orient="records"),
+        "series": c_df.to_dict(orient="records"),
+        "city_comparison_2025": all_2025.to_dict(orient="records"),
+        "ml_projections": projections,
     })
 
 
