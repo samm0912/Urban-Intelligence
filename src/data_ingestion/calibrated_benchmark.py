@@ -13,10 +13,11 @@ import pandas as pd
 
 from config import CITIES, DEMO_DATA_DIR, PROCESSED_DATA_DIR
 
-# Major Indian national & regional holiday dates (2024-2025)
+# Major Indian national & regional holiday dates (2024-2026)
 INDIAN_HOLIDAYS = {
     "2024-01-26", "2024-03-25", "2024-04-11", "2024-08-15", "2024-10-02", "2024-10-31", "2024-11-01", "2024-12-25",
     "2025-01-26", "2025-03-14", "2025-03-31", "2025-08-15", "2025-10-02", "2025-10-20", "2025-10-21", "2025-12-25",
+    "2026-01-26", "2026-03-04", "2026-03-21", "2026-08-15", "2026-10-02", "2026-11-08", "2026-12-25",
 }
 
 ZONE_TRAFFIC_MULTIPLIER = {
@@ -87,7 +88,7 @@ def build_calibrated_benchmarks() -> dict[str, pd.DataFrame]:
 
     # 1. Traffic Zone Hourly Benchmark (2025 full year across 6 cities x 6 zones, sampled 6 representative hours/day = ~78,840 rows)
     # Using 6 key diurnal slots (02:00, 07:00, 09:00, 14:00, 18:00, 21:00) keeps size compact while capturing full rush-hour & off-peak dynamics!
-    wx_2025 = wx_df[wx_df["date"] >= "2024-07-01"].copy()
+    wx_2025 = wx_df[wx_df["date"] >= "2025-01-01"].copy()
     sample_hours = [2, 7, 9, 13, 18, 21]
     traffic_rows = []
 
@@ -294,7 +295,7 @@ def build_calibrated_benchmarks() -> dict[str, pd.DataFrame]:
         else:
             road_records = []
 
-        for idx in range(700):
+        for idx in range(900):
             if road_records:
                 rr = road_records[idx % len(road_records)]
                 r_lat, r_lon = rr.lat, rr.lon

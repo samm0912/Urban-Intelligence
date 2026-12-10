@@ -54,8 +54,11 @@ async function loadAccessibility() {
     { x: zs.map(r => r.zone_name.split(' ')[0]), y: zs.map(r => r.transit_access_score), name: 'Transit', type: 'bar', marker: { color: '#a855f7' } }
   ], UI.plotlyLayout('Facility Accessibility Scores by Zone', { barmode: 'group', yaxis: { title: 'Score (0–100)', range: [0, 105] } }), UI.plotlyConfig);
 
-  const map = L.map('accessMap').setView([{{ selected_city.lat }}, {{ selected_city.lon }}], 11);
-  UI.darkTiles().addTo(map);
+  const map = L.map('accessMap').setView([{{ selected_city.lat }}, {{ selected_city.lon }}], 12);
+  UI.addBaseLayers(map);
+  if (zs.length > 1) {
+    map.fitBounds(L.latLngBounds(zs.map(z => [z.lat, z.lon])), { padding: [25, 25], maxZoom: 12 });
+  }
   zs.forEach(z => {
     const cl = z.accessibility_cluster || '';
     const col = cl.includes('Underserved') ? '#f43f5e' : (cl.includes('Moderate') ? '#f59e0b' : '#10b981');

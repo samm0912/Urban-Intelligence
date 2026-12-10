@@ -423,6 +423,11 @@ select:focus, input:focus, textarea:focus {
   background: #07101f;
 }
 
+/* Crisp dark-mode OpenStreetMap tile styling without API-key watermarks */
+.dark-osm-tiles {
+  filter: invert(93%) hue-rotate(180deg) brightness(94%) contrast(92%) saturate(85%);
+}
+
 /* Forms inside cards */
 .form-grid {
   display: grid;

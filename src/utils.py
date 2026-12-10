@@ -46,8 +46,8 @@ def fetch_json_cached(
                 resp = requests.get(url, params=params, headers=headers, timeout=timeout)
             if resp.status_code in (429, 502, 503, 504):
                 last_exc = RuntimeError(f"HTTP {resp.status_code} from {url}")
-                wait_s = int(resp.headers.get("Retry-After", 3 * (attempt + 1)))
-                time.sleep(min(wait_s, 10))
+                wait_s = int(resp.headers.get("Retry-After", 12 * (attempt + 1)))
+                time.sleep(min(wait_s, 45))
                 continue
             resp.raise_for_status()
             payload = resp.json()

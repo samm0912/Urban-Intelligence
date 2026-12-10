@@ -113,6 +113,19 @@ async function runAqPredict() {
   `;
 }
 
+async function loadRealtimeEnv() {
+  try {
+    const rt = await UI.apiGet(`/api/realtime?city=${cityId}`);
+    if (rt.pm2_5) document.getElementById('inPm25').value = rt.pm2_5;
+    if (rt.pm10) document.getElementById('inPm10').value = rt.pm10;
+    if (rt.no2) document.getElementById('inNo2').value = rt.no2;
+    if (rt.temperature_c !== null && rt.temperature_c !== undefined) document.getElementById('inTemp').value = rt.temperature_c;
+    if (rt.humidity_pct !== null && rt.humidity_pct !== undefined) document.getElementById('inHum').value = rt.humidity_pct;
+    if (rt.wind_kmh !== null && rt.wind_kmh !== undefined) document.getElementById('inWind').value = rt.wind_kmh;
+  } catch (e) {}
+}
+
 loadEnv();
+loadRealtimeEnv();
 </script>
 {% endblock %}

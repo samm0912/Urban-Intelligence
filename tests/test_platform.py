@@ -83,7 +83,7 @@ def test_city_brain_simulator_comparison_and_assistant():
     assert len(cmp_res["cities"]) == 2
 
     rec = recommend_urban_areas("bengaluru", objective="new_hospital")
-    assert len(rec["ranked_zones"]) == 6
+    assert len(rec["ranked_zones"]) == len(CITIES["bengaluru"]["zones"])
     assert rec["ranked_zones"][0]["rank"] == 1
 
     ans = answer_urban_query("Which area has the highest recorded pollution?", city_id="delhi")
@@ -102,6 +102,7 @@ def test_all_html_routes_return_200(client, route):
 
 def test_api_endpoints_and_pdf_export(client):
     assert client.get("/api/health").status_code == 200
+    assert client.get("/api/realtime?city=bengaluru").status_code == 200
     assert client.get("/api/city-brain?city=bengaluru").status_code == 200
     assert client.get("/api/traffic/analytics?city=bengaluru").status_code == 200
     assert client.get("/api/environment/analytics?city=delhi").status_code == 200

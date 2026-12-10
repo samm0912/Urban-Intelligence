@@ -1,289 +1,721 @@
 osm_way_id,city_id,road_name,highway_type,lanes,oneway,lat,lon
-0,bengaluru,Central Business District Arterial #1,trunk,4,True,12.996398,77.587507
-1,bengaluru,Central Business District Arterial #2,primary,4,False,12.960407,77.595877
-2,bengaluru,Central Business District Arterial #3,secondary,2,True,12.947964,77.61168
-3,bengaluru,Central Business District Arterial #4,trunk,6,False,12.989483,77.605769
-4,bengaluru,Central Business District Arterial #5,primary,4,True,12.952805,77.574037
-5,bengaluru,Central Business District Arterial #6,secondary,4,False,12.978075,77.573694
-6,bengaluru,Central Business District Arterial #7,trunk,2,True,12.968436,77.613003
-7,bengaluru,Central Business District Arterial #8,primary,6,False,12.979764,77.577776
-100,bengaluru,Whitefield & Mahadevapura Arterial #1,trunk,4,True,12.963383,77.742851
-101,bengaluru,Whitefield & Mahadevapura Arterial #2,primary,4,False,12.955851,77.751015
-102,bengaluru,Whitefield & Mahadevapura Arterial #3,secondary,2,True,13.010365,77.724538
-103,bengaluru,Whitefield & Mahadevapura Arterial #4,trunk,6,False,12.954467,77.767227
-104,bengaluru,Whitefield & Mahadevapura Arterial #5,primary,4,True,12.969173,77.747048
-105,bengaluru,Whitefield & Mahadevapura Arterial #6,secondary,4,False,12.935712,77.755958
-106,bengaluru,Whitefield & Mahadevapura Arterial #7,trunk,2,True,12.969745,77.74293
-107,bengaluru,Whitefield & Mahadevapura Arterial #8,primary,6,False,12.940834,77.741534
-200,bengaluru,Koramangala & Jayanagar Arterial #1,trunk,4,True,12.91035,77.632003
-201,bengaluru,Koramangala & Jayanagar Arterial #2,primary,4,False,12.955507,77.629437
-202,bengaluru,Koramangala & Jayanagar Arterial #3,secondary,2,True,12.944665,77.614647
-203,bengaluru,Koramangala & Jayanagar Arterial #4,trunk,6,False,12.945968,77.627938
-204,bengaluru,Koramangala & Jayanagar Arterial #5,primary,4,True,12.915811,77.614216
-205,bengaluru,Koramangala & Jayanagar Arterial #6,secondary,4,False,12.931117,77.63544
-206,bengaluru,Koramangala & Jayanagar Arterial #7,trunk,2,True,12.929369,77.618229
-207,bengaluru,Koramangala & Jayanagar Arterial #8,primary,6,False,12.96735,77.610924
-300,bengaluru,Yelahanka & Hebbal Arterial #1,trunk,4,True,13.065668,77.630132
-301,bengaluru,Yelahanka & Hebbal Arterial #2,primary,4,False,13.08037,77.581152
-302,bengaluru,Yelahanka & Hebbal Arterial #3,secondary,2,True,13.076455,77.573018
-303,bengaluru,Yelahanka & Hebbal Arterial #4,trunk,6,False,13.06278,77.616773
-304,bengaluru,Yelahanka & Hebbal Arterial #5,primary,4,True,13.083678,77.587114
-305,bengaluru,Yelahanka & Hebbal Arterial #6,secondary,4,False,13.054593,77.58835
-306,bengaluru,Yelahanka & Hebbal Arterial #7,trunk,2,True,13.074024,77.591583
-307,bengaluru,Yelahanka & Hebbal Arterial #8,primary,6,False,13.080799,77.610963
-400,bengaluru,Rajajinagar & Peenya Industrial Arterial #1,trunk,4,True,13.027697,77.539321
-401,bengaluru,Rajajinagar & Peenya Industrial Arterial #2,primary,4,False,13.033017,77.532836
-402,bengaluru,Rajajinagar & Peenya Industrial Arterial #3,secondary,2,True,13.018451,77.504836
-403,bengaluru,Rajajinagar & Peenya Industrial Arterial #4,trunk,6,False,13.045943,77.524237
-404,bengaluru,Rajajinagar & Peenya Industrial Arterial #5,primary,4,True,13.023319,77.516136
-405,bengaluru,Rajajinagar & Peenya Industrial Arterial #6,secondary,4,False,13.05102,77.525768
-406,bengaluru,Rajajinagar & Peenya Industrial Arterial #7,trunk,2,True,13.034508,77.519132
-407,bengaluru,Rajajinagar & Peenya Industrial Arterial #8,primary,6,False,13.052217,77.520494
-500,bengaluru,Electronic City & Bommanahalli Arterial #1,trunk,4,True,12.839253,77.673219
-501,bengaluru,Electronic City & Bommanahalli Arterial #2,primary,4,False,12.840992,77.671807
-502,bengaluru,Electronic City & Bommanahalli Arterial #3,secondary,2,True,12.860593,77.608957
-503,bengaluru,Electronic City & Bommanahalli Arterial #4,trunk,6,False,12.851156,77.656501
-504,bengaluru,Electronic City & Bommanahalli Arterial #5,primary,4,True,12.829856,77.655031
-505,bengaluru,Electronic City & Bommanahalli Arterial #6,secondary,4,False,12.843103,77.667662
-506,bengaluru,Electronic City & Bommanahalli Arterial #7,trunk,2,True,12.820978,77.642006
-507,bengaluru,Electronic City & Bommanahalli Arterial #8,primary,6,False,12.835451,77.675058
-0,delhi,Connaught Place & New Delhi Arterial #1,trunk,4,True,28.631416,77.211846
-1,delhi,Connaught Place & New Delhi Arterial #2,primary,4,False,28.623627,77.230896
-2,delhi,Connaught Place & New Delhi Arterial #3,secondary,2,True,28.640845,77.21513
-3,delhi,Connaught Place & New Delhi Arterial #4,trunk,6,False,28.634043,77.192549
-4,delhi,Connaught Place & New Delhi Arterial #5,primary,4,True,28.630518,77.227617
-5,delhi,Connaught Place & New Delhi Arterial #6,secondary,4,False,28.618468,77.218589
-6,delhi,Connaught Place & New Delhi Arterial #7,trunk,2,True,28.643758,77.216188
-7,delhi,Connaught Place & New Delhi Arterial #8,primary,6,False,28.629586,77.202914
-100,delhi,Civil Lines & Rohini Arterial #1,trunk,4,True,28.708165,77.113938
-101,delhi,Civil Lines & Rohini Arterial #2,primary,4,False,28.712799,77.100818
-102,delhi,Civil Lines & Rohini Arterial #3,secondary,2,True,28.705748,77.062394
-103,delhi,Civil Lines & Rohini Arterial #4,trunk,6,False,28.719882,77.097978
-104,delhi,Civil Lines & Rohini Arterial #5,primary,4,True,28.694821,77.129939
-105,delhi,Civil Lines & Rohini Arterial #6,secondary,4,False,28.703143,77.076672
-106,delhi,Civil Lines & Rohini Arterial #7,trunk,2,True,28.701758,77.09251
-107,delhi,Civil Lines & Rohini Arterial #8,primary,6,False,28.700141,77.115549
-200,delhi,Anand Vihar & Shahdara Arterial #1,trunk,4,True,28.64795,77.33497
-201,delhi,Anand Vihar & Shahdara Arterial #2,primary,4,False,28.66749,77.335393
-202,delhi,Anand Vihar & Shahdara Arterial #3,secondary,2,True,28.672376,77.315173
-203,delhi,Anand Vihar & Shahdara Arterial #4,trunk,6,False,28.639541,77.323465
-204,delhi,Anand Vihar & Shahdara Arterial #5,primary,4,True,28.64128,77.329887
-205,delhi,Anand Vihar & Shahdara Arterial #6,secondary,4,False,28.648745,77.311638
-206,delhi,Anand Vihar & Shahdara Arterial #7,trunk,2,True,28.615918,77.33148
-207,delhi,Anand Vihar & Shahdara Arterial #8,primary,6,False,28.651223,77.313939
-300,delhi,Saket & Hauz Khas Arterial #1,trunk,4,True,28.519103,77.203474
-301,delhi,Saket & Hauz Khas Arterial #2,primary,4,False,28.530373,77.189411
-302,delhi,Saket & Hauz Khas Arterial #3,secondary,2,True,28.539855,77.203872
-303,delhi,Saket & Hauz Khas Arterial #4,trunk,6,False,28.544031,77.208834
-304,delhi,Saket & Hauz Khas Arterial #5,primary,4,True,28.525132,77.209709
-305,delhi,Saket & Hauz Khas Arterial #6,secondary,4,False,28.535569,77.222316
-306,delhi,Saket & Hauz Khas Arterial #7,trunk,2,True,28.518261,77.199562
-307,delhi,Saket & Hauz Khas Arterial #8,primary,6,False,28.520877,77.196132
-400,delhi,Dwarka & Janakpuri Arterial #1,trunk,4,True,28.580127,77.023535
-401,delhi,Dwarka & Janakpuri Arterial #2,primary,4,False,28.581981,77.062232
-402,delhi,Dwarka & Janakpuri Arterial #3,secondary,2,True,28.586326,77.035828
-403,delhi,Dwarka & Janakpuri Arterial #4,trunk,6,False,28.599028,77.063911
-404,delhi,Dwarka & Janakpuri Arterial #5,primary,4,True,28.595797,77.027601
-405,delhi,Dwarka & Janakpuri Arterial #6,secondary,4,False,28.590457,77.034409
-406,delhi,Dwarka & Janakpuri Arterial #7,trunk,2,True,28.620502,77.029937
-407,delhi,Dwarka & Janakpuri Arterial #8,primary,6,False,28.575454,77.044118
-500,delhi,Okhla & Badarpur Corridor Arterial #1,trunk,4,True,28.538429,77.275713
-501,delhi,Okhla & Badarpur Corridor Arterial #2,primary,4,False,28.537309,77.263581
-502,delhi,Okhla & Badarpur Corridor Arterial #3,secondary,2,True,28.541539,77.275247
-503,delhi,Okhla & Badarpur Corridor Arterial #4,trunk,6,False,28.52531,77.253919
-504,delhi,Okhla & Badarpur Corridor Arterial #5,primary,4,True,28.536518,77.301328
-505,delhi,Okhla & Badarpur Corridor Arterial #6,secondary,4,False,28.56307,77.265688
-506,delhi,Okhla & Badarpur Corridor Arterial #7,trunk,2,True,28.513043,77.283187
-507,delhi,Okhla & Badarpur Corridor Arterial #8,primary,6,False,28.524326,77.249327
-0,mumbai,Colaba & Fort Arterial #1,trunk,4,True,18.924414,72.838604
-1,mumbai,Colaba & Fort Arterial #2,primary,4,False,18.925209,72.81087
-2,mumbai,Colaba & Fort Arterial #3,secondary,2,True,18.932236,72.823553
-3,mumbai,Colaba & Fort Arterial #4,trunk,6,False,18.918967,72.847142
-4,mumbai,Colaba & Fort Arterial #5,primary,4,True,18.931539,72.837201
-5,mumbai,Colaba & Fort Arterial #6,secondary,4,False,18.917035,72.83044
-6,mumbai,Colaba & Fort Arterial #7,trunk,2,True,18.902613,72.838301
-7,mumbai,Colaba & Fort Arterial #8,primary,6,False,18.901734,72.834682
-100,mumbai,"Dadar, Parel & BKC Arterial #1",trunk,4,True,19.086216,72.869046
-101,mumbai,"Dadar, Parel & BKC Arterial #2",primary,4,False,19.051976,72.868967
-102,mumbai,"Dadar, Parel & BKC Arterial #3",secondary,2,True,19.063426,72.838681
-103,mumbai,"Dadar, Parel & BKC Arterial #4",trunk,6,False,19.066005,72.851528
-104,mumbai,"Dadar, Parel & BKC Arterial #5",primary,4,True,19.054834,72.875095
-105,mumbai,"Dadar, Parel & BKC Arterial #6",secondary,4,False,19.053184,72.87158
-106,mumbai,"Dadar, Parel & BKC Arterial #7",trunk,2,True,19.061719,72.866443
-107,mumbai,"Dadar, Parel & BKC Arterial #8",primary,6,False,19.039906,72.854251
-200,mumbai,Andheri & Bandra West Arterial #1,trunk,4,True,19.109403,72.846339
-201,mumbai,Andheri & Bandra West Arterial #2,primary,4,False,19.112962,72.87794
-202,mumbai,Andheri & Bandra West Arterial #3,secondary,2,True,19.101949,72.879728
-203,mumbai,Andheri & Bandra West Arterial #4,trunk,6,False,19.087782,72.868231
-204,mumbai,Andheri & Bandra West Arterial #5,primary,4,True,19.115426,72.867477
-205,mumbai,Andheri & Bandra West Arterial #6,secondary,4,False,19.13692,72.872645
-206,mumbai,Andheri & Bandra West Arterial #7,trunk,2,True,19.127677,72.866701
-207,mumbai,Andheri & Bandra West Arterial #8,primary,6,False,19.102336,72.874399
-300,mumbai,Chembur & Trombay Arterial #1,trunk,4,True,19.047692,72.887441
-301,mumbai,Chembur & Trombay Arterial #2,primary,4,False,19.037416,72.888048
-302,mumbai,Chembur & Trombay Arterial #3,secondary,2,True,19.059485,72.885473
-303,mumbai,Chembur & Trombay Arterial #4,trunk,6,False,19.070581,72.903145
-304,mumbai,Chembur & Trombay Arterial #5,primary,4,True,19.018698,72.907169
-305,mumbai,Chembur & Trombay Arterial #6,secondary,4,False,19.051433,72.893119
-306,mumbai,Chembur & Trombay Arterial #7,trunk,2,True,19.04077,72.916426
-307,mumbai,Chembur & Trombay Arterial #8,primary,6,False,19.04562,72.894521
-400,mumbai,Borivali & Kandivali Arterial #1,trunk,4,True,19.240232,72.851865
-401,mumbai,Borivali & Kandivali Arterial #2,primary,4,False,19.225206,72.875018
-402,mumbai,Borivali & Kandivali Arterial #3,secondary,2,True,19.227299,72.849138
-403,mumbai,Borivali & Kandivali Arterial #4,trunk,6,False,19.240947,72.854061
-404,mumbai,Borivali & Kandivali Arterial #5,primary,4,True,19.2308,72.854488
-405,mumbai,Borivali & Kandivali Arterial #6,secondary,4,False,19.239705,72.858108
-406,mumbai,Borivali & Kandivali Arterial #7,trunk,2,True,19.214713,72.851831
-407,mumbai,Borivali & Kandivali Arterial #8,primary,6,False,19.235237,72.851873
-500,mumbai,Mulund & Bhandup Arterial #1,trunk,4,True,19.170531,72.930284
-501,mumbai,Mulund & Bhandup Arterial #2,primary,4,False,19.179823,72.91101
-502,mumbai,Mulund & Bhandup Arterial #3,secondary,2,True,19.169629,72.922378
-503,mumbai,Mulund & Bhandup Arterial #4,trunk,6,False,19.158759,72.94518
-504,mumbai,Mulund & Bhandup Arterial #5,primary,4,True,19.163672,72.933425
-505,mumbai,Mulund & Bhandup Arterial #6,secondary,4,False,19.183846,72.957557
-506,mumbai,Mulund & Bhandup Arterial #7,trunk,2,True,19.157349,72.944653
-507,mumbai,Mulund & Bhandup Arterial #8,primary,6,False,19.169051,72.953347
-0,pune,Shivajinagar & Deccan Arterial #1,trunk,4,True,18.515421,73.841905
-1,pune,Shivajinagar & Deccan Arterial #2,primary,4,False,18.530706,73.84015
-2,pune,Shivajinagar & Deccan Arterial #3,secondary,2,True,18.523221,73.827216
-3,pune,Shivajinagar & Deccan Arterial #4,trunk,6,False,18.538481,73.829578
-4,pune,Shivajinagar & Deccan Arterial #5,primary,4,True,18.519757,73.853585
-5,pune,Shivajinagar & Deccan Arterial #6,secondary,4,False,18.52693,73.884799
-6,pune,Shivajinagar & Deccan Arterial #7,trunk,2,True,18.5499,73.850584
-7,pune,Shivajinagar & Deccan Arterial #8,primary,6,False,18.548809,73.837847
-100,pune,Hinjewadi & Baner Arterial #1,trunk,4,True,18.580068,73.703307
-101,pune,Hinjewadi & Baner Arterial #2,primary,4,False,18.599358,73.71774
-102,pune,Hinjewadi & Baner Arterial #3,secondary,2,True,18.59024,73.735201
-103,pune,Hinjewadi & Baner Arterial #4,trunk,6,False,18.581752,73.730961
-104,pune,Hinjewadi & Baner Arterial #5,primary,4,True,18.562804,73.760372
-105,pune,Hinjewadi & Baner Arterial #6,secondary,4,False,18.599296,73.733646
-106,pune,Hinjewadi & Baner Arterial #7,trunk,2,True,18.587784,73.759346
-107,pune,Hinjewadi & Baner Arterial #8,primary,6,False,18.600878,73.739935
-200,pune,Kharadi & Viman Nagar Arterial #1,trunk,4,True,18.543605,73.928548
-201,pune,Kharadi & Viman Nagar Arterial #2,primary,4,False,18.541805,73.924282
-202,pune,Kharadi & Viman Nagar Arterial #3,secondary,2,True,18.549547,73.941736
-203,pune,Kharadi & Viman Nagar Arterial #4,trunk,6,False,18.557617,73.968631
-204,pune,Kharadi & Viman Nagar Arterial #5,primary,4,True,18.545541,73.947873
-205,pune,Kharadi & Viman Nagar Arterial #6,secondary,4,False,18.53,73.944341
-206,pune,Kharadi & Viman Nagar Arterial #7,trunk,2,True,18.518743,73.97437
-207,pune,Kharadi & Viman Nagar Arterial #8,primary,6,False,18.524787,73.9578
-300,pune,Katraj & Sinhagad Road Arterial #1,trunk,4,True,18.478491,73.867484
-301,pune,Katraj & Sinhagad Road Arterial #2,primary,4,False,18.46161,73.868165
-302,pune,Katraj & Sinhagad Road Arterial #3,secondary,2,True,18.460227,73.828307
-303,pune,Katraj & Sinhagad Road Arterial #4,trunk,6,False,18.447181,73.888654
-304,pune,Katraj & Sinhagad Road Arterial #5,primary,4,True,18.439424,73.847014
-305,pune,Katraj & Sinhagad Road Arterial #6,secondary,4,False,18.466588,73.864517
-306,pune,Katraj & Sinhagad Road Arterial #7,trunk,2,True,18.454435,73.839653
-307,pune,Katraj & Sinhagad Road Arterial #8,primary,6,False,18.470281,73.869819
-400,pune,Hadapsar & Magarpatta Arterial #1,trunk,4,True,18.521122,73.916359
-401,pune,Hadapsar & Magarpatta Arterial #2,primary,4,False,18.516757,73.933271
-402,pune,Hadapsar & Magarpatta Arterial #3,secondary,2,True,18.509863,73.923635
-403,pune,Hadapsar & Magarpatta Arterial #4,trunk,6,False,18.521941,73.948003
-404,pune,Hadapsar & Magarpatta Arterial #5,primary,4,True,18.524494,73.931875
-405,pune,Hadapsar & Magarpatta Arterial #6,secondary,4,False,18.527466,73.938262
-406,pune,Hadapsar & Magarpatta Arterial #7,trunk,2,True,18.487828,73.929303
-407,pune,Hadapsar & Magarpatta Arterial #8,primary,6,False,18.52412,73.918133
-500,pune,Pimpri-Chinchwad Edge Arterial #1,trunk,4,True,18.622254,73.800554
-501,pune,Pimpri-Chinchwad Edge Arterial #2,primary,4,False,18.629764,73.801883
-502,pune,Pimpri-Chinchwad Edge Arterial #3,secondary,2,True,18.611708,73.821359
-503,pune,Pimpri-Chinchwad Edge Arterial #4,trunk,6,False,18.588721,73.784354
-504,pune,Pimpri-Chinchwad Edge Arterial #5,primary,4,True,18.615576,73.804146
-505,pune,Pimpri-Chinchwad Edge Arterial #6,secondary,4,False,18.6104,73.78454
-506,pune,Pimpri-Chinchwad Edge Arterial #7,trunk,2,True,18.592208,73.826351
-507,pune,Pimpri-Chinchwad Edge Arterial #8,primary,6,False,18.619603,73.806623
-0,hyderabad,Khairatabad & Banjara Hills Arterial #1,trunk,4,True,17.436007,78.415439
-1,hyderabad,Khairatabad & Banjara Hills Arterial #2,primary,4,False,17.428359,78.429065
-2,hyderabad,Khairatabad & Banjara Hills Arterial #3,secondary,2,True,17.417987,78.423181
-3,hyderabad,Khairatabad & Banjara Hills Arterial #4,trunk,6,False,17.412827,78.433077
-4,hyderabad,Khairatabad & Banjara Hills Arterial #5,primary,4,True,17.415378,78.461245
-5,hyderabad,Khairatabad & Banjara Hills Arterial #6,secondary,4,False,17.423939,78.457781
-6,hyderabad,Khairatabad & Banjara Hills Arterial #7,trunk,2,True,17.429257,78.437456
-7,hyderabad,Khairatabad & Banjara Hills Arterial #8,primary,6,False,17.430983,78.433158
-100,hyderabad,HITEC City & Gachibowli Arterial #1,trunk,4,True,17.441875,78.345736
-101,hyderabad,HITEC City & Gachibowli Arterial #2,primary,4,False,17.441822,78.346323
-102,hyderabad,HITEC City & Gachibowli Arterial #3,secondary,2,True,17.435996,78.365719
-103,hyderabad,HITEC City & Gachibowli Arterial #4,trunk,6,False,17.438035,78.366257
-104,hyderabad,HITEC City & Gachibowli Arterial #5,primary,4,True,17.445955,78.327922
-105,hyderabad,HITEC City & Gachibowli Arterial #6,secondary,4,False,17.427671,78.340162
-106,hyderabad,HITEC City & Gachibowli Arterial #7,trunk,2,True,17.434015,78.343531
-107,hyderabad,HITEC City & Gachibowli Arterial #8,primary,6,False,17.44037,78.341404
-200,hyderabad,Charminar & Old City Arterial #1,trunk,4,True,17.350959,78.49364
-201,hyderabad,Charminar & Old City Arterial #2,primary,4,False,17.358809,78.501426
-202,hyderabad,Charminar & Old City Arterial #3,secondary,2,True,17.366441,78.497677
-203,hyderabad,Charminar & Old City Arterial #4,trunk,6,False,17.36423,78.458676
-204,hyderabad,Charminar & Old City Arterial #5,primary,4,True,17.360556,78.456715
-205,hyderabad,Charminar & Old City Arterial #6,secondary,4,False,17.344253,78.489311
-206,hyderabad,Charminar & Old City Arterial #7,trunk,2,True,17.366281,78.482423
-207,hyderabad,Charminar & Old City Arterial #8,primary,6,False,17.354864,78.487679
-300,hyderabad,Secunderabad & Uppal Arterial #1,trunk,4,True,17.432251,78.490177
-301,hyderabad,Secunderabad & Uppal Arterial #2,primary,4,False,17.442886,78.482919
-302,hyderabad,Secunderabad & Uppal Arterial #3,secondary,2,True,17.427166,78.482408
-303,hyderabad,Secunderabad & Uppal Arterial #4,trunk,6,False,17.470118,78.532059
-304,hyderabad,Secunderabad & Uppal Arterial #5,primary,4,True,17.453186,78.491481
-305,hyderabad,Secunderabad & Uppal Arterial #6,secondary,4,False,17.438275,78.518736
-306,hyderabad,Secunderabad & Uppal Arterial #7,trunk,2,True,17.433503,78.515405
-307,hyderabad,Secunderabad & Uppal Arterial #8,primary,6,False,17.43878,78.520505
-400,hyderabad,Kukatpally & Miyapur Arterial #1,trunk,4,True,17.491678,78.387403
-401,hyderabad,Kukatpally & Miyapur Arterial #2,primary,4,False,17.51041,78.407949
-402,hyderabad,Kukatpally & Miyapur Arterial #3,secondary,2,True,17.473024,78.390225
-403,hyderabad,Kukatpally & Miyapur Arterial #4,trunk,6,False,17.507844,78.401008
-404,hyderabad,Kukatpally & Miyapur Arterial #5,primary,4,True,17.49035,78.412277
-405,hyderabad,Kukatpally & Miyapur Arterial #6,secondary,4,False,17.488879,78.403199
-406,hyderabad,Kukatpally & Miyapur Arterial #7,trunk,2,True,17.490213,78.387999
-407,hyderabad,Kukatpally & Miyapur Arterial #8,primary,6,False,17.518453,78.410394
-500,hyderabad,LB Nagar & Shamshabad Corridor Arterial #1,trunk,4,True,17.342301,78.555818
-501,hyderabad,LB Nagar & Shamshabad Corridor Arterial #2,primary,4,False,17.319043,78.5532
-502,hyderabad,LB Nagar & Shamshabad Corridor Arterial #3,secondary,2,True,17.327642,78.534885
-503,hyderabad,LB Nagar & Shamshabad Corridor Arterial #4,trunk,6,False,17.33128,78.549894
-504,hyderabad,LB Nagar & Shamshabad Corridor Arterial #5,primary,4,True,17.333908,78.569367
-505,hyderabad,LB Nagar & Shamshabad Corridor Arterial #6,secondary,4,False,17.330017,78.535636
-506,hyderabad,LB Nagar & Shamshabad Corridor Arterial #7,trunk,2,True,17.312811,78.529891
-507,hyderabad,LB Nagar & Shamshabad Corridor Arterial #8,primary,6,False,17.329317,78.555959
-0,chennai,George Town & Egmore Arterial #1,trunk,4,True,13.088343,80.287068
-1,chennai,George Town & Egmore Arterial #2,primary,4,False,13.088117,80.289694
-2,chennai,George Town & Egmore Arterial #3,secondary,2,True,13.076157,80.263142
-3,chennai,George Town & Egmore Arterial #4,trunk,6,False,13.084193,80.266677
-4,chennai,George Town & Egmore Arterial #5,primary,4,True,13.073764,80.273152
-5,chennai,George Town & Egmore Arterial #6,secondary,4,False,13.097858,80.310124
-6,chennai,George Town & Egmore Arterial #7,trunk,2,True,13.100056,80.267863
-7,chennai,George Town & Egmore Arterial #8,primary,6,False,13.096624,80.286411
-100,chennai,Adyar & Velachery Arterial #1,trunk,4,True,12.963527,80.195956
-101,chennai,Adyar & Velachery Arterial #2,primary,4,False,12.982838,80.23274
-102,chennai,Adyar & Velachery Arterial #3,secondary,2,True,12.980588,80.227076
-103,chennai,Adyar & Velachery Arterial #4,trunk,6,False,12.978536,80.220872
-104,chennai,Adyar & Velachery Arterial #5,primary,4,True,12.962788,80.2136
-105,chennai,Adyar & Velachery Arterial #6,secondary,4,False,12.978081,80.207668
-106,chennai,Adyar & Velachery Arterial #7,trunk,2,True,12.981767,80.233908
-107,chennai,Adyar & Velachery Arterial #8,primary,6,False,12.97516,80.234495
-200,chennai,Sholinganallur & OMR IT Corridor Arterial #1,trunk,4,True,12.87596,80.213821
-201,chennai,Sholinganallur & OMR IT Corridor Arterial #2,primary,4,False,12.886287,80.183567
-202,chennai,Sholinganallur & OMR IT Corridor Arterial #3,secondary,2,True,12.893223,80.208763
-203,chennai,Sholinganallur & OMR IT Corridor Arterial #4,trunk,6,False,12.892448,80.250747
-204,chennai,Sholinganallur & OMR IT Corridor Arterial #5,primary,4,True,12.913197,80.207866
-205,chennai,Sholinganallur & OMR IT Corridor Arterial #6,secondary,4,False,12.894371,80.245034
-206,chennai,Sholinganallur & OMR IT Corridor Arterial #7,trunk,2,True,12.888938,80.268505
-207,chennai,Sholinganallur & OMR IT Corridor Arterial #8,primary,6,False,12.90998,80.208756
-300,chennai,Ambattur & Anna Nagar Arterial #1,trunk,4,True,13.092451,80.170695
-301,chennai,Ambattur & Anna Nagar Arterial #2,primary,4,False,13.088922,80.172357
-302,chennai,Ambattur & Anna Nagar Arterial #3,secondary,2,True,13.119831,80.158513
-303,chennai,Ambattur & Anna Nagar Arterial #4,trunk,6,False,13.121979,80.171401
-304,chennai,Ambattur & Anna Nagar Arterial #5,primary,4,True,13.095311,80.175922
-305,chennai,Ambattur & Anna Nagar Arterial #6,secondary,4,False,13.114105,80.179882
-306,chennai,Ambattur & Anna Nagar Arterial #7,trunk,2,True,13.141432,80.165315
-307,chennai,Ambattur & Anna Nagar Arterial #8,primary,6,False,13.077187,80.139459
-400,chennai,Tondiarpet & Ennore Arterial #1,trunk,4,True,13.132065,80.322688
-401,chennai,Tondiarpet & Ennore Arterial #2,primary,4,False,13.131402,80.302602
-402,chennai,Tondiarpet & Ennore Arterial #3,secondary,2,True,13.146998,80.287962
-403,chennai,Tondiarpet & Ennore Arterial #4,trunk,6,False,13.135632,80.304933
-404,chennai,Tondiarpet & Ennore Arterial #5,primary,4,True,13.122239,80.276345
-405,chennai,Tondiarpet & Ennore Arterial #6,secondary,4,False,13.132543,80.288026
-406,chennai,Tondiarpet & Ennore Arterial #7,trunk,2,True,13.150541,80.271936
-407,chennai,Tondiarpet & Ennore Arterial #8,primary,6,False,13.129868,80.295833
-500,chennai,Guindy & Tambaram Corridor Arterial #1,trunk,4,True,13.001306,80.204597
-501,chennai,Guindy & Tambaram Corridor Arterial #2,primary,4,False,13.005446,80.222733
-502,chennai,Guindy & Tambaram Corridor Arterial #3,secondary,2,True,13.009489,80.227846
-503,chennai,Guindy & Tambaram Corridor Arterial #4,trunk,6,False,13.003639,80.233387
-504,chennai,Guindy & Tambaram Corridor Arterial #5,primary,4,True,13.034803,80.207482
-505,chennai,Guindy & Tambaram Corridor Arterial #6,secondary,4,False,13.00649,80.25364
-506,chennai,Guindy & Tambaram Corridor Arterial #7,trunk,2,True,13.008984,80.215279
-507,chennai,Guindy & Tambaram Corridor Arterial #8,primary,6,False,13.016223,80.226911
+0,bengaluru,MG Road Arterial #1,motorway,4,True,12.965373,77.606337
+1,bengaluru,MG Road Arterial #2,trunk,6,False,12.997132,77.585506
+2,bengaluru,MG Road Arterial #3,primary,4,True,12.979763,77.59391
+3,bengaluru,MG Road Arterial #4,secondary,2,False,12.969297,77.593449
+4,bengaluru,MG Road Arterial #5,motorway,4,True,12.963912,77.589104
+5,bengaluru,MG Road Arterial #6,trunk,6,False,12.973364,77.607013
+6,bengaluru,MG Road Arterial #7,primary,4,True,12.975835,77.555461
+7,bengaluru,MG Road Arterial #8,secondary,2,False,12.972312,77.604143
+8,bengaluru,MG Road Arterial #9,motorway,4,True,12.970657,77.616836
+9,bengaluru,MG Road Arterial #10,trunk,6,False,12.995655,77.588364
+10,bengaluru,MG Road Arterial #11,primary,4,True,12.970751,77.582789
+11,bengaluru,MG Road Arterial #12,secondary,2,False,12.995354,77.59824
+100,bengaluru,Whitefield Arterial #1,motorway,4,True,12.964517,77.781742
+101,bengaluru,Whitefield Arterial #2,trunk,6,False,12.963854,77.737061
+102,bengaluru,Whitefield Arterial #3,primary,4,True,12.948983,77.745669
+103,bengaluru,Whitefield Arterial #4,secondary,2,False,12.957281,77.751637
+104,bengaluru,Whitefield Arterial #5,motorway,4,True,12.971309,77.753448
+105,bengaluru,Whitefield Arterial #6,trunk,6,False,12.95958,77.749623
+106,bengaluru,Whitefield Arterial #7,primary,4,True,12.96809,77.734324
+107,bengaluru,Whitefield Arterial #8,secondary,2,False,12.960258,77.723806
+108,bengaluru,Whitefield Arterial #9,motorway,4,True,12.989643,77.749065
+109,bengaluru,Whitefield Arterial #10,trunk,6,False,12.961581,77.7391
+110,bengaluru,Whitefield Arterial #11,primary,4,True,12.959369,77.746544
+111,bengaluru,Whitefield Arterial #12,secondary,2,False,12.958423,77.77486
+200,bengaluru,Koramangala Arterial #1,motorway,4,True,12.934079,77.62009
+201,bengaluru,Koramangala Arterial #2,trunk,6,False,12.932556,77.650073
+202,bengaluru,Koramangala Arterial #3,primary,4,True,12.921981,77.633163
+203,bengaluru,Koramangala Arterial #4,secondary,2,False,12.908491,77.609822
+204,bengaluru,Koramangala Arterial #5,motorway,4,True,12.92226,77.622828
+205,bengaluru,Koramangala Arterial #6,trunk,6,False,12.91254,77.620436
+206,bengaluru,Koramangala Arterial #7,primary,4,True,12.905632,77.634503
+207,bengaluru,Koramangala Arterial #8,secondary,2,False,12.910547,77.646869
+208,bengaluru,Koramangala Arterial #9,motorway,4,True,12.9031,77.646781
+209,bengaluru,Koramangala Arterial #10,trunk,6,False,12.951374,77.643691
+210,bengaluru,Koramangala Arterial #11,primary,4,True,12.914127,77.631949
+211,bengaluru,Koramangala Arterial #12,secondary,2,False,12.933124,77.64357
+300,bengaluru,Yelahanka Arterial #1,motorway,4,True,13.044681,77.579599
+301,bengaluru,Yelahanka Arterial #2,trunk,6,False,13.046647,77.596207
+302,bengaluru,Yelahanka Arterial #3,primary,4,True,13.087478,77.600685
+303,bengaluru,Yelahanka Arterial #4,secondary,2,False,13.06674,77.581504
+304,bengaluru,Yelahanka Arterial #5,motorway,4,True,13.058463,77.593594
+305,bengaluru,Yelahanka Arterial #6,trunk,6,False,13.065881,77.615499
+306,bengaluru,Yelahanka Arterial #7,primary,4,True,13.065791,77.576218
+307,bengaluru,Yelahanka Arterial #8,secondary,2,False,13.069305,77.581634
+308,bengaluru,Yelahanka Arterial #9,motorway,4,True,13.065788,77.572017
+309,bengaluru,Yelahanka Arterial #10,trunk,6,False,13.083286,77.588936
+310,bengaluru,Yelahanka Arterial #11,primary,4,True,13.075482,77.582464
+311,bengaluru,Yelahanka Arterial #12,secondary,2,False,13.067389,77.621635
+400,bengaluru,Rajajinagar Arterial #1,motorway,4,True,12.995587,77.51446
+401,bengaluru,Rajajinagar Arterial #2,trunk,6,False,13.012894,77.506603
+402,bengaluru,Rajajinagar Arterial #3,primary,4,True,13.045528,77.512397
+403,bengaluru,Rajajinagar Arterial #4,secondary,2,False,13.029866,77.519189
+404,bengaluru,Rajajinagar Arterial #5,motorway,4,True,13.04441,77.506889
+405,bengaluru,Rajajinagar Arterial #6,trunk,6,False,13.015764,77.542005
+406,bengaluru,Rajajinagar Arterial #7,primary,4,True,13.019632,77.502197
+407,bengaluru,Rajajinagar Arterial #8,secondary,2,False,13.040922,77.525081
+408,bengaluru,Rajajinagar Arterial #9,motorway,4,True,13.042648,77.516496
+409,bengaluru,Rajajinagar Arterial #10,trunk,6,False,13.011494,77.540366
+410,bengaluru,Rajajinagar Arterial #11,primary,4,True,13.040557,77.49361
+411,bengaluru,Rajajinagar Arterial #12,secondary,2,False,13.018932,77.510525
+500,bengaluru,Electronic City Arterial #1,motorway,4,True,12.846858,77.664614
+501,bengaluru,Electronic City Arterial #2,trunk,6,False,12.849844,77.666559
+502,bengaluru,Electronic City Arterial #3,primary,4,True,12.864919,77.657414
+503,bengaluru,Electronic City Arterial #4,secondary,2,False,12.843402,77.67174
+504,bengaluru,Electronic City Arterial #5,motorway,4,True,12.848281,77.647499
+505,bengaluru,Electronic City Arterial #6,trunk,6,False,12.827213,77.677284
+506,bengaluru,Electronic City Arterial #7,primary,4,True,12.859811,77.670144
+507,bengaluru,Electronic City Arterial #8,secondary,2,False,12.855619,77.658351
+508,bengaluru,Electronic City Arterial #9,motorway,4,True,12.858725,77.655893
+509,bengaluru,Electronic City Arterial #10,trunk,6,False,12.835568,77.662243
+510,bengaluru,Electronic City Arterial #11,primary,4,True,12.835533,77.687442
+511,bengaluru,Electronic City Arterial #12,secondary,2,False,12.839082,77.669521
+600,bengaluru,Indiranagar Arterial #1,motorway,4,True,12.980067,77.641578
+601,bengaluru,Indiranagar Arterial #2,trunk,6,False,12.98161,77.653799
+602,bengaluru,Indiranagar Arterial #3,primary,4,True,12.970368,77.639662
+603,bengaluru,Indiranagar Arterial #4,secondary,2,False,12.962933,77.637363
+604,bengaluru,Indiranagar Arterial #5,motorway,4,True,12.963893,77.636185
+605,bengaluru,Indiranagar Arterial #6,trunk,6,False,12.97239,77.643318
+606,bengaluru,Indiranagar Arterial #7,primary,4,True,12.983596,77.631885
+607,bengaluru,Indiranagar Arterial #8,secondary,2,False,12.985171,77.648508
+608,bengaluru,Indiranagar Arterial #9,motorway,4,True,13.011371,77.638673
+609,bengaluru,Indiranagar Arterial #10,trunk,6,False,12.940241,77.628715
+610,bengaluru,Indiranagar Arterial #11,primary,4,True,12.972039,77.627959
+611,bengaluru,Indiranagar Arterial #12,secondary,2,False,12.975475,77.629425
+700,bengaluru,Jayanagar Arterial #1,motorway,4,True,12.88731,77.606191
+701,bengaluru,Jayanagar Arterial #2,trunk,6,False,12.903152,77.577077
+702,bengaluru,Jayanagar Arterial #3,primary,4,True,12.909462,77.562506
+703,bengaluru,Jayanagar Arterial #4,secondary,2,False,12.940827,77.587279
+704,bengaluru,Jayanagar Arterial #5,motorway,4,True,12.912467,77.591907
+705,bengaluru,Jayanagar Arterial #6,trunk,6,False,12.903608,77.576132
+706,bengaluru,Jayanagar Arterial #7,primary,4,True,12.930003,77.592177
+707,bengaluru,Jayanagar Arterial #8,secondary,2,False,12.904787,77.594985
+708,bengaluru,Jayanagar Arterial #9,motorway,4,True,12.911386,77.582826
+709,bengaluru,Jayanagar Arterial #10,trunk,6,False,12.920798,77.559387
+710,bengaluru,Jayanagar Arterial #11,primary,4,True,12.918128,77.597189
+711,bengaluru,Jayanagar Arterial #12,secondary,2,False,12.906884,77.606441
+800,bengaluru,Marathahalli Arterial #1,motorway,4,True,12.943533,77.693377
+801,bengaluru,Marathahalli Arterial #2,trunk,6,False,12.939928,77.692557
+802,bengaluru,Marathahalli Arterial #3,primary,4,True,12.937461,77.718675
+803,bengaluru,Marathahalli Arterial #4,secondary,2,False,12.915874,77.690649
+804,bengaluru,Marathahalli Arterial #5,motorway,4,True,12.93277,77.692865
+805,bengaluru,Marathahalli Arterial #6,trunk,6,False,12.918794,77.6891
+806,bengaluru,Marathahalli Arterial #7,primary,4,True,12.944123,77.688835
+807,bengaluru,Marathahalli Arterial #8,secondary,2,False,12.936341,77.698024
+808,bengaluru,Marathahalli Arterial #9,motorway,4,True,12.932173,77.694997
+809,bengaluru,Marathahalli Arterial #10,trunk,6,False,12.952552,77.688751
+810,bengaluru,Marathahalli Arterial #11,primary,4,True,12.922779,77.689
+811,bengaluru,Marathahalli Arterial #12,secondary,2,False,12.934908,77.690271
+900,bengaluru,Kengeri Arterial #1,motorway,4,True,12.915212,77.501796
+901,bengaluru,Kengeri Arterial #2,trunk,6,False,12.906991,77.505903
+902,bengaluru,Kengeri Arterial #3,primary,4,True,12.924981,77.478431
+903,bengaluru,Kengeri Arterial #4,secondary,2,False,12.898016,77.512987
+904,bengaluru,Kengeri Arterial #5,motorway,4,True,12.907208,77.503338
+905,bengaluru,Kengeri Arterial #6,trunk,6,False,12.900594,77.483998
+906,bengaluru,Kengeri Arterial #7,primary,4,True,12.930628,77.486278
+907,bengaluru,Kengeri Arterial #8,secondary,2,False,12.902466,77.488624
+908,bengaluru,Kengeri Arterial #9,motorway,4,True,12.906929,77.489904
+909,bengaluru,Kengeri Arterial #10,trunk,6,False,12.90459,77.473713
+910,bengaluru,Kengeri Arterial #11,primary,4,True,12.929208,77.513371
+911,bengaluru,Kengeri Arterial #12,secondary,2,False,12.942808,77.498524
+0,delhi,Connaught Place Arterial #1,motorway,4,True,28.609385,77.207661
+1,delhi,Connaught Place Arterial #2,trunk,6,False,28.638465,77.212908
+2,delhi,Connaught Place Arterial #3,primary,4,True,28.617274,77.20944
+3,delhi,Connaught Place Arterial #4,secondary,2,False,28.642098,77.231645
+4,delhi,Connaught Place Arterial #5,motorway,4,True,28.644068,77.200205
+5,delhi,Connaught Place Arterial #6,trunk,6,False,28.625252,77.235372
+6,delhi,Connaught Place Arterial #7,primary,4,True,28.628052,77.225598
+7,delhi,Connaught Place Arterial #8,secondary,2,False,28.60436,77.224008
+8,delhi,Connaught Place Arterial #9,motorway,4,True,28.657429,77.22915
+9,delhi,Connaught Place Arterial #10,trunk,6,False,28.629076,77.206757
+10,delhi,Connaught Place Arterial #11,primary,4,True,28.625782,77.247406
+11,delhi,Connaught Place Arterial #12,secondary,2,False,28.624048,77.235777
+100,delhi,Civil Lines Arterial #1,motorway,4,True,28.713955,77.108909
+101,delhi,Civil Lines Arterial #2,trunk,6,False,28.71573,77.101225
+102,delhi,Civil Lines Arterial #3,primary,4,True,28.741365,77.079889
+103,delhi,Civil Lines Arterial #4,secondary,2,False,28.699057,77.117795
+104,delhi,Civil Lines Arterial #5,motorway,4,True,28.713614,77.085488
+105,delhi,Civil Lines Arterial #6,trunk,6,False,28.709088,77.119824
+106,delhi,Civil Lines Arterial #7,primary,4,True,28.711179,77.115975
+107,delhi,Civil Lines Arterial #8,secondary,2,False,28.706651,77.103073
+108,delhi,Civil Lines Arterial #9,motorway,4,True,28.689569,77.119987
+109,delhi,Civil Lines Arterial #10,trunk,6,False,28.731832,77.092681
+110,delhi,Civil Lines Arterial #11,primary,4,True,28.680451,77.088697
+111,delhi,Civil Lines Arterial #12,secondary,2,False,28.704697,77.115256
+200,delhi,Anand Vihar Arterial #1,motorway,4,True,28.647799,77.307521
+201,delhi,Anand Vihar Arterial #2,trunk,6,False,28.658667,77.307436
+202,delhi,Anand Vihar Arterial #3,primary,4,True,28.642879,77.309329
+203,delhi,Anand Vihar Arterial #4,secondary,2,False,28.636966,77.329976
+204,delhi,Anand Vihar Arterial #5,motorway,4,True,28.643554,77.322694
+205,delhi,Anand Vihar Arterial #6,trunk,6,False,28.670362,77.305872
+206,delhi,Anand Vihar Arterial #7,primary,4,True,28.646481,77.327763
+207,delhi,Anand Vihar Arterial #8,secondary,2,False,28.644226,77.328979
+208,delhi,Anand Vihar Arterial #9,motorway,4,True,28.663911,77.320636
+209,delhi,Anand Vihar Arterial #10,trunk,6,False,28.626106,77.287474
+210,delhi,Anand Vihar Arterial #11,primary,4,True,28.619022,77.307861
+211,delhi,Anand Vihar Arterial #12,secondary,2,False,28.641415,77.340044
+300,delhi,Saket Arterial #1,motorway,4,True,28.531359,77.187096
+301,delhi,Saket Arterial #2,trunk,6,False,28.52709,77.219337
+302,delhi,Saket Arterial #3,primary,4,True,28.509218,77.210038
+303,delhi,Saket Arterial #4,secondary,2,False,28.514,77.205938
+304,delhi,Saket Arterial #5,motorway,4,True,28.514878,77.179451
+305,delhi,Saket Arterial #6,trunk,6,False,28.516405,77.206888
+306,delhi,Saket Arterial #7,primary,4,True,28.524565,77.215539
+307,delhi,Saket Arterial #8,secondary,2,False,28.493628,77.192666
+308,delhi,Saket Arterial #9,motorway,4,True,28.522027,77.199676
+309,delhi,Saket Arterial #10,trunk,6,False,28.540413,77.206546
+310,delhi,Saket Arterial #11,primary,4,True,28.537218,77.218419
+311,delhi,Saket Arterial #12,secondary,2,False,28.512103,77.201032
+400,delhi,Dwarka Arterial #1,motorway,4,True,28.589697,77.036561
+401,delhi,Dwarka Arterial #2,trunk,6,False,28.589698,77.042199
+402,delhi,Dwarka Arterial #3,primary,4,True,28.584947,77.048022
+403,delhi,Dwarka Arterial #4,secondary,2,False,28.59425,77.026357
+404,delhi,Dwarka Arterial #5,motorway,4,True,28.581528,77.037631
+405,delhi,Dwarka Arterial #6,trunk,6,False,28.600798,77.031174
+406,delhi,Dwarka Arterial #7,primary,4,True,28.56414,77.039742
+407,delhi,Dwarka Arterial #8,secondary,2,False,28.575304,77.053723
+408,delhi,Dwarka Arterial #9,motorway,4,True,28.609264,77.053414
+409,delhi,Dwarka Arterial #10,trunk,6,False,28.626563,77.031507
+410,delhi,Dwarka Arterial #11,primary,4,True,28.597332,77.048615
+411,delhi,Dwarka Arterial #12,secondary,2,False,28.594927,77.049597
+500,delhi,Okhla Arterial #1,motorway,4,True,28.52143,77.288081
+501,delhi,Okhla Arterial #2,trunk,6,False,28.544474,77.267323
+502,delhi,Okhla Arterial #3,primary,4,True,28.542996,77.268161
+503,delhi,Okhla Arterial #4,secondary,2,False,28.546283,77.260964
+504,delhi,Okhla Arterial #5,motorway,4,True,28.52183,77.271806
+505,delhi,Okhla Arterial #6,trunk,6,False,28.53163,77.263169
+506,delhi,Okhla Arterial #7,primary,4,True,28.515106,77.277369
+507,delhi,Okhla Arterial #8,secondary,2,False,28.54272,77.296902
+508,delhi,Okhla Arterial #9,motorway,4,True,28.542294,77.262902
+509,delhi,Okhla Arterial #10,trunk,6,False,28.54367,77.266746
+510,delhi,Okhla Arterial #11,primary,4,True,28.560652,77.283259
+511,delhi,Okhla Arterial #12,secondary,2,False,28.548626,77.269218
+600,delhi,Chandni Chowk Arterial #1,motorway,4,True,28.650277,77.191514
+601,delhi,Chandni Chowk Arterial #2,trunk,6,False,28.666744,77.181095
+602,delhi,Chandni Chowk Arterial #3,primary,4,True,28.64633,77.185188
+603,delhi,Chandni Chowk Arterial #4,secondary,2,False,28.651528,77.194903
+604,delhi,Chandni Chowk Arterial #5,motorway,4,True,28.654144,77.193708
+605,delhi,Chandni Chowk Arterial #6,trunk,6,False,28.644943,77.209851
+606,delhi,Chandni Chowk Arterial #7,primary,4,True,28.663968,77.199736
+607,delhi,Chandni Chowk Arterial #8,secondary,2,False,28.672477,77.197279
+608,delhi,Chandni Chowk Arterial #9,motorway,4,True,28.661943,77.205442
+609,delhi,Chandni Chowk Arterial #10,trunk,6,False,28.648139,77.189309
+610,delhi,Chandni Chowk Arterial #11,primary,4,True,28.68172,77.225917
+611,delhi,Chandni Chowk Arterial #12,secondary,2,False,28.66655,77.196952
+700,delhi,Vasant Kunj Arterial #1,motorway,4,True,28.539903,77.137787
+701,delhi,Vasant Kunj Arterial #2,trunk,6,False,28.543348,77.140438
+702,delhi,Vasant Kunj Arterial #3,primary,4,True,28.528835,77.115814
+703,delhi,Vasant Kunj Arterial #4,secondary,2,False,28.515888,77.154322
+704,delhi,Vasant Kunj Arterial #5,motorway,4,True,28.505502,77.156704
+705,delhi,Vasant Kunj Arterial #6,trunk,6,False,28.557739,77.125827
+706,delhi,Vasant Kunj Arterial #7,primary,4,True,28.533147,77.159626
+707,delhi,Vasant Kunj Arterial #8,secondary,2,False,28.557188,77.111886
+708,delhi,Vasant Kunj Arterial #9,motorway,4,True,28.54966,77.114105
+709,delhi,Vasant Kunj Arterial #10,trunk,6,False,28.539941,77.162328
+710,delhi,Vasant Kunj Arterial #11,primary,4,True,28.545296,77.164076
+711,delhi,Vasant Kunj Arterial #12,secondary,2,False,28.539167,77.151223
+800,delhi,Mayur Vihar Arterial #1,motorway,4,True,28.603363,77.281262
+801,delhi,Mayur Vihar Arterial #2,trunk,6,False,28.62285,77.276226
+802,delhi,Mayur Vihar Arterial #3,primary,4,True,28.62674,77.284864
+803,delhi,Mayur Vihar Arterial #4,secondary,2,False,28.598898,77.307776
+804,delhi,Mayur Vihar Arterial #5,motorway,4,True,28.61224,77.282457
+805,delhi,Mayur Vihar Arterial #6,trunk,6,False,28.612062,77.299446
+806,delhi,Mayur Vihar Arterial #7,primary,4,True,28.633603,77.303426
+807,delhi,Mayur Vihar Arterial #8,secondary,2,False,28.592007,77.267244
+808,delhi,Mayur Vihar Arterial #9,motorway,4,True,28.611804,77.29322
+809,delhi,Mayur Vihar Arterial #10,trunk,6,False,28.622414,77.28732
+810,delhi,Mayur Vihar Arterial #11,primary,4,True,28.607847,77.297258
+811,delhi,Mayur Vihar Arterial #12,secondary,2,False,28.601347,77.261712
+900,delhi,Pitampura Arterial #1,motorway,4,True,28.74996,77.12606
+901,delhi,Pitampura Arterial #2,trunk,6,False,28.760577,77.124426
+902,delhi,Pitampura Arterial #3,primary,4,True,28.727146,77.119073
+903,delhi,Pitampura Arterial #4,secondary,2,False,28.747598,77.140447
+904,delhi,Pitampura Arterial #5,motorway,4,True,28.715933,77.127761
+905,delhi,Pitampura Arterial #6,trunk,6,False,28.724201,77.116823
+906,delhi,Pitampura Arterial #7,primary,4,True,28.723482,77.144763
+907,delhi,Pitampura Arterial #8,secondary,2,False,28.751129,77.147131
+908,delhi,Pitampura Arterial #9,motorway,4,True,28.777593,77.135407
+909,delhi,Pitampura Arterial #10,trunk,6,False,28.745757,77.131729
+910,delhi,Pitampura Arterial #11,primary,4,True,28.733223,77.128808
+911,delhi,Pitampura Arterial #12,secondary,2,False,28.713046,77.122106
+0,mumbai,Colaba Arterial #1,motorway,4,True,18.935084,72.842294
+1,mumbai,Colaba Arterial #2,trunk,6,False,18.94013,72.824694
+2,mumbai,Colaba Arterial #3,primary,4,True,18.932467,72.827611
+3,mumbai,Colaba Arterial #4,secondary,2,False,18.902816,72.854155
+4,mumbai,Colaba Arterial #5,motorway,4,True,18.928574,72.839088
+5,mumbai,Colaba Arterial #6,trunk,6,False,18.929886,72.835442
+6,mumbai,Colaba Arterial #7,primary,4,True,18.928088,72.816193
+7,mumbai,Colaba Arterial #8,secondary,2,False,18.945777,72.829291
+8,mumbai,Colaba Arterial #9,motorway,4,True,18.932438,72.826175
+9,mumbai,Colaba Arterial #10,trunk,6,False,18.922788,72.836337
+10,mumbai,Colaba Arterial #11,primary,4,True,18.932249,72.807741
+11,mumbai,Colaba Arterial #12,secondary,2,False,18.922156,72.823669
+100,mumbai,"Dadar, Parel Arterial #1",motorway,4,True,19.075109,72.840217
+101,mumbai,"Dadar, Parel Arterial #2",trunk,6,False,19.06206,72.865293
+102,mumbai,"Dadar, Parel Arterial #3",primary,4,True,19.053036,72.857991
+103,mumbai,"Dadar, Parel Arterial #4",secondary,2,False,19.053911,72.878957
+104,mumbai,"Dadar, Parel Arterial #5",motorway,4,True,19.052563,72.889382
+105,mumbai,"Dadar, Parel Arterial #6",trunk,6,False,19.088661,72.858785
+106,mumbai,"Dadar, Parel Arterial #7",primary,4,True,19.051544,72.862162
+107,mumbai,"Dadar, Parel Arterial #8",secondary,2,False,19.075765,72.878145
+108,mumbai,"Dadar, Parel Arterial #9",motorway,4,True,19.056367,72.871842
+109,mumbai,"Dadar, Parel Arterial #10",trunk,6,False,19.030997,72.866848
+110,mumbai,"Dadar, Parel Arterial #11",primary,4,True,19.046454,72.853889
+111,mumbai,"Dadar, Parel Arterial #12",secondary,2,False,19.054924,72.856538
+200,mumbai,Andheri Arterial #1,motorway,4,True,19.107223,72.819741
+201,mumbai,Andheri Arterial #2,trunk,6,False,19.110094,72.831624
+202,mumbai,Andheri Arterial #3,primary,4,True,19.108614,72.865783
+203,mumbai,Andheri Arterial #4,secondary,2,False,19.137693,72.851683
+204,mumbai,Andheri Arterial #5,motorway,4,True,19.136573,72.859643
+205,mumbai,Andheri Arterial #6,trunk,6,False,19.129268,72.854403
+206,mumbai,Andheri Arterial #7,primary,4,True,19.101665,72.872349
+207,mumbai,Andheri Arterial #8,secondary,2,False,19.123135,72.852946
+208,mumbai,Andheri Arterial #9,motorway,4,True,19.122598,72.845719
+209,mumbai,Andheri Arterial #10,trunk,6,False,19.103587,72.847785
+210,mumbai,Andheri Arterial #11,primary,4,True,19.119407,72.835845
+211,mumbai,Andheri Arterial #12,secondary,2,False,19.099621,72.844948
+300,mumbai,Chembur Arterial #1,motorway,4,True,19.049462,72.915923
+301,mumbai,Chembur Arterial #2,trunk,6,False,19.069716,72.879106
+302,mumbai,Chembur Arterial #3,primary,4,True,19.051073,72.903632
+303,mumbai,Chembur Arterial #4,secondary,2,False,19.062786,72.894769
+304,mumbai,Chembur Arterial #5,motorway,4,True,19.070819,72.896171
+305,mumbai,Chembur Arterial #6,trunk,6,False,19.077165,72.896876
+306,mumbai,Chembur Arterial #7,primary,4,True,19.045687,72.890884
+307,mumbai,Chembur Arterial #8,secondary,2,False,19.029139,72.936285
+308,mumbai,Chembur Arterial #9,motorway,4,True,19.041952,72.907011
+309,mumbai,Chembur Arterial #10,trunk,6,False,19.039691,72.893278
+310,mumbai,Chembur Arterial #11,primary,4,True,19.039243,72.900674
+311,mumbai,Chembur Arterial #12,secondary,2,False,19.051626,72.891825
+400,mumbai,Borivali Arterial #1,motorway,4,True,19.229671,72.835689
+401,mumbai,Borivali Arterial #2,trunk,6,False,19.221523,72.85605
+402,mumbai,Borivali Arterial #3,primary,4,True,19.251223,72.842581
+403,mumbai,Borivali Arterial #4,secondary,2,False,19.228014,72.866473
+404,mumbai,Borivali Arterial #5,motorway,4,True,19.218624,72.835512
+405,mumbai,Borivali Arterial #6,trunk,6,False,19.242243,72.835473
+406,mumbai,Borivali Arterial #7,primary,4,True,19.242174,72.884835
+407,mumbai,Borivali Arterial #8,secondary,2,False,19.2411,72.850879
+408,mumbai,Borivali Arterial #9,motorway,4,True,19.240917,72.877731
+409,mumbai,Borivali Arterial #10,trunk,6,False,19.250788,72.871073
+410,mumbai,Borivali Arterial #11,primary,4,True,19.236832,72.828132
+411,mumbai,Borivali Arterial #12,secondary,2,False,19.232855,72.846784
+500,mumbai,Mulund Arterial #1,motorway,4,True,19.194254,72.952712
+501,mumbai,Mulund Arterial #2,trunk,6,False,19.15199,72.916971
+502,mumbai,Mulund Arterial #3,primary,4,True,19.171608,72.928425
+503,mumbai,Mulund Arterial #4,secondary,2,False,19.192417,72.950924
+504,mumbai,Mulund Arterial #5,motorway,4,True,19.201839,72.912983
+505,mumbai,Mulund Arterial #6,trunk,6,False,19.177923,72.934389
+506,mumbai,Mulund Arterial #7,primary,4,True,19.175689,72.931178
+507,mumbai,Mulund Arterial #8,secondary,2,False,19.179571,72.936648
+508,mumbai,Mulund Arterial #9,motorway,4,True,19.177748,72.95007
+509,mumbai,Mulund Arterial #10,trunk,6,False,19.181851,72.948026
+510,mumbai,Mulund Arterial #11,primary,4,True,19.172363,72.950638
+511,mumbai,Mulund Arterial #12,secondary,2,False,19.18405,72.939423
+600,mumbai,Powai Arterial #1,motorway,4,True,19.134097,72.919708
+601,mumbai,Powai Arterial #2,trunk,6,False,19.1139,72.923861
+602,mumbai,Powai Arterial #3,primary,4,True,19.125673,72.92521
+603,mumbai,Powai Arterial #4,secondary,2,False,19.085182,72.872746
+604,mumbai,Powai Arterial #5,motorway,4,True,19.14039,72.906132
+605,mumbai,Powai Arterial #6,trunk,6,False,19.103776,72.92003
+606,mumbai,Powai Arterial #7,primary,4,True,19.110686,72.91769
+607,mumbai,Powai Arterial #8,secondary,2,False,19.120004,72.88834
+608,mumbai,Powai Arterial #9,motorway,4,True,19.128931,72.915052
+609,mumbai,Powai Arterial #10,trunk,6,False,19.107742,72.906428
+610,mumbai,Powai Arterial #11,primary,4,True,19.136621,72.913661
+611,mumbai,Powai Arterial #12,secondary,2,False,19.099331,72.928779
+700,mumbai,Goregaon Arterial #1,motorway,4,True,19.181975,72.846381
+701,mumbai,Goregaon Arterial #2,trunk,6,False,19.170118,72.834712
+702,mumbai,Goregaon Arterial #3,primary,4,True,19.187828,72.855389
+703,mumbai,Goregaon Arterial #4,secondary,2,False,19.187526,72.831201
+704,mumbai,Goregaon Arterial #5,motorway,4,True,19.174301,72.85734
+705,mumbai,Goregaon Arterial #6,trunk,6,False,19.163699,72.844568
+706,mumbai,Goregaon Arterial #7,primary,4,True,19.17562,72.828683
+707,mumbai,Goregaon Arterial #8,secondary,2,False,19.157732,72.838208
+708,mumbai,Goregaon Arterial #9,motorway,4,True,19.152617,72.840555
+709,mumbai,Goregaon Arterial #10,trunk,6,False,19.197319,72.855348
+710,mumbai,Goregaon Arterial #11,primary,4,True,19.176391,72.84702
+711,mumbai,Goregaon Arterial #12,secondary,2,False,19.174129,72.834959
+800,mumbai,Worli Arterial #1,motorway,4,True,18.98371,72.832518
+801,mumbai,Worli Arterial #2,trunk,6,False,19.002001,72.831349
+802,mumbai,Worli Arterial #3,primary,4,True,19.019882,72.868121
+803,mumbai,Worli Arterial #4,secondary,2,False,18.989782,72.803013
+804,mumbai,Worli Arterial #5,motorway,4,True,19.016921,72.850434
+805,mumbai,Worli Arterial #6,trunk,6,False,18.985493,72.836872
+806,mumbai,Worli Arterial #7,primary,4,True,19.008891,72.832397
+807,mumbai,Worli Arterial #8,secondary,2,False,18.995379,72.807337
+808,mumbai,Worli Arterial #9,motorway,4,True,18.996401,72.813299
+809,mumbai,Worli Arterial #10,trunk,6,False,19.01957,72.834001
+810,mumbai,Worli Arterial #11,primary,4,True,18.970245,72.821654
+811,mumbai,Worli Arterial #12,secondary,2,False,18.990478,72.835924
+900,mumbai,Kurla Arterial #1,motorway,4,True,19.108415,72.914165
+901,mumbai,Kurla Arterial #2,trunk,6,False,19.063068,72.901965
+902,mumbai,Kurla Arterial #3,primary,4,True,19.08307,72.861008
+903,mumbai,Kurla Arterial #4,secondary,2,False,19.080734,72.892351
+904,mumbai,Kurla Arterial #5,motorway,4,True,19.095322,72.909007
+905,mumbai,Kurla Arterial #6,trunk,6,False,19.07013,72.899429
+906,mumbai,Kurla Arterial #7,primary,4,True,19.085132,72.899844
+907,mumbai,Kurla Arterial #8,secondary,2,False,19.085202,72.882431
+908,mumbai,Kurla Arterial #9,motorway,4,True,19.063573,72.911212
+909,mumbai,Kurla Arterial #10,trunk,6,False,19.112957,72.886442
+910,mumbai,Kurla Arterial #11,primary,4,True,19.077802,72.900135
+911,mumbai,Kurla Arterial #12,secondary,2,False,19.093351,72.905131
+0,pune,Shivajinagar Arterial #1,motorway,4,True,18.527188,73.84399
+1,pune,Shivajinagar Arterial #2,trunk,6,False,18.535148,73.869572
+2,pune,Shivajinagar Arterial #3,primary,4,True,18.550858,73.838803
+3,pune,Shivajinagar Arterial #4,secondary,2,False,18.508555,73.835198
+4,pune,Shivajinagar Arterial #5,motorway,4,True,18.54173,73.83393
+5,pune,Shivajinagar Arterial #6,trunk,6,False,18.532787,73.865909
+6,pune,Shivajinagar Arterial #7,primary,4,True,18.511094,73.85272
+7,pune,Shivajinagar Arterial #8,secondary,2,False,18.529072,73.841952
+8,pune,Shivajinagar Arterial #9,motorway,4,True,18.549845,73.854094
+9,pune,Shivajinagar Arterial #10,trunk,6,False,18.577709,73.843844
+10,pune,Shivajinagar Arterial #11,primary,4,True,18.540157,73.847293
+11,pune,Shivajinagar Arterial #12,secondary,2,False,18.538592,73.860711
+100,pune,Hinjewadi Arterial #1,motorway,4,True,18.58914,73.756314
+101,pune,Hinjewadi Arterial #2,trunk,6,False,18.576083,73.749384
+102,pune,Hinjewadi Arterial #3,primary,4,True,18.567536,73.762725
+103,pune,Hinjewadi Arterial #4,secondary,2,False,18.566711,73.773122
+104,pune,Hinjewadi Arterial #5,motorway,4,True,18.548369,73.764358
+105,pune,Hinjewadi Arterial #6,trunk,6,False,18.576009,73.755985
+106,pune,Hinjewadi Arterial #7,primary,4,True,18.557302,73.742306
+107,pune,Hinjewadi Arterial #8,secondary,2,False,18.596488,73.749354
+108,pune,Hinjewadi Arterial #9,motorway,4,True,18.578527,73.769494
+109,pune,Hinjewadi Arterial #10,trunk,6,False,18.591885,73.768799
+110,pune,Hinjewadi Arterial #11,primary,4,True,18.560923,73.749008
+111,pune,Hinjewadi Arterial #12,secondary,2,False,18.565339,73.750438
+200,pune,Kharadi Arterial #1,motorway,4,True,18.5542,73.939509
+201,pune,Kharadi Arterial #2,trunk,6,False,18.553959,73.945863
+202,pune,Kharadi Arterial #3,primary,4,True,18.580033,73.918649
+203,pune,Kharadi Arterial #4,secondary,2,False,18.540018,73.953892
+204,pune,Kharadi Arterial #5,motorway,4,True,18.576494,73.914478
+205,pune,Kharadi Arterial #6,trunk,6,False,18.547074,73.949201
+206,pune,Kharadi Arterial #7,primary,4,True,18.54847,73.960859
+207,pune,Kharadi Arterial #8,secondary,2,False,18.564788,73.930328
+208,pune,Kharadi Arterial #9,motorway,4,True,18.561688,73.93121
+209,pune,Kharadi Arterial #10,trunk,6,False,18.554449,73.943529
+210,pune,Kharadi Arterial #11,primary,4,True,18.591976,73.93904
+211,pune,Kharadi Arterial #12,secondary,2,False,18.55834,73.941316
+300,pune,Katraj Arterial #1,motorway,4,True,18.468051,73.854001
+301,pune,Katraj Arterial #2,trunk,6,False,18.457778,73.840729
+302,pune,Katraj Arterial #3,primary,4,True,18.470648,73.871377
+303,pune,Katraj Arterial #4,secondary,2,False,18.489741,73.861077
+304,pune,Katraj Arterial #5,motorway,4,True,18.454451,73.830494
+305,pune,Katraj Arterial #6,trunk,6,False,18.452816,73.860994
+306,pune,Katraj Arterial #7,primary,4,True,18.456475,73.868585
+307,pune,Katraj Arterial #8,secondary,2,False,18.44952,73.860585
+308,pune,Katraj Arterial #9,motorway,4,True,18.451603,73.866357
+309,pune,Katraj Arterial #10,trunk,6,False,18.466977,73.853081
+310,pune,Katraj Arterial #11,primary,4,True,18.455388,73.850992
+311,pune,Katraj Arterial #12,secondary,2,False,18.447047,73.854242
+400,pune,Hadapsar Arterial #1,motorway,4,True,18.500798,73.947118
+401,pune,Hadapsar Arterial #2,trunk,6,False,18.53499,73.93859
+402,pune,Hadapsar Arterial #3,primary,4,True,18.509247,73.920324
+403,pune,Hadapsar Arterial #4,secondary,2,False,18.481148,73.91269
+404,pune,Hadapsar Arterial #5,motorway,4,True,18.52319,73.918445
+405,pune,Hadapsar Arterial #6,trunk,6,False,18.526472,73.931035
+406,pune,Hadapsar Arterial #7,primary,4,True,18.513639,73.931179
+407,pune,Hadapsar Arterial #8,secondary,2,False,18.524118,73.926678
+408,pune,Hadapsar Arterial #9,motorway,4,True,18.514763,73.925292
+409,pune,Hadapsar Arterial #10,trunk,6,False,18.518913,73.918252
+410,pune,Hadapsar Arterial #11,primary,4,True,18.526801,73.930442
+411,pune,Hadapsar Arterial #12,secondary,2,False,18.552938,73.919433
+500,pune,Aundh Arterial #1,motorway,4,True,18.61728,73.828307
+501,pune,Aundh Arterial #2,trunk,6,False,18.601779,73.809335
+502,pune,Aundh Arterial #3,primary,4,True,18.602264,73.823455
+503,pune,Aundh Arterial #4,secondary,2,False,18.575317,73.821749
+504,pune,Aundh Arterial #5,motorway,4,True,18.598703,73.813353
+505,pune,Aundh Arterial #6,trunk,6,False,18.642048,73.836052
+506,pune,Aundh Arterial #7,primary,4,True,18.618592,73.800066
+507,pune,Aundh Arterial #8,secondary,2,False,18.59483,73.806791
+508,pune,Aundh Arterial #9,motorway,4,True,18.60372,73.836748
+509,pune,Aundh Arterial #10,trunk,6,False,18.631322,73.829678
+510,pune,Aundh Arterial #11,primary,4,True,18.622473,73.829664
+511,pune,Aundh Arterial #12,secondary,2,False,18.594363,73.806462
+600,pune,Kothrud Arterial #1,motorway,4,True,18.516127,73.818614
+601,pune,Kothrud Arterial #2,trunk,6,False,18.501441,73.825251
+602,pune,Kothrud Arterial #3,primary,4,True,18.466284,73.791467
+603,pune,Kothrud Arterial #4,secondary,2,False,18.48991,73.791639
+604,pune,Kothrud Arterial #5,motorway,4,True,18.486197,73.786857
+605,pune,Kothrud Arterial #6,trunk,6,False,18.522135,73.820271
+606,pune,Kothrud Arterial #7,primary,4,True,18.487828,73.790903
+607,pune,Kothrud Arterial #8,secondary,2,False,18.502923,73.818974
+608,pune,Kothrud Arterial #9,motorway,4,True,18.49865,73.830625
+609,pune,Kothrud Arterial #10,trunk,6,False,18.491974,73.796234
+610,pune,Kothrud Arterial #11,primary,4,True,18.513762,73.802156
+611,pune,Kothrud Arterial #12,secondary,2,False,18.493885,73.802289
+700,pune,Koregaon Park Arterial #1,motorway,4,True,18.51845,73.882634
+701,pune,Koregaon Park Arterial #2,trunk,6,False,18.535269,73.887028
+702,pune,Koregaon Park Arterial #3,primary,4,True,18.539725,73.896106
+703,pune,Koregaon Park Arterial #4,secondary,2,False,18.545477,73.895767
+704,pune,Koregaon Park Arterial #5,motorway,4,True,18.51829,73.883238
+705,pune,Koregaon Park Arterial #6,trunk,6,False,18.519598,73.876953
+706,pune,Koregaon Park Arterial #7,primary,4,True,18.517269,73.893281
+707,pune,Koregaon Park Arterial #8,secondary,2,False,18.522072,73.892794
+708,pune,Koregaon Park Arterial #9,motorway,4,True,18.515046,73.878719
+709,pune,Koregaon Park Arterial #10,trunk,6,False,18.534443,73.883349
+710,pune,Koregaon Park Arterial #11,primary,4,True,18.522807,73.891128
+711,pune,Koregaon Park Arterial #12,secondary,2,False,18.539621,73.897059
+800,pune,Wakad Arterial #1,motorway,4,True,18.569456,73.756081
+801,pune,Wakad Arterial #2,trunk,6,False,18.609321,73.777196
+802,pune,Wakad Arterial #3,primary,4,True,18.587878,73.761358
+803,pune,Wakad Arterial #4,secondary,2,False,18.584687,73.787655
+804,pune,Wakad Arterial #5,motorway,4,True,18.601861,73.772823
+805,pune,Wakad Arterial #6,trunk,6,False,18.578068,73.763866
+806,pune,Wakad Arterial #7,primary,4,True,18.587535,73.770668
+807,pune,Wakad Arterial #8,secondary,2,False,18.597932,73.77721
+808,pune,Wakad Arterial #9,motorway,4,True,18.571425,73.76369
+809,pune,Wakad Arterial #10,trunk,6,False,18.606916,73.766703
+810,pune,Wakad Arterial #11,primary,4,True,18.591114,73.758302
+811,pune,Wakad Arterial #12,secondary,2,False,18.609758,73.807252
+900,pune,Kondhwa Arterial #1,motorway,4,True,18.486943,73.888328
+901,pune,Kondhwa Arterial #2,trunk,6,False,18.506999,73.887771
+902,pune,Kondhwa Arterial #3,primary,4,True,18.484858,73.912224
+903,pune,Kondhwa Arterial #4,secondary,2,False,18.483105,73.901985
+904,pune,Kondhwa Arterial #5,motorway,4,True,18.452044,73.884051
+905,pune,Kondhwa Arterial #6,trunk,6,False,18.465359,73.884819
+906,pune,Kondhwa Arterial #7,primary,4,True,18.475228,73.890235
+907,pune,Kondhwa Arterial #8,secondary,2,False,18.457334,73.876472
+908,pune,Kondhwa Arterial #9,motorway,4,True,18.511485,73.880708
+909,pune,Kondhwa Arterial #10,trunk,6,False,18.457468,73.899891
+910,pune,Kondhwa Arterial #11,primary,4,True,18.457843,73.904525
+911,pune,Kondhwa Arterial #12,secondary,2,False,18.474078,73.887478
+0,hyderabad,Khairatabad Arterial #1,motorway,4,True,17.413567,78.455033
+1,hyderabad,Khairatabad Arterial #2,trunk,6,False,17.413066,78.440101
+2,hyderabad,Khairatabad Arterial #3,primary,4,True,17.438566,78.442263
+3,hyderabad,Khairatabad Arterial #4,secondary,2,False,17.413352,78.450313
+4,hyderabad,Khairatabad Arterial #5,motorway,4,True,17.401898,78.420488
+5,hyderabad,Khairatabad Arterial #6,trunk,6,False,17.414507,78.388594
+6,hyderabad,Khairatabad Arterial #7,primary,4,True,17.438447,78.443602
+7,hyderabad,Khairatabad Arterial #8,secondary,2,False,17.429553,78.45568
+8,hyderabad,Khairatabad Arterial #9,motorway,4,True,17.409344,78.441786
+9,hyderabad,Khairatabad Arterial #10,trunk,6,False,17.43991,78.422701
+10,hyderabad,Khairatabad Arterial #11,primary,4,True,17.392262,78.437315
+11,hyderabad,Khairatabad Arterial #12,secondary,2,False,17.410374,78.436157
+100,hyderabad,HITEC City Arterial #1,motorway,4,True,17.458733,78.344288
+101,hyderabad,HITEC City Arterial #2,trunk,6,False,17.423904,78.350331
+102,hyderabad,HITEC City Arterial #3,primary,4,True,17.45362,78.35373
+103,hyderabad,HITEC City Arterial #4,secondary,2,False,17.436067,78.338082
+104,hyderabad,HITEC City Arterial #5,motorway,4,True,17.432536,78.348251
+105,hyderabad,HITEC City Arterial #6,trunk,6,False,17.42068,78.332374
+106,hyderabad,HITEC City Arterial #7,primary,4,True,17.4329,78.340146
+107,hyderabad,HITEC City Arterial #8,secondary,2,False,17.449559,78.359615
+108,hyderabad,HITEC City Arterial #9,motorway,4,True,17.451861,78.3872
+109,hyderabad,HITEC City Arterial #10,trunk,6,False,17.433941,78.339486
+110,hyderabad,HITEC City Arterial #11,primary,4,True,17.44484,78.358761
+111,hyderabad,HITEC City Arterial #12,secondary,2,False,17.444596,78.346049
+200,hyderabad,Charminar Arterial #1,motorway,4,True,17.359729,78.496653
+201,hyderabad,Charminar Arterial #2,trunk,6,False,17.335835,78.487709
+202,hyderabad,Charminar Arterial #3,primary,4,True,17.360565,78.499263
+203,hyderabad,Charminar Arterial #4,secondary,2,False,17.366891,78.455988
+204,hyderabad,Charminar Arterial #5,motorway,4,True,17.37845,78.467958
+205,hyderabad,Charminar Arterial #6,trunk,6,False,17.352201,78.466874
+206,hyderabad,Charminar Arterial #7,primary,4,True,17.35269,78.479641
+207,hyderabad,Charminar Arterial #8,secondary,2,False,17.363565,78.489711
+208,hyderabad,Charminar Arterial #9,motorway,4,True,17.356206,78.468128
+209,hyderabad,Charminar Arterial #10,trunk,6,False,17.353147,78.480012
+210,hyderabad,Charminar Arterial #11,primary,4,True,17.361049,78.478293
+211,hyderabad,Charminar Arterial #12,secondary,2,False,17.362701,78.455705
+300,hyderabad,Secunderabad Arterial #1,motorway,4,True,17.42248,78.496189
+301,hyderabad,Secunderabad Arterial #2,trunk,6,False,17.434535,78.489338
+302,hyderabad,Secunderabad Arterial #3,primary,4,True,17.444177,78.518002
+303,hyderabad,Secunderabad Arterial #4,secondary,2,False,17.421148,78.502363
+304,hyderabad,Secunderabad Arterial #5,motorway,4,True,17.442094,78.514913
+305,hyderabad,Secunderabad Arterial #6,trunk,6,False,17.438925,78.468335
+306,hyderabad,Secunderabad Arterial #7,primary,4,True,17.453536,78.483409
+307,hyderabad,Secunderabad Arterial #8,secondary,2,False,17.453707,78.490814
+308,hyderabad,Secunderabad Arterial #9,motorway,4,True,17.441149,78.491007
+309,hyderabad,Secunderabad Arterial #10,trunk,6,False,17.446774,78.475766
+310,hyderabad,Secunderabad Arterial #11,primary,4,True,17.418501,78.501356
+311,hyderabad,Secunderabad Arterial #12,secondary,2,False,17.421113,78.478449
+400,hyderabad,Kukatpally Arterial #1,motorway,4,True,17.514379,78.387368
+401,hyderabad,Kukatpally Arterial #2,trunk,6,False,17.510821,78.389251
+402,hyderabad,Kukatpally Arterial #3,primary,4,True,17.475734,78.405592
+403,hyderabad,Kukatpally Arterial #4,secondary,2,False,17.504278,78.410598
+404,hyderabad,Kukatpally Arterial #5,motorway,4,True,17.517037,78.377997
+405,hyderabad,Kukatpally Arterial #6,trunk,6,False,17.467825,78.392329
+406,hyderabad,Kukatpally Arterial #7,primary,4,True,17.490717,78.408696
+407,hyderabad,Kukatpally Arterial #8,secondary,2,False,17.480309,78.391217
+408,hyderabad,Kukatpally Arterial #9,motorway,4,True,17.483922,78.396011
+409,hyderabad,Kukatpally Arterial #10,trunk,6,False,17.491479,78.405654
+410,hyderabad,Kukatpally Arterial #11,primary,4,True,17.520217,78.387234
+411,hyderabad,Kukatpally Arterial #12,secondary,2,False,17.474815,78.399311
+500,hyderabad,LB Nagar Arterial #1,motorway,4,True,17.364588,78.522417
+501,hyderabad,LB Nagar Arterial #2,trunk,6,False,17.361714,78.54208
+502,hyderabad,LB Nagar Arterial #3,primary,4,True,17.361167,78.521786
+503,hyderabad,LB Nagar Arterial #4,secondary,2,False,17.345459,78.547865
+504,hyderabad,LB Nagar Arterial #5,motorway,4,True,17.371663,78.557382
+505,hyderabad,LB Nagar Arterial #6,trunk,6,False,17.34218,78.561884
+506,hyderabad,LB Nagar Arterial #7,primary,4,True,17.35226,78.562977
+507,hyderabad,LB Nagar Arterial #8,secondary,2,False,17.342112,78.528098
+508,hyderabad,LB Nagar Arterial #9,motorway,4,True,17.345893,78.540807
+509,hyderabad,LB Nagar Arterial #10,trunk,6,False,17.368484,78.551605
+510,hyderabad,LB Nagar Arterial #11,primary,4,True,17.361138,78.529705
+511,hyderabad,LB Nagar Arterial #12,secondary,2,False,17.335619,78.530913
+600,hyderabad,Jubilee Hills Arterial #1,motorway,4,True,17.444373,78.398174
+601,hyderabad,Jubilee Hills Arterial #2,trunk,6,False,17.439535,78.413384
+602,hyderabad,Jubilee Hills Arterial #3,primary,4,True,17.440928,78.399717
+603,hyderabad,Jubilee Hills Arterial #4,secondary,2,False,17.39903,78.388726
+604,hyderabad,Jubilee Hills Arterial #5,motorway,4,True,17.446291,78.398116
+605,hyderabad,Jubilee Hills Arterial #6,trunk,6,False,17.454662,78.40203
+606,hyderabad,Jubilee Hills Arterial #7,primary,4,True,17.421542,78.414002
+607,hyderabad,Jubilee Hills Arterial #8,secondary,2,False,17.425288,78.407088
+608,hyderabad,Jubilee Hills Arterial #9,motorway,4,True,17.434599,78.427516
+609,hyderabad,Jubilee Hills Arterial #10,trunk,6,False,17.422412,78.402102
+610,hyderabad,Jubilee Hills Arterial #11,primary,4,True,17.451808,78.396622
+611,hyderabad,Jubilee Hills Arterial #12,secondary,2,False,17.423609,78.421553
+700,hyderabad,Uppal Arterial #1,motorway,4,True,17.431852,78.562357
+701,hyderabad,Uppal Arterial #2,trunk,6,False,17.410977,78.548656
+702,hyderabad,Uppal Arterial #3,primary,4,True,17.418467,78.525594
+703,hyderabad,Uppal Arterial #4,secondary,2,False,17.391828,78.554485
+704,hyderabad,Uppal Arterial #5,motorway,4,True,17.421205,78.559524
+705,hyderabad,Uppal Arterial #6,trunk,6,False,17.408396,78.53546
+706,hyderabad,Uppal Arterial #7,primary,4,True,17.418315,78.551227
+707,hyderabad,Uppal Arterial #8,secondary,2,False,17.400584,78.533164
+708,hyderabad,Uppal Arterial #9,motorway,4,True,17.42011,78.547754
+709,hyderabad,Uppal Arterial #10,trunk,6,False,17.395509,78.551979
+710,hyderabad,Uppal Arterial #11,primary,4,True,17.408038,78.561951
+711,hyderabad,Uppal Arterial #12,secondary,2,False,17.406312,78.52776
+800,hyderabad,Kondapur Arterial #1,motorway,4,True,17.441999,78.360529
+801,hyderabad,Kondapur Arterial #2,trunk,6,False,17.458461,78.35347
+802,hyderabad,Kondapur Arterial #3,primary,4,True,17.479987,78.37967
+803,hyderabad,Kondapur Arterial #4,secondary,2,False,17.461549,78.384186
+804,hyderabad,Kondapur Arterial #5,motorway,4,True,17.496397,78.379564
+805,hyderabad,Kondapur Arterial #6,trunk,6,False,17.451692,78.359386
+806,hyderabad,Kondapur Arterial #7,primary,4,True,17.455915,78.369419
+807,hyderabad,Kondapur Arterial #8,secondary,2,False,17.451608,78.379388
+808,hyderabad,Kondapur Arterial #9,motorway,4,True,17.481866,78.360522
+809,hyderabad,Kondapur Arterial #10,trunk,6,False,17.465748,78.365473
+810,hyderabad,Kondapur Arterial #11,primary,4,True,17.4715,78.3648
+811,hyderabad,Kondapur Arterial #12,secondary,2,False,17.465114,78.39175
+900,hyderabad,Attapur Arterial #1,motorway,4,True,17.328039,78.426511
+901,hyderabad,Attapur Arterial #2,trunk,6,False,17.341853,78.42843
+902,hyderabad,Attapur Arterial #3,primary,4,True,17.351822,78.385816
+903,hyderabad,Attapur Arterial #4,secondary,2,False,17.327141,78.414651
+904,hyderabad,Attapur Arterial #5,motorway,4,True,17.352116,78.442553
+905,hyderabad,Attapur Arterial #6,trunk,6,False,17.32775,78.434882
+906,hyderabad,Attapur Arterial #7,primary,4,True,17.334907,78.425575
+907,hyderabad,Attapur Arterial #8,secondary,2,False,17.334518,78.391601
+908,hyderabad,Attapur Arterial #9,motorway,4,True,17.360549,78.391181
+909,hyderabad,Attapur Arterial #10,trunk,6,False,17.341282,78.415254
+910,hyderabad,Attapur Arterial #11,primary,4,True,17.338324,78.433506
+911,hyderabad,Attapur Arterial #12,secondary,2,False,17.332432,78.410636
+0,chennai,George Town Arterial #1,motorway,4,True,13.090331,80.301572
+1,chennai,George Town Arterial #2,trunk,6,False,13.09971,80.260526
+2,chennai,George Town Arterial #3,primary,4,True,13.112191,80.279225
+3,chennai,George Town Arterial #4,secondary,2,False,13.083877,80.287971
+4,chennai,George Town Arterial #5,motorway,4,True,13.08713,80.292985
+5,chennai,George Town Arterial #6,trunk,6,False,13.061334,80.269955
+6,chennai,George Town Arterial #7,primary,4,True,13.065938,80.264309
+7,chennai,George Town Arterial #8,secondary,2,False,13.115467,80.283013
+8,chennai,George Town Arterial #9,motorway,4,True,13.087088,80.278183
+9,chennai,George Town Arterial #10,trunk,6,False,13.097502,80.269022
+10,chennai,George Town Arterial #11,primary,4,True,13.080074,80.265385
+11,chennai,George Town Arterial #12,secondary,2,False,13.087708,80.286161
+100,chennai,Adyar Arterial #1,motorway,4,True,12.991642,80.230793
+101,chennai,Adyar Arterial #2,trunk,6,False,12.969601,80.24801
+102,chennai,Adyar Arterial #3,primary,4,True,12.984582,80.238503
+103,chennai,Adyar Arterial #4,secondary,2,False,12.992148,80.205832
+104,chennai,Adyar Arterial #5,motorway,4,True,12.968311,80.221644
+105,chennai,Adyar Arterial #6,trunk,6,False,12.96076,80.212416
+106,chennai,Adyar Arterial #7,primary,4,True,12.959095,80.238446
+107,chennai,Adyar Arterial #8,secondary,2,False,12.985269,80.236485
+108,chennai,Adyar Arterial #9,motorway,4,True,12.996476,80.228829
+109,chennai,Adyar Arterial #10,trunk,6,False,13.00179,80.204188
+110,chennai,Adyar Arterial #11,primary,4,True,12.976946,80.218095
+111,chennai,Adyar Arterial #12,secondary,2,False,12.997014,80.213236
+200,chennai,Sholinganallur Arterial #1,motorway,4,True,12.919751,80.216812
+201,chennai,Sholinganallur Arterial #2,trunk,6,False,12.915466,80.224281
+202,chennai,Sholinganallur Arterial #3,primary,4,True,12.947412,80.203845
+203,chennai,Sholinganallur Arterial #4,secondary,2,False,12.899479,80.229472
+204,chennai,Sholinganallur Arterial #5,motorway,4,True,12.898724,80.225497
+205,chennai,Sholinganallur Arterial #6,trunk,6,False,12.896958,80.227161
+206,chennai,Sholinganallur Arterial #7,primary,4,True,12.9354,80.242562
+207,chennai,Sholinganallur Arterial #8,secondary,2,False,12.911203,80.218462
+208,chennai,Sholinganallur Arterial #9,motorway,4,True,12.897763,80.210275
+209,chennai,Sholinganallur Arterial #10,trunk,6,False,12.904524,80.233293
+210,chennai,Sholinganallur Arterial #11,primary,4,True,12.91465,80.234606
+211,chennai,Sholinganallur Arterial #12,secondary,2,False,12.927579,80.220399
+300,chennai,Ambattur Arterial #1,motorway,4,True,13.090347,80.183874
+301,chennai,Ambattur Arterial #2,trunk,6,False,13.103679,80.182802
+302,chennai,Ambattur Arterial #3,primary,4,True,13.105363,80.187952
+303,chennai,Ambattur Arterial #4,secondary,2,False,13.094813,80.178943
+304,chennai,Ambattur Arterial #5,motorway,4,True,13.089756,80.176123
+305,chennai,Ambattur Arterial #6,trunk,6,False,13.091576,80.183174
+306,chennai,Ambattur Arterial #7,primary,4,True,13.107466,80.165029
+307,chennai,Ambattur Arterial #8,secondary,2,False,13.069899,80.17694
+308,chennai,Ambattur Arterial #9,motorway,4,True,13.096171,80.188412
+309,chennai,Ambattur Arterial #10,trunk,6,False,13.108457,80.185832
+310,chennai,Ambattur Arterial #11,primary,4,True,13.101122,80.198041
+311,chennai,Ambattur Arterial #12,secondary,2,False,13.079705,80.175366
+400,chennai,Tondiarpet Arterial #1,motorway,4,True,13.133367,80.293053
+401,chennai,Tondiarpet Arterial #2,trunk,6,False,13.094375,80.310152
+402,chennai,Tondiarpet Arterial #3,primary,4,True,13.154306,80.276539
+403,chennai,Tondiarpet Arterial #4,secondary,2,False,13.126893,80.309423
+404,chennai,Tondiarpet Arterial #5,motorway,4,True,13.142559,80.299933
+405,chennai,Tondiarpet Arterial #6,trunk,6,False,13.117106,80.303425
+406,chennai,Tondiarpet Arterial #7,primary,4,True,13.129855,80.284077
+407,chennai,Tondiarpet Arterial #8,secondary,2,False,13.131393,80.283901
+408,chennai,Tondiarpet Arterial #9,motorway,4,True,13.169709,80.305874
+409,chennai,Tondiarpet Arterial #10,trunk,6,False,13.124366,80.296414
+410,chennai,Tondiarpet Arterial #11,primary,4,True,13.130999,80.288414
+411,chennai,Tondiarpet Arterial #12,secondary,2,False,13.140633,80.301564
+500,chennai,Guindy Arterial #1,motorway,4,True,13.031202,80.194383
+501,chennai,Guindy Arterial #2,trunk,6,False,13.010263,80.236366
+502,chennai,Guindy Arterial #3,primary,4,True,13.009719,80.185131
+503,chennai,Guindy Arterial #4,secondary,2,False,13.013585,80.215074
+504,chennai,Guindy Arterial #5,motorway,4,True,12.990985,80.208786
+505,chennai,Guindy Arterial #6,trunk,6,False,13.015159,80.200231
+506,chennai,Guindy Arterial #7,primary,4,True,13.018909,80.233356
+507,chennai,Guindy Arterial #8,secondary,2,False,13.013663,80.210041
+508,chennai,Guindy Arterial #9,motorway,4,True,12.993957,80.225232
+509,chennai,Guindy Arterial #10,trunk,6,False,13.010641,80.170952
+510,chennai,Guindy Arterial #11,primary,4,True,13.003129,80.234739
+511,chennai,Guindy Arterial #12,secondary,2,False,13.005092,80.176108
+600,chennai,T. Nagar Arterial #1,motorway,4,True,13.050978,80.239968
+601,chennai,T. Nagar Arterial #2,trunk,6,False,13.053289,80.227476
+602,chennai,T. Nagar Arterial #3,primary,4,True,13.038089,80.254244
+603,chennai,T. Nagar Arterial #4,secondary,2,False,13.032908,80.263814
+604,chennai,T. Nagar Arterial #5,motorway,4,True,13.027165,80.244449
+605,chennai,T. Nagar Arterial #6,trunk,6,False,13.054012,80.252489
+606,chennai,T. Nagar Arterial #7,primary,4,True,13.051712,80.266688
+607,chennai,T. Nagar Arterial #8,secondary,2,False,13.035493,80.238176
+608,chennai,T. Nagar Arterial #9,motorway,4,True,13.021884,80.250883
+609,chennai,T. Nagar Arterial #10,trunk,6,False,13.036664,80.258561
+610,chennai,T. Nagar Arterial #11,primary,4,True,13.028053,80.236414
+611,chennai,T. Nagar Arterial #12,secondary,2,False,13.045989,80.244055
+700,chennai,Porur Arterial #1,motorway,4,True,13.017154,80.149845
+701,chennai,Porur Arterial #2,trunk,6,False,13.046795,80.135556
+702,chennai,Porur Arterial #3,primary,4,True,13.023417,80.131007
+703,chennai,Porur Arterial #4,secondary,2,False,13.034041,80.176775
+704,chennai,Porur Arterial #5,motorway,4,True,13.020521,80.150204
+705,chennai,Porur Arterial #6,trunk,6,False,13.064568,80.160314
+706,chennai,Porur Arterial #7,primary,4,True,13.019579,80.184442
+707,chennai,Porur Arterial #8,secondary,2,False,13.056187,80.165716
+708,chennai,Porur Arterial #9,motorway,4,True,13.013704,80.120857
+709,chennai,Porur Arterial #10,trunk,6,False,13.024826,80.138946
+710,chennai,Porur Arterial #11,primary,4,True,13.032886,80.155577
+711,chennai,Porur Arterial #12,secondary,2,False,13.020055,80.16051
+800,chennai,Perambur Arterial #1,motorway,4,True,13.102718,80.226169
+801,chennai,Perambur Arterial #2,trunk,6,False,13.114971,80.229121
+802,chennai,Perambur Arterial #3,primary,4,True,13.116207,80.202535
+803,chennai,Perambur Arterial #4,secondary,2,False,13.089475,80.228566
+804,chennai,Perambur Arterial #5,motorway,4,True,13.11538,80.251768
+805,chennai,Perambur Arterial #6,trunk,6,False,13.130996,80.225732
+806,chennai,Perambur Arterial #7,primary,4,True,13.112837,80.242833
+807,chennai,Perambur Arterial #8,secondary,2,False,13.110169,80.265729
+808,chennai,Perambur Arterial #9,motorway,4,True,13.111003,80.222806
+809,chennai,Perambur Arterial #10,trunk,6,False,13.112202,80.222168
+810,chennai,Perambur Arterial #11,primary,4,True,13.110969,80.209747
+811,chennai,Perambur Arterial #12,secondary,2,False,13.101421,80.233055
+900,chennai,Chromepet Arterial #1,motorway,4,True,12.928527,80.125081
+901,chennai,Chromepet Arterial #2,trunk,6,False,12.962563,80.123918
+902,chennai,Chromepet Arterial #3,primary,4,True,12.931813,80.115686
+903,chennai,Chromepet Arterial #4,secondary,2,False,12.952128,80.131805
+904,chennai,Chromepet Arterial #5,motorway,4,True,12.936102,80.130262
+905,chennai,Chromepet Arterial #6,trunk,6,False,12.946354,80.138123
+906,chennai,Chromepet Arterial #7,primary,4,True,12.941704,80.12086
+907,chennai,Chromepet Arterial #8,secondary,2,False,12.926659,80.142904
+908,chennai,Chromepet Arterial #9,motorway,4,True,12.917827,80.145507
+909,chennai,Chromepet Arterial #10,trunk,6,False,12.96108,80.117845
+910,chennai,Chromepet Arterial #11,primary,4,True,12.920183,80.120628
+911,chennai,Chromepet Arterial #12,secondary,2,False,12.977359,80.14466

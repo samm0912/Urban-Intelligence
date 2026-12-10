@@ -71,11 +71,14 @@ async function loadAreaRecs() {
   }], UI.plotlyLayout('Zone Suitability Ranking (0–100)', { xaxis: { range: [0, 100] }, yaxis: { autorange: 'reversed' }, margin: { l: 130, t: 40, b: 40, r: 20 } }), UI.plotlyConfig);
 
   if (!aMap) {
-    aMap = L.map('areaMap').setView([{{ selected_city.lat }}, {{ selected_city.lon }}], 11);
-    UI.darkTiles().addTo(aMap);
+    aMap = L.map('areaMap').setView([{{ selected_city.lat }}, {{ selected_city.lon }}], 12);
+    UI.addBaseLayers(aMap);
     aLayer = L.layerGroup().addTo(aMap);
   }
   aLayer.clearLayers();
+  if (rz.length > 1) {
+    aMap.fitBounds(L.latLngBounds(rz.map(z => [z.lat, z.lon])), { padding: [25, 25], maxZoom: 12 });
+  }
   rz.forEach(z => {
     const col = z.rank === 1 ? '#10b981' : (z.rank === 2 ? '#22d3ee' : '#64748b');
     L.circle([z.lat, z.lon], { radius: 2000, color: col, fillColor: col, fillOpacity: 0.35 })

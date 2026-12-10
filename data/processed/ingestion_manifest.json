@@ -1,26 +1,26 @@
 {
-  "run_timestamp_utc": "2026-12-10T13:30:00.225607+00:00",
+  "run_timestamp_utc": "2026-12-10T15:33:16.462279+00:00",
   "datasets": {
     "weather_daily": {
-      "rows": 6576,
+      "rows": 8634,
       "cities": 6,
       "provenance": "REAL_API"
     },
     "air_quality_zone_daily": {
-      "rows": 26316,
-      "zones": 36,
+      "rows": 55320,
+      "zones": 60,
       "provenance": "REAL_API"
     },
     "osm_pois": {
-      "rows": 0,
+      "rows": 183,
       "provenance": "REAL_API"
     },
     "osm_roads": {
-      "rows": 0,
+      "rows": 720,
       "provenance": "REAL_API"
     },
     "zone_accessibility": {
-      "rows": 36,
+      "rows": 60,
       "provenance": "REAL_API"
     },
     "world_bank_india": {
@@ -54,45 +54,49 @@
       }
     },
     "ward_geojsons": {
+      "bengaluru": "bengaluru_wards.geojson",
+      "pune": "pune_wards.geojson",
       "mumbai": "mumbai_wards.geojson",
-      "delhi": "delhi_wards.geojson"
+      "delhi": "delhi_wards.geojson",
+      "chennai": "chennai_wards.geojson",
+      "hyderabad": "hyderabad_wards.geojson"
     },
     "traffic_demo": {
-      "rows": 118584,
+      "rows": 254880,
       "provenance": "CALIBRATED_BENCHMARK_DEMO"
     },
     "water_demo": {
-      "rows": 6576,
+      "rows": 8634,
       "provenance": "CALIBRATED_BENCHMARK_DEMO"
     },
     "energy_demo": {
-      "rows": 6576,
+      "rows": 8634,
       "provenance": "CALIBRATED_BENCHMARK_DEMO"
     },
     "accidents_demo": {
-      "rows": 4200,
+      "rows": 5400,
       "provenance": "CALIBRATED_BENCHMARK_DEMO"
     }
   },
   "eda": {
     "weather_daily": {
-      "rows": 6576,
+      "rows": 8634,
       "cols": 15,
       "missing_cells": 0,
       "duplicate_rows": 0,
       "date_min": "2023-01-01",
-      "date_max": "2025-12-31"
+      "date_max": "2026-12-09"
     },
     "air_quality_zone_daily": {
-      "rows": 26316,
+      "rows": 55320,
       "cols": 28,
       "missing_cells": 0,
       "duplicate_rows": 0,
-      "date_min": "2024-01-01",
-      "date_max": "2025-12-31"
+      "date_min": "2024-06-01",
+      "date_max": "2026-12-09"
     },
     "zone_accessibility": {
-      "rows": 36,
+      "rows": 60,
       "cols": 36,
       "missing_cells": 0,
       "duplicate_rows": 0
@@ -104,31 +108,31 @@
       "duplicate_rows": 0
     },
     "traffic_demo": {
-      "rows": 118584,
+      "rows": 254880,
       "cols": 22,
       "missing_cells": 0,
       "duplicate_rows": 0,
-      "date_min": "2024-07-01",
-      "date_max": "2025-12-31"
+      "date_min": "2025-01-01",
+      "date_max": "2026-12-09"
     },
     "water_demo": {
-      "rows": 6576,
+      "rows": 8634,
       "cols": 18,
       "missing_cells": 0,
       "duplicate_rows": 0,
       "date_min": "2023-01-01",
-      "date_max": "2025-12-31"
+      "date_max": "2026-12-09"
     },
     "energy_demo": {
-      "rows": 6576,
+      "rows": 8634,
       "cols": 18,
       "missing_cells": 0,
       "duplicate_rows": 0,
       "date_min": "2023-01-01",
-      "date_max": "2025-12-31"
+      "date_max": "2026-12-09"
     },
     "accidents_demo": {
-      "rows": 4200,
+      "rows": 5400,
       "cols": 17,
       "missing_cells": 0,
       "duplicate_rows": 0

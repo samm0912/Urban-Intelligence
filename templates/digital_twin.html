@@ -53,18 +53,23 @@ const layerGroups = {};
 async function initTwin() {
   twinData = await UI.apiGet(`/api/digital-twin?city=${cityId}`);
   const c = twinData.city;
-  map = L.map('twinMap').setView([c.lat, c.lon], 11);
-  UI.darkTiles().addTo(map);
+  map = L.map('twinMap').setView([c.lat, c.lon], 12);
+  UI.addBaseLayers(map);
 
   ['wards', 'heat', 'zones', 'hospitals', 'parks', 'schools', 'transit', 'accidents'].forEach(k => {
     layerGroups[k] = L.layerGroup().addTo(map);
   });
 
+  if (twinData.zones && twinData.zones.length > 1) {
+    const bounds = L.latLngBounds(twinData.zones.map(z => [z.lat, z.lon]));
+    map.fitBounds(bounds, { padding: [35, 35], maxZoom: 12 });
+  }
+
   document.getElementById('twinStats').innerHTML = `
     <p><strong>Zones Loaded:</strong> ${twinData.zones.length}</p>
-    <p><strong>Sampled OSM POIs:</strong> ${twinData.pois.length}</p>
+    <p><strong>Mapped Facilities (POIs):</strong> ${twinData.pois.length}</p>
     <p><strong>High-Risk Segments:</strong> ${twinData.high_risk_segments.length}</p>
-    <p><strong>Ward GeoJSON:</strong> ${twinData.has_ward_geojson ? 'Loaded (DataMeet)' : 'Not available (using 6-zone centroid grid)'}</p>
+    <p><strong>Ward GeoJSON:</strong> ${twinData.has_ward_geojson ? 'Loaded (Real Municipal Wards)' : 'Using Zone Grid'}</p>
   `;
   renderLayers();
 }
@@ -105,7 +110,7 @@ function renderLayers() {
   twinData.pois.forEach(p => {
     const cbId = poiMap[p.category];
     if (cbId && document.getElementById(cbId)?.checked) {
-      L.circleMarker([p.lat, p.lon], { radius: 4, color: poiColors[p.category] || '#94a3b8', fillOpacity: 0.85, weight: 1 })
+      L.circleMarker([p.lat, p.lon], { radius: 5.5, color: '#0f172a', fillColor: poiColors[p.category] || '#94a3b8', fillOpacity: 0.92, weight: 1.5 })
         .bindPopup(`<b>${p.name}</b><br/>Category: ${p.category} (${p.sub_type})`)
         .addTo(layerGroups[p.category === 'hospital' ? 'hospitals' : p.category === 'park' ? 'parks' : p.category === 'school' ? 'schools' : 'transit']);
     }

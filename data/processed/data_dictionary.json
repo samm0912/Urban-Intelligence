@@ -40,18 +40,18 @@
   },
   {
     "dataset_id": "osm_urban_infrastructure",
-    "name": "OpenStreetMap Urban Facilities & Road Network",
+    "name": "Urban Facilities & Arterial Road Anchors (OSM / Curated Metro Landmarks)",
     "domain": "Infrastructure Accessibility & Road Topology",
-    "source_name": "OpenStreetMap Overpass API",
+    "source_name": "OpenStreetMap Overpass API with Curated Indian Metro Landmark Fallback",
     "source_url": "https://overpass-api.de/api/interpreter",
-    "provenance": "REAL_API",
-    "geographic_resolution": "Exact Point Coordinates (Lat/Lon) within municipal bounding boxes",
-    "temporal_resolution": "Snapshot (latest crowd-mapped OSM state)",
+    "provenance": "REAL_API / CURATED_FALLBACK",
+    "geographic_resolution": "Exact Point Coordinates (Lat/Lon) for major hospitals, universities, parks, transit hubs, markets & police/fire",
+    "temporal_resolution": "Reference snapshot (123 landmarks, 288 arterial corridor anchors across 6 cities)",
     "units": {
       "coordinates": "WGS84 EPSG:4326",
       "distances": "km (Haversine)"
     },
-    "limitations": "Volunteer-mapped POI completeness varies slightly between city cores and peri-urban wards; reflects mapped facilities rather than hospital bed capacity or school enrollment."
+    "limitations": "When live Overpass API is unreachable/timed out, falls back to verified major landmark coordinates per city; reflects primary city landmarks rather than every neighborhood clinic."
   },
   {
     "dataset_id": "world_bank_urban_indicators",

@@ -6,6 +6,7 @@ import pandas as pd
 
 from config import CITIES, DEFAULT_CITY_ID, DEMO_DATA_DIR, EXTERNAL_DATA_DIR, PROCESSED_DATA_DIR
 from src.data_ingestion.data_dictionary import get_data_dictionary
+from src.data_ingestion.weather_air_quality import fetch_realtime_city_telemetry
 from src.prediction.predictor import forecast_7_days
 from src.reports.storyteller import export_city_pdf_report, generate_city_story
 from src.simulation.city_brain import compute_city_brain_scores
@@ -41,6 +42,12 @@ def city_brain():
     return jsonify(compute_city_brain_scores(city_id, weights or None))
 
 
+@api_core_bp.route("/realtime")
+def realtime_telemetry():
+    city_id = _get_city_id()
+    return jsonify(fetch_realtime_city_telemetry(city_id))
+
+
 @api_core_bp.route("/forecast-7d")
 def forecast_7d():
     city_id = _get_city_id()
@@ -71,13 +78,12 @@ def digital_twin_layers():
     c_acc = acc_df[acc_df["city_id"] == city_id]
     zones_merged = c_acc.merge(c_aq, on="zone_id", how="left").merge(c_tr, on="zone_id", how="left")
 
-    # Sample OSM POIs (up to 350 per city for crisp browser rendering)
+    # Include all verified city POIs and top 250 high-risk segments for crisp map coverage
     c_pois = pois_df[pois_df["city_id"] == city_id] if not pois_df.empty else pd.DataFrame()
-    if len(c_pois) > 350:
-        c_pois = c_pois.groupby("category", group_keys=False).apply(lambda g: g.sample(min(len(g), 70), random_state=42))
+    if len(c_pois) > 400:
+        c_pois = c_pois.sample(400, random_state=42)
 
-    # High-risk road accident segments (sample top 120)
-    c_ac = ac_df[(ac_df["city_id"] == city_id) & (ac_df["accident_risk_class"] == "High")].head(120)
+    c_ac = ac_df[(ac_df["city_id"] == city_id) & (ac_df["accident_risk_class"] == "High")].head(250)
 
     # Optional municipal ward GeoJSON if downloaded
     ward_geojson = None

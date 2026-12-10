@@ -92,7 +92,7 @@ def train_traffic_models() -> dict:
 
     # Regression models
     ridge = Ridge(alpha=1.0).fit(X_train, y_train_reg)
-    rf_reg = RandomForestRegressor(n_estimators=60, max_depth=10, min_samples_leaf=5, random_state=42, n_jobs=1).fit(X_train, y_train_reg)
+    rf_reg = RandomForestRegressor(n_estimators=40, max_depth=9, max_samples=0.35, min_samples_leaf=6, random_state=42, n_jobs=1).fit(X_train, y_train_reg)
     gb_reg = HistGradientBoostingRegressor(max_iter=90, max_depth=6, learning_rate=0.08, random_state=42).fit(X_train, y_train_reg)
     xgb_reg = XGBRegressor(n_estimators=100, max_depth=5, learning_rate=0.07, random_state=42, n_jobs=1, verbosity=0).fit(X_train, y_train_reg)
 
@@ -142,7 +142,7 @@ def train_traffic_models() -> dict:
     y_train_clf = df.loc[train_mask, "congestion_level"].map(cong_map).values
     y_test_clf = df.loc[test_mask, "congestion_level"].map(cong_map).values
 
-    rf_clf = RandomForestClassifier(n_estimators=60, max_depth=10, class_weight="balanced", random_state=42, n_jobs=1).fit(X_train, y_train_clf)
+    rf_clf = RandomForestClassifier(n_estimators=40, max_depth=9, max_samples=0.35, class_weight="balanced", random_state=42, n_jobs=1).fit(X_train, y_train_clf)
     gb_clf = HistGradientBoostingClassifier(max_iter=90, max_depth=6, learning_rate=0.08, random_state=42).fit(X_train, y_train_clf)
     xgb_clf = XGBClassifier(n_estimators=100, max_depth=5, learning_rate=0.07, random_state=42, n_jobs=1, verbosity=0).fit(X_train, y_train_clf)
 

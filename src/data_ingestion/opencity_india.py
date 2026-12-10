@@ -19,12 +19,12 @@ SEARCH_TOPICS = {
 }
 
 WARD_GEOJSON_URLS = {
-    "bengaluru": "https://raw.githubusercontent.com/datameet/Municipal_Spatial_Data/master/Bangalore/BBMP.GeoJSON",
-    "pune": "https://raw.githubusercontent.com/datameet/Municipal_Spatial_Data/master/Pune/pune-wards.geojson",
+    "bengaluru": "https://raw.githubusercontent.com/datameet/Municipal_Spatial_Data/master/Bangalore/BBMP.geojson",
+    "pune": "https://raw.githubusercontent.com/datameet/Municipal_Spatial_Data/master/Pune/pune-admin-wards_2017.geojson",
     "mumbai": "https://raw.githubusercontent.com/datameet/Municipal_Spatial_Data/master/Mumbai/BMC_Wards.geojson",
     "delhi": "https://raw.githubusercontent.com/datameet/Municipal_Spatial_Data/master/Delhi/Delhi_Wards.geojson",
-    "chennai": "https://raw.githubusercontent.com/datameet/Municipal_Spatial_Data/master/Chennai/chennai_wards.geojson",
-    "hyderabad": "https://raw.githubusercontent.com/datameet/Municipal_Spatial_Data/master/Hyderabad/ghmc_wards.geojson",
+    "chennai": "https://raw.githubusercontent.com/datameet/Municipal_Spatial_Data/master/Chennai/Wards.geojson",
+    "hyderabad": "https://raw.githubusercontent.com/datameet/Municipal_Spatial_Data/master/Hyderabad/ghmc-wards.geojson",
 }
 
 
@@ -37,7 +37,8 @@ def discover_and_download_opencity() -> dict[str, dict]:
                 OPENCITY_CKAN_SEARCH,
                 params={"q": query, "rows": 5},
                 cache_key=f"opencity_search_{key}",
-                timeout=30,
+                timeout=8,
+                retries=1,
             )
             packages = res.get("result", {}).get("results", [])
             downloaded_files = []

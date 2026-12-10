@@ -40,10 +40,15 @@ def _prepare_air_quality_features(df: pd.DataFrame) -> tuple[pd.DataFrame, list[
     df["pm25_roll3"] = grp["pm2_5"].transform(lambda s: s.shift(1).rolling(3).mean())
     df["pm25_roll7"] = grp["pm2_5"].transform(lambda s: s.shift(1).rolling(7).mean())
     df["pm10_lag1"] = grp["pm10"].shift(1)
+    df["pm10_lag2"] = grp["pm10"].shift(2)
     df["pm10_roll3"] = grp["pm10"].transform(lambda s: s.shift(1).rolling(3).mean())
+    df["pm10_roll7"] = grp["pm10"].transform(lambda s: s.shift(1).rolling(7).mean())
     df["no2_lag1"] = grp["no2"].shift(1)
     df["o3_lag1"] = grp["o3"].shift(1)
     df["aqi_lag1"] = grp["indian_aqi"].shift(1)
+    df["aqi_lag2"] = grp["indian_aqi"].shift(2)
+    df["aqi_roll3"] = grp["indian_aqi"].transform(lambda s: s.shift(1).rolling(3).mean())
+    df["aqi_roll7"] = grp["indian_aqi"].transform(lambda s: s.shift(1).rolling(7).mean())
 
     # Next-day targets (explicitly shifted forward -1; features only use <= t)
     df["target_pm25_next"] = grp["pm2_5"].shift(-1)
@@ -69,7 +74,8 @@ def _prepare_air_quality_features(df: pd.DataFrame) -> tuple[pd.DataFrame, list[
         "city_code", "zone_code", "lat", "lon",
         "pm2_5", "pm10", "no2", "so2", "o3", "dust", "indian_aqi",
         "pm25_lag1", "pm25_lag2", "pm25_roll3", "pm25_roll7",
-        "pm10_lag1", "pm10_roll3", "no2_lag1", "o3_lag1", "aqi_lag1",
+        "pm10_lag1", "pm10_lag2", "pm10_roll3", "pm10_roll7", "no2_lag1", "o3_lag1",
+        "aqi_lag1", "aqi_lag2", "aqi_roll3", "aqi_roll7",
         "temperature_2m_mean", "relative_humidity_2m_mean", "precipitation_sum",
         "wind_speed_10m_max", "surface_pressure_mean",
         "sin_doy", "cos_doy", "month", "day_of_week",
@@ -120,8 +126,8 @@ def train_air_quality_models() -> dict:
         lr_pred = lr.predict(X_test)
         lr_metrics = evaluate_regression(y_test, lr_pred)
 
-        # 2. Random Forest Regressor
-        rf = RandomForestRegressor(n_estimators=70, max_depth=10, min_samples_leaf=4, random_state=42, n_jobs=1)
+        # 2. Random Forest Regressor (fast subsampled ensemble)
+        rf = RandomForestRegressor(n_estimators=40, max_depth=9, max_samples=0.4, min_samples_leaf=5, random_state=42, n_jobs=1)
         rf.fit(X_train, y_train)
         rf_pred = rf.predict(X_test)
         rf_metrics = evaluate_regression(y_test, rf_pred)
@@ -176,7 +182,7 @@ def train_air_quality_models() -> dict:
     y_cat_test = y_cat_all[test_mask]
     joblib.dump(cat_le, AQ_MODEL_DIR / "aqi_cat_encoder.joblib")
 
-    rf_clf = RandomForestClassifier(n_estimators=70, max_depth=10, class_weight="balanced", random_state=42, n_jobs=1)
+    rf_clf = RandomForestClassifier(n_estimators=40, max_depth=9, max_samples=0.4, class_weight="balanced", random_state=42, n_jobs=1)
     rf_clf.fit(X_train, y_cat_train)
     rf_c_pred = rf_clf.predict(X_test)
     rf_c_prob = rf_clf.predict_proba(X_test)

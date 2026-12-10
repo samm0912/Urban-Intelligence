@@ -1,4 +1,4 @@
-"""Real-world meteorology and air quality ingestion via Open-Meteo Archive & Air Quality APIs."""
+"""Real-time and historical meteorology & air quality ingestion via Open-Meteo APIs."""
 
 from datetime import date, timedelta
 import time
@@ -14,8 +14,13 @@ AIR_QUALITY_URL = "https://air-quality-api.open-meteo.com/v1/air-quality"
 FORECAST_WEATHER_URL = "https://api.open-meteo.com/v1/forecast"
 
 
-def fetch_city_daily_weather(city_id: str, start_date: str = "2023-01-01", end_date: str = "2025-12-31") -> pd.DataFrame:
+def _archive_end_date() -> str:
+    return (date.today() - timedelta(days=1)).isoformat()
+
+
+def fetch_city_daily_weather(city_id: str, start_date: str = "2023-01-01", end_date: str | None = None) -> pd.DataFrame:
     """Fetch real daily historical weather for a city from Open-Meteo ERA5 Archive."""
+    end_date = end_date or _archive_end_date()
     city = CITIES[city_id]
     params = {
         "latitude": city["lat"],
@@ -36,7 +41,7 @@ def fetch_city_daily_weather(city_id: str, start_date: str = "2023-01-01", end_d
         ]),
         "timezone": city["timezone"],
     }
-    payload = fetch_json_cached(WEATHER_ARCHIVE_URL, params=params, cache_key=f"om_daily_wx_{city_id}_{start_date}_{end_date}")
+    payload = fetch_json_cached(WEATHER_ARCHIVE_URL, params=params, cache_key=f"om_daily_wx_v2_{city_id}_{start_date}_{end_date}")
     daily = payload.get("daily", {})
     df = pd.DataFrame(daily)
     if df.empty:
@@ -50,72 +55,69 @@ def fetch_city_daily_weather(city_id: str, start_date: str = "2023-01-01", end_d
     return df
 
 
-def fetch_zone_daily_air_quality(city_id: str, start_date: str = "2024-01-01", end_date: str = "2025-12-31") -> pd.DataFrame:
-    """Fetch real hourly air quality for every zone in a city and aggregate to daily + peak stats."""
+def fetch_zone_daily_air_quality(city_id: str, start_date: str = "2024-06-01", end_date: str | None = None) -> pd.DataFrame:
+    """Fetch real hourly air quality across all zones in a city in clean 5-zone batches."""
+    end_date = end_date or _archive_end_date()
     city = CITIES[city_id]
+    zones = city["zones"]
     zone_frames = []
-    for zone in city["zones"]:
+
+    for start_idx in range(0, len(zones), 5):
+        chunk = zones[start_idx:start_idx + 5]
         params = {
-            "latitude": zone["lat"],
-            "longitude": zone["lon"],
+            "latitude": ",".join(str(z["lat"]) for z in chunk),
+            "longitude": ",".join(str(z["lon"]) for z in chunk),
             "start_date": start_date,
             "end_date": end_date,
-            "hourly": ",".join([
-                "pm10",
-                "pm2_5",
-                "carbon_monoxide",
-                "nitrogen_dioxide",
-                "sulphur_dioxide",
-                "ozone",
-                "dust",
-                "european_aqi",
-                "us_aqi",
-            ]),
+            "hourly": "pm10,pm2_5,carbon_monoxide,nitrogen_dioxide,sulphur_dioxide,ozone,dust,european_aqi,us_aqi",
             "timezone": city["timezone"],
         }
         payload = fetch_json_cached(
             AIR_QUALITY_URL,
             params=params,
-            cache_key=f"om_aq_{city_id}_{zone['id']}_{start_date}_{end_date}",
+            cache_key=f"om_aq_chunk_{city_id}_{start_idx}_{len(chunk)}_{start_date}_{end_date}",
+            timeout=60,
+            retries=4,
         )
-        time.sleep(0.5)
-        hourly = payload.get("hourly", {})
-        hdf = pd.DataFrame(hourly)
-        if hdf.empty:
-            continue
-        hdf["datetime"] = pd.to_datetime(hdf["time"])
-        hdf["date"] = hdf["datetime"].dt.floor("D")
-        hdf["city_id"] = city_id
-        hdf["city_name"] = city["name"]
-        hdf["zone_id"] = zone["id"]
-        hdf["zone_name"] = zone["name"]
-        hdf["zone_type"] = zone["type"]
-        hdf["lat"] = zone["lat"]
-        hdf["lon"] = zone["lon"]
+        time.sleep(2.5)
 
-        # Aggregate hourly to daily mean & max for modeling & anomaly detection
-        agg = hdf.groupby(["city_id", "city_name", "zone_id", "zone_name", "zone_type", "lat", "lon", "date"], as_index=False).agg(
-            pm2_5=("pm2_5", "mean"),
-            pm2_5_max=("pm2_5", "max"),
-            pm10=("pm10", "mean"),
-            pm10_max=("pm10", "max"),
-            no2=("nitrogen_dioxide", "mean"),
-            so2=("sulphur_dioxide", "mean"),
-            co_ug_m3=("carbon_monoxide", "mean"),
-            o3=("ozone", "mean"),
-            dust=("dust", "mean"),
-            european_aqi=("european_aqi", "mean"),
-            us_aqi=("us_aqi", "mean"),
-        )
-        # Convert CO from ug/m3 to mg/m3 for official CPCB sub-index calculation
-        co_mg = agg["co_ug_m3"].fillna(0.0) / 1000.0
-        aqi_pairs = [
-            compute_cpcb_indian_aqi(r.pm2_5, r.pm10, r.no2, r.so2, cmg, r.o3)
-            for r, cmg in zip(agg.itertuples(index=False), co_mg)
-        ]
-        agg["indian_aqi"] = [p[0] for p in aqi_pairs]
-        agg["aqi_category"] = [p[1] for p in aqi_pairs]
-        zone_frames.append(agg)
+        payload_list = payload if isinstance(payload, list) else [payload]
+        for zone, z_payload in zip(chunk, payload_list):
+            hourly = z_payload.get("hourly", {})
+            hdf = pd.DataFrame(hourly)
+            if hdf.empty:
+                continue
+            hdf["datetime"] = pd.to_datetime(hdf["time"])
+            hdf["date"] = hdf["datetime"].dt.floor("D")
+            hdf["city_id"] = city_id
+            hdf["city_name"] = city["name"]
+            hdf["zone_id"] = zone["id"]
+            hdf["zone_name"] = zone["name"]
+            hdf["zone_type"] = zone["type"]
+            hdf["lat"] = zone["lat"]
+            hdf["lon"] = zone["lon"]
+
+            agg = hdf.groupby(["city_id", "city_name", "zone_id", "zone_name", "zone_type", "lat", "lon", "date"], as_index=False).agg(
+                pm2_5=("pm2_5", "mean"),
+                pm2_5_max=("pm2_5", "max"),
+                pm10=("pm10", "mean"),
+                pm10_max=("pm10", "max"),
+                no2=("nitrogen_dioxide", "mean"),
+                so2=("sulphur_dioxide", "mean"),
+                co_ug_m3=("carbon_monoxide", "mean"),
+                o3=("ozone", "mean"),
+                dust=("dust", "mean"),
+                european_aqi=("european_aqi", "mean"),
+                us_aqi=("us_aqi", "mean"),
+            )
+            co_mg = agg["co_ug_m3"].fillna(0.0) / 1000.0
+            aqi_pairs = [
+                compute_cpcb_indian_aqi(r.pm2_5, r.pm10, r.no2, r.so2, cmg, r.o3)
+                for r, cmg in zip(agg.itertuples(index=False), co_mg)
+            ]
+            agg["indian_aqi"] = [p[0] for p in aqi_pairs]
+            agg["aqi_category"] = [p[1] for p in aqi_pairs]
+            zone_frames.append(agg)
 
     if not zone_frames:
         return pd.DataFrame()
@@ -123,6 +125,84 @@ def fetch_zone_daily_air_quality(city_id: str, start_date: str = "2024-01-01", e
     out["source"] = "Open-Meteo Air Quality API (CAMS)"
     out["geo_resolution"] = "Sub-city ~0.1 deg (~11 km CAMS grid)"
     return out
+
+
+def fetch_realtime_city_telemetry(city_id: str) -> dict[str, Any]:
+    """Fetch live real-time weather & air quality conditions right now (15-min cache)."""
+    city = CITIES[city_id]
+    try:
+        wx = fetch_json_cached(
+            FORECAST_WEATHER_URL,
+            params={
+                "latitude": city["lat"],
+                "longitude": city["lon"],
+                "current": "temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,wind_speed_10m,surface_pressure",
+                "timezone": city["timezone"],
+            },
+            ttl_seconds=900,
+            cache_key=f"rt_wx_{city_id}",
+            timeout=10,
+            retries=1,
+        ).get("current", {})
+        aq = fetch_json_cached(
+            AIR_QUALITY_URL,
+            params={
+                "latitude": city["lat"],
+                "longitude": city["lon"],
+                "current": "pm10,pm2_5,carbon_monoxide,nitrogen_dioxide,sulphur_dioxide,ozone,us_aqi",
+                "timezone": city["timezone"],
+            },
+            ttl_seconds=900,
+            cache_key=f"rt_aq_{city_id}",
+            timeout=10,
+            retries=1,
+        ).get("current", {})
+        pm25 = float(aq.get("pm2_5", 0) or 0)
+        pm10 = float(aq.get("pm10", 0) or 0)
+        no2 = float(aq.get("nitrogen_dioxide", 0) or 0)
+        so2 = float(aq.get("sulphur_dioxide", 0) or 0)
+        co_mg = float(aq.get("carbon_monoxide", 0) or 0) / 1000.0
+        o3 = float(aq.get("ozone", 0) or 0)
+        indian_aqi, aqi_cat = compute_cpcb_indian_aqi(pm25, pm10, no2, so2, co_mg, o3)
+        return {
+            "status": "live",
+            "city_id": city_id,
+            "city_name": city["name"],
+            "observed_at": aq.get("time") or wx.get("time") or "Latest",
+            "temperature_c": wx.get("temperature_2m"),
+            "apparent_temp_c": wx.get("apparent_temperature"),
+            "humidity_pct": wx.get("relative_humidity_2m"),
+            "wind_kmh": wx.get("wind_speed_10m"),
+            "precipitation_mm": wx.get("precipitation"),
+            "pm2_5": round(pm25, 1),
+            "pm10": round(pm10, 1),
+            "no2": round(no2, 1),
+            "o3": round(o3, 1),
+            "indian_aqi": indian_aqi,
+            "aqi_category": aqi_cat,
+            "source": "Open-Meteo Live Weather & CAMS Air Quality API",
+        }
+    except Exception:
+        # Clean offline fallback from latest processed record
+        aq_df = pd.read_parquet(PROCESSED_DATA_DIR / "air_quality_zone_daily.parquet")
+        c_aq = aq_df[aq_df["city_id"] == city_id].sort_values("date").iloc[-1]
+        return {
+            "status": "cached_snapshot",
+            "city_id": city_id,
+            "city_name": city["name"],
+            "observed_at": str(pd.to_datetime(c_aq["date"]).date()),
+            "temperature_c": round(float(c_aq.get("temperature_2m_mean", 26.0)), 1),
+            "humidity_pct": round(float(c_aq.get("relative_humidity_2m_mean", 60.0)), 1),
+            "wind_kmh": round(float(c_aq.get("wind_speed_10m_max", 10.0)), 1),
+            "precipitation_mm": round(float(c_aq.get("precipitation_sum", 0.0)), 1),
+            "pm2_5": round(float(c_aq["pm2_5"]), 1),
+            "pm10": round(float(c_aq["pm10"]), 1),
+            "no2": round(float(c_aq["no2"]), 1),
+            "o3": round(float(c_aq["o3"]), 1),
+            "indian_aqi": round(float(c_aq["indian_aqi"]), 1),
+            "aqi_category": str(c_aq["aqi_category"]),
+            "source": "Latest Cached Open-Meteo Snapshot",
+        }
 
 
 def fetch_live_forecast(city_id: str, days: int = 7) -> dict[str, Any]:
@@ -164,7 +244,6 @@ def ingest_all_weather_and_air_quality() -> dict[str, pd.DataFrame]:
 
     if not all_wx.empty:
         all_wx.to_csv(RAW_DATA_DIR / "weather_daily_raw.csv", index=False)
-        # Clean & standardize
         clean_wx = all_wx.drop_duplicates(subset=["city_id", "date"]).sort_values(["city_id", "date"])
         num_cols = clean_wx.select_dtypes(include="number").columns
         clean_wx[num_cols] = clean_wx.groupby("city_id")[num_cols].transform(lambda s: s.ffill().bfill())
@@ -176,12 +255,13 @@ def ingest_all_weather_and_air_quality() -> dict[str, pd.DataFrame]:
         clean_aq = all_aq.drop_duplicates(subset=["city_id", "zone_id", "date"]).sort_values(["city_id", "zone_id", "date"])
         num_cols = clean_aq.select_dtypes(include="number").columns
         clean_aq[num_cols] = clean_aq.groupby(["city_id", "zone_id"])[num_cols].transform(lambda s: s.ffill().bfill())
-        # Merge city weather features for ML correlation & forecasting
         if not all_wx.empty:
             wx_merge = pd.read_parquet(PROCESSED_DATA_DIR / "weather_daily.parquet")[
                 ["city_id", "date", "temperature_2m_mean", "relative_humidity_2m_mean", "precipitation_sum", "wind_speed_10m_max", "surface_pressure_mean"]
             ]
             clean_aq = clean_aq.merge(wx_merge, on=["city_id", "date"], how="left")
+            wx_cols = ["temperature_2m_mean", "relative_humidity_2m_mean", "precipitation_sum", "wind_speed_10m_max", "surface_pressure_mean"]
+            clean_aq[wx_cols] = clean_aq.groupby("city_id")[wx_cols].transform(lambda s: s.ffill().bfill())
         clean_aq.to_parquet(PROCESSED_DATA_DIR / "air_quality_zone_daily.parquet", index=False)
         clean_aq.to_csv(PROCESSED_DATA_DIR / "air_quality_zone_daily.csv", index=False)
 

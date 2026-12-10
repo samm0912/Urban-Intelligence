@@ -89,8 +89,11 @@ async function loadSafety() {
     marker: { color: bl.map(r => r.mean_risk > 0.55 ? '#f43f5e' : '#3b82f6') }, name: 'Mean Risk Probability'
   }], UI.plotlyLayout('Lighting Condition Impact on Modeled Risk', { yaxis: { title: 'Risk Probability (0–1)' } }), UI.plotlyConfig);
 
-  const map = L.map('safetyMap').setView([{{ selected_city.lat }}, {{ selected_city.lon }}], 11);
-  UI.darkTiles().addTo(map);
+  const map = L.map('safetyMap').setView([{{ selected_city.lat }}, {{ selected_city.lon }}], 12);
+  UI.addBaseLayers(map);
+  if (data.hotspots.length > 1) {
+    map.fitBounds(L.latLngBounds(data.hotspots.slice(0, 40).map(h => [h.lat, h.lon])), { padding: [25, 25], maxZoom: 12 });
+  }
   data.hotspots.forEach(h => {
     const col = h.accident_risk_class === 'High' ? '#f43f5e' : (h.accident_risk_class === 'Moderate' ? '#f59e0b' : '#10b981');
     L.circleMarker([h.lat, h.lon], { radius: 5, color: col, fillColor: col, fillOpacity: 0.8, weight: 1 })

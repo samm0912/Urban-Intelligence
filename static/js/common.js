@@ -49,10 +49,26 @@ window.UI = {
   plotlyConfig: { responsive: true, displayModeBar: true, displaylogo: false },
 
   darkTiles() {
-    return L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; OpenStreetMap &copy; CARTO',
+    // OpenStreetMap standard tiles styled for dark command-center UI (zero API key required)
+    return L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 19,
+      className: 'dark-osm-tiles',
+    });
+  },
+
+  addBaseLayers(map) {
+    const darkOsm = this.darkTiles().addTo(map);
+    const streetOsm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 19,
+    });
+    const satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      attribution: 'Tiles &copy; Esri',
       maxZoom: 18,
     });
+    L.control.layers({ 'Dark Map': darkOsm, 'Street Map': streetOsm, 'Satellite': satellite }, null, { position: 'topright' }).addTo(map);
+    return darkOsm;
   },
 
   setStatus(id, html) {

@@ -156,8 +156,18 @@ async function loadForecastAndRadar() {
   `).join('');
 }
 
+async function loadRealtimeBanner() {
+  try {
+    const rt = await UI.apiGet(`/api/realtime?city=${cityId}`);
+    const tag = rt.status === 'live' ? 'LIVE' : 'LATEST';
+    document.getElementById('brainStatus').textContent =
+      `${tag} (${rt.observed_at}): ${rt.temperature_c}°C | PM2.5 ${rt.pm2_5} µg/m³ | AQI ${rt.indian_aqi} (${rt.aqi_category})`;
+  } catch (e) {}
+}
+
 renderWeightSliders();
 loadBrain();
+loadRealtimeBanner();
 loadForecastAndRadar();
 </script>
 {% endblock %}

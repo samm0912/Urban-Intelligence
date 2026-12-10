@@ -82,18 +82,18 @@ This platform strictly separates real-world datasets (`data/processed/`) from cl
 
 | Module | Target | Best Algorithm | Observed Test Metrics |
 | :--- | :--- | :--- | :--- |
-| **Air Quality** (`REAL_API`) | Next-Day PM2.5 | `LinearRegression` | MAE `7.09`, RMSE `11.06`, R² `0.8848` |
-| **Air Quality** (`REAL_API`) | Next-Day PM10 | `LinearRegression` | MAE `15.37`, RMSE `33.90`, R² `0.6713` |
-| **Air Quality** (`REAL_API`) | Next-Day CPCB AQI | `LinearRegression` | MAE `15.96`, RMSE `28.63`, R² `0.8226` |
-| **Air Quality** (`REAL_API`) | AQI Category (6-class) | `XGBoostClassifier` | Acc `75.4%`, F1 `0.7506`, AUC `0.9284` |
-| **Traffic** (`DEMO`) | Traffic Volume | `RandomForestRegressor` | MAE `163.3`, RMSE `268.0`, R² `0.9619` |
-| **Traffic** (`DEMO`) | Congestion Level (4-class) | `HistGradientBoostingClassifier` | Acc `88.6%`, F1 `0.8862`, AUC `0.9791` |
-| **Road Safety** (`DEMO`) | Accident Risk (3-class) | `XGBoostClassifier` | Acc `85.4%`, F1 `0.8464`, AUC `0.9192` |
-| **Water** (`DEMO`) | Daily Demand (MLD) | `XGBoostRegressor` | MAE `68.0`, RMSE `128.4`, R² `0.9896` |
-| **Energy** (`DEMO`) | Daily Load (MW) | `XGBoostRegressor` | MAE `118.3`, RMSE `214.9`, R² `0.9812` |
+| **Air Quality** (`REAL_API`) | Next-Day PM2.5 | `LinearRegression` | MAE `6.81`, RMSE `11.93`, R² `0.8770` |
+| **Air Quality** (`REAL_API`) | Next-Day PM10 | `LinearRegression` | MAE `19.66`, RMSE `53.34`, R² `0.7825` |
+| **Air Quality** (`REAL_API`) | Next-Day CPCB AQI | `LinearRegression` | MAE `17.57`, RMSE `35.38`, R² `0.8323` |
+| **Air Quality** (`REAL_API`) | AQI Category (6-class) | `XGBoostClassifier` | Acc `74.7%`, F1 `0.7428`, AUC `0.9200` |
+| **Traffic** (`DEMO`) | Traffic Volume | `RandomForestRegressor` | MAE `161.3`, RMSE `264.4`, R² `0.9641` |
+| **Traffic** (`DEMO`) | Congestion Level (4-class) | `HistGradientBoostingClassifier` | Acc `89.4%`, F1 `0.8933`, AUC `0.9822` |
+| **Road Safety** (`DEMO`) | Accident Risk (3-class) | `XGBoostClassifier` | Acc `85.6%`, F1 `0.8516`, AUC `0.9353` |
+| **Water** (`DEMO`) | Daily Demand (MLD) | `XGBoostRegressor` | MAE `73.6`, RMSE `123.7`, R² `0.9912` |
+| **Energy** (`DEMO`) | Daily Load (MW) | `XGBoostRegressor` | MAE `121.2`, RMSE `208.2`, R² `0.9832` |
 | **Urban Growth** (`REAL_REF`) | City Population | `XGBoostRegressor` | R² `0.9414` |
 | **Urban Growth** (`REAL_REF`) | Built-Up Area (km²) | `XGBoostRegressor` | MAE `46.0`, RMSE `58.4`, R² `0.9605` |
-| **Accessibility** (`CURATED_FALLBACK`) | 36-Zone Clustering | `KMeans (k=3)` | Silhouette `0.2805`, DB Index `1.2741` |
+| **Accessibility** (`CURATED_FALLBACK`) | 60-Zone Clustering | `KMeans (k=3)` | Silhouette `0.2567`, DB Index `1.4408` |
 
 ---
 
