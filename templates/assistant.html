@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block page_title %}AI Urban Intelligence Assistant{% endblock %}
+
+{% block content %}
+<div class="provenance-bar">
+  <div>
+    <span class="badge badge-real">DATA-GROUNDED QUERY ENGINE</span>
+    <span style="margin-left:8px;">Queries actual loaded datasets, OSM accessibility metrics, and trained ML models. Never invents statistics.</span>
+  </div>
+</div>
+
+<div class="grid-sidebar">
+  <div class="card">
+    <div class="card-header"><div class="card-title">Suggested Analytical Prompts</div></div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <button class="btn btn-secondary" onclick="askPreset('Which area has the highest recorded pollution?')">Highest recorded pollution zone?</button>
+      <button class="btn btn-secondary" onclick="askPreset('What are the traffic trends?')">Traffic congestion trends?</button>
+      <button class="btn btn-secondary" onclick="askPreset('Which neighborhoods have poor hospital accessibility?')">Poor hospital accessibility areas?</button>
+      <button class="btn btn-secondary" onclick="askPreset('How will a 20% increase in population affect estimated water demand?')">+20% population impact on water?</button>
+      <button class="btn btn-secondary" onclick="askPreset('Compare the environmental conditions of Bengaluru and Delhi')">Compare Bengaluru vs Delhi</button>
+      <button class="btn btn-secondary" onclick="askPreset('What are the main urban problems in the selected city?')">Main urban problems summary</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">Conversational Urban Analyst ({{ selected_city.name }})</div></div>
+    <div class="chat-window" id="chatWindow">
+      <div class="chat-msg bot">Hello! I am connected to {{ selected_city.name }}'s real Open-Meteo, OpenStreetMap, World Bank, and trained ML pipelines. Ask me about pollution hotspots, traffic trends, facility gaps, cross-city comparisons, or scenario impacts.</div>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <input type="text" id="chatInput" style="flex:1;" placeholder="Ask a question about {{ selected_city.name }} or compare Indian cities..." onkeydown="if(event.key==='Enter')sendChat()" />
+      <button class="btn btn-primary" onclick="sendChat()">Ask Assistant</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const cityId = UI.getCity();
+
+function askPreset(txt) {
+  document.getElementById('chatInput').value = txt;
+  sendChat();
+}
+
+async function sendChat() {
+  const inp = document.getElementById('chatInput');
+  const q = inp.value.trim();
+  if (!q) return;
+  const win = document.getElementById('chatWindow');
+  win.innerHTML += `<div class="chat-msg user">${q}</div>`;
+  inp.value = '';
+  win.scrollTop = win.scrollHeight;
+
+  const res = await UI.apiPost('/api/assistant', { query: q, city_id: cityId });
+  const formatted = res.answer.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+  const link = res.suggested_route ? `<div style="margin-top:8px;"><a href="${res.suggested_route}?city=${cityId}" class="badge badge-cyan" style="text-decoration:none;">${res.suggested_label} &rarr;</a></div>` : '';
+  win.innerHTML += `<div class="chat-msg bot">${formatted}${link}</div>`;
+  win.scrollTop = win.scrollHeight;
+}
+</script>
+{% endblock %}

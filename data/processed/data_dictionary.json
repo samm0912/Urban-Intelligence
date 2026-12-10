@@ -1,0 +1,122 @@
+[
+  {
+    "dataset_id": "open_meteo_air_quality",
+    "name": "Urban Air Quality & Atmospheric Pollutants (Open-Meteo / CAMS)",
+    "domain": "Air Quality & Environment",
+    "source_name": "Open-Meteo Air Quality API (Copernicus CAMS)",
+    "source_url": "https://air-quality-api.open-meteo.com/v1/air-quality",
+    "provenance": "REAL_API",
+    "geographic_resolution": "Sub-city ~0.1 deg (~11 km) atmospheric reanalysis grid across 6 zones/city",
+    "temporal_resolution": "Hourly / Daily aggregated (2023-2026 + 7-day forecast)",
+    "units": {
+      "pm2_5": "ug/m3",
+      "pm10": "ug/m3",
+      "nitrogen_dioxide": "ug/m3",
+      "ozone": "ug/m3",
+      "carbon_monoxide": "ug/m3",
+      "sulphur_dioxide": "ug/m3",
+      "indian_aqi": "0-500 scale (CPCB breakpoints)"
+    },
+    "limitations": "Atmospheric reanalysis grid (~11 km) captures neighborhood-scale dispersion gradients but is coarser than street-corner hyperlocal sensors. CPCB Indian AQI is computed deterministically from PM2.5, PM10, NO2, SO2, O3, CO using official CPCB sub-index breakpoints."
+  },
+  {
+    "dataset_id": "open_meteo_weather",
+    "name": "Urban Meteorology & Climate Archive (Open-Meteo ERA5)",
+    "domain": "Weather & Environmental Conditions",
+    "source_name": "Open-Meteo Historical Weather API (ERA5 / IFS)",
+    "source_url": "https://archive-api.open-meteo.com/v1/archive",
+    "provenance": "REAL_API",
+    "geographic_resolution": "City & zone coordinates (~11-25 km ERA5 grid)",
+    "temporal_resolution": "Hourly / Daily (2022-2026)",
+    "units": {
+      "temperature_2m": "degC",
+      "relative_humidity_2m": "%",
+      "precipitation": "mm",
+      "wind_speed_10m": "km/h",
+      "surface_pressure": "hPa",
+      "shortwave_radiation": "W/m2"
+    },
+    "limitations": "Reanalysis gridded meteorology; micro-urban heat island effects between adjacent streets may exceed grid-level variance."
+  },
+  {
+    "dataset_id": "osm_urban_infrastructure",
+    "name": "OpenStreetMap Urban Facilities & Road Network",
+    "domain": "Infrastructure Accessibility & Road Topology",
+    "source_name": "OpenStreetMap Overpass API",
+    "source_url": "https://overpass-api.de/api/interpreter",
+    "provenance": "REAL_API",
+    "geographic_resolution": "Exact Point Coordinates (Lat/Lon) within municipal bounding boxes",
+    "temporal_resolution": "Snapshot (latest crowd-mapped OSM state)",
+    "units": {
+      "coordinates": "WGS84 EPSG:4326",
+      "distances": "km (Haversine)"
+    },
+    "limitations": "Volunteer-mapped POI completeness varies slightly between city cores and peri-urban wards; reflects mapped facilities rather than hospital bed capacity or school enrollment."
+  },
+  {
+    "dataset_id": "world_bank_urban_indicators",
+    "name": "India Macro Urbanization, Energy & Water Indicators",
+    "domain": "Population, Energy & Macro Sustainability",
+    "source_name": "World Bank Open Data API v2",
+    "source_url": "https://api.worldbank.org/v2/country/IND",
+    "provenance": "REAL_API",
+    "geographic_resolution": "National (India macro baseline) + City Census/UN trajectory tables",
+    "temporal_resolution": "Annual (1990-2024)",
+    "units": {
+      "population": "persons",
+      "urban_pct": "%",
+      "elec_kwh_per_capita": "kWh/person/yr",
+      "pm25_annual": "ug/m3"
+    },
+    "limitations": "World Bank indicators are national-level aggregates; never used to infer neighborhood-level counts."
+  },
+  {
+    "dataset_id": "city_population_growth",
+    "name": "Indian Metro Population & Built-Up Expansion Series",
+    "domain": "Population & Urban Growth",
+    "source_name": "Census of India (1991, 2001, 2011) & UN World Urbanization Prospects Agglomeration Series",
+    "source_url": "https://population.un.org/wup/",
+    "provenance": "REAL_REFERENCE_SERIES",
+    "geographic_resolution": "City / Urban Agglomeration level (NOT ward-level)",
+    "temporal_resolution": "Annualized multi-decade series (1990-2030)",
+    "units": {
+      "population": "persons",
+      "built_up_sq_km": "km2",
+      "density": "persons/km2"
+    },
+    "limitations": "City-level agglomeration totals only. Per project rigor guidelines, precise ward-level population is never extrapolated from city totals."
+  },
+  {
+    "dataset_id": "opencity_municipal_records",
+    "name": "OpenCity India Municipal Datasets (BESCOM Electricity, Pune Water, Road Safety)",
+    "domain": "Electricity, Water & Road Safety",
+    "source_name": "OpenCity India (data.opencity.in) & MoRTH Road Accident Reports",
+    "source_url": "https://data.opencity.in/",
+    "provenance": "REAL_OPEN_DATA",
+    "geographic_resolution": "City / Utility Division / State-City Reporting Level",
+    "temporal_resolution": "Monthly / Annual municipal records",
+    "units": {
+      "electricity": "MU (Million Units) / MWh",
+      "water": "MLD (Million Liters/Day)",
+      "accidents": "count"
+    },
+    "limitations": "Official Indian municipal CSVs are reported at monthly or annual division levels; hourly operational SCADA curves are unavailable publicly."
+  },
+  {
+    "dataset_id": "calibrated_hourly_urban_dynamics",
+    "name": "Calibrated Multi-City Hourly Traffic, Utility & Incident Telemetry Benchmark",
+    "domain": "Traffic, Water, Energy & Road Risk (High-Frequency Modeling)",
+    "source_name": "Physics- & Weather-Coupled Benchmark anchored to Real Open-Meteo Weather, Real OSM Road Density & Real Municipal Totals",
+    "source_url": "local://data/demo/",
+    "provenance": "CALIBRATED_BENCHMARK_DEMO",
+    "geographic_resolution": "Zone-level (6 zones per city) anchored to real OSM road density & real ERA5 weather",
+    "temporal_resolution": "Hourly / Daily (2024-2025)",
+    "units": {
+      "traffic_volume": "vehicles/hour",
+      "water_demand_mld": "MLD",
+      "electricity_demand_mw": "MW",
+      "accident_risk_score": "0-1 probability"
+    },
+    "limitations": "EXPLICITLY DOCUMENTED BENCHMARK: Because open Indian cities do not publish free live hourly loop-detector traffic or hourly SCADA water/power feeds across all 6 cities, high-frequency targets are generated via documented domain equations driven by REAL Open-Meteo weather, REAL OSM road density/POIs, and REAL municipal base scales. Stored in data/demo/ separately from real-only datasets in data/processed/."
+  }
+]

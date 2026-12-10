@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block page_title %}Urban Digital Twin – Interactive Spatial Map{% endblock %}
+
+{% block content %}
+<div class="provenance-bar">
+  <div>
+    <span class="badge badge-real">REAL OSM POIs &amp; Ward Boundaries (where available)</span>
+    <span class="badge badge-cyan">2D / 2.5D Digital Representation</span>
+    <span style="margin-left:8px;">Visualizes real OpenStreetMap facilities, ~11 km CAMS AQI hotspots, and corridor risk layers (not a 3D CAD twin).</span>
+  </div>
+</div>
+
+<div class="grid-sidebar">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Digital Twin Layer Controls</div>
+        <div class="card-sub">Toggle urban intelligence layers</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;">
+      <label><input type="checkbox" id="lyrZones" checked onchange="renderLayers()" /> Zone Pollution &amp; Congestion Bubbles</label>
+      <label><input type="checkbox" id="lyrHeat" checked onchange="renderLayers()" /> AQI Spatial Heatmap</label>
+      <label><input type="checkbox" id="lyrHospitals" checked onchange="renderLayers()" /> OSM Hospitals &amp; Clinics</label>
+      <label><input type="checkbox" id="lyrParks" checked onchange="renderLayers()" /> OSM Parks &amp; Green Spaces</label>
+      <label><input type="checkbox" id="lyrSchools" onchange="renderLayers()" /> OSM Schools &amp; Universities</label>
+      <label><input type="checkbox" id="lyrTransit" onchange="renderLayers()" /> OSM Public Transit Stops</label>
+      <label><input type="checkbox" id="lyrAccidents" checked onchange="renderLayers()" /> High-Risk Road Segments</label>
+      <label><input type="checkbox" id="lyrWards" checked onchange="renderLayers()" /> Municipal Ward Polygons (if available)</label>
+    </div>
+    <hr style="border:0;border-top:1px solid var(--border-subtle);margin:14px 0;" />
+    <div id="twinStats" style="font-size:12px;color:var(--text-secondary);">Loading spatial layers...</div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">{{ selected_city.name }} Multi-Layer Spatial Digital Twin</div>
+        <div class="card-sub" id="twinSubtitle">Click any zone or marker for live telemetry</div>
+      </div>
+    </div>
+    <div id="twinMap" class="map-box" style="height:560px;"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const cityId = UI.getCity();
+let map, twinData;
+const layerGroups = {};
+
+async function initTwin() {
+  twinData = await UI.apiGet(`/api/digital-twin?city=${cityId}`);
+  const c = twinData.city;
+  map = L.map('twinMap').setView([c.lat, c.lon], 11);
+  UI.darkTiles().addTo(map);
+
+  ['wards', 'heat', 'zones', 'hospitals', 'parks', 'schools', 'transit', 'accidents'].forEach(k => {
+    layerGroups[k] = L.layerGroup().addTo(map);
+  });
+
+  document.getElementById('twinStats').innerHTML = `
+    <p><strong>Zones Loaded:</strong> ${twinData.zones.length}</p>
+    <p><strong>Sampled OSM POIs:</strong> ${twinData.pois.length}</p>
+    <p><strong>High-Risk Segments:</strong> ${twinData.high_risk_segments.length}</p>
+    <p><strong>Ward GeoJSON:</strong> ${twinData.has_ward_geojson ? 'Loaded (DataMeet)' : 'Not available (using 6-zone centroid grid)'}</p>
+  `;
+  renderLayers();
+}
+
+function renderLayers() {
+  if (!twinData) return;
+  Object.values(layerGroups).forEach(lg => lg.clearLayers());
+
+  if (document.getElementById('lyrWards').checked && twinData.ward_geojson) {
+    L.geoJSON(twinData.ward_geojson, {
+      style: { color: '#38bdf8', weight: 1, fillOpacity: 0.06, opacity: 0.45 },
+      onEachFeature: (feat, lyr) => {
+        const nm = feat.properties?.WARD_NAME || feat.properties?.name || feat.properties?.Name || 'Municipal Ward';
+        lyr.bindTooltip(nm);
+      }
+    }).addTo(layerGroups.wards);
+  }
+
+  if (document.getElementById('lyrHeat').checked) {
+    const pts = twinData.zones.map(z => [z.lat, z.lon, Math.min(1.0, (z.mean_aqi || 100) / 280)]);
+    if (L.heatLayer && pts.length) {
+      L.heatLayer(pts, { radius: 48, blur: 32, maxZoom: 14 }).addTo(layerGroups.heat);
+    }
+  }
+
+  if (document.getElementById('lyrZones').checked) {
+    twinData.zones.forEach(z => {
+      const aqi = z.mean_aqi || 90;
+      const color = aqi > 200 ? '#f43f5e' : (aqi > 110 ? '#f59e0b' : '#22d3ee');
+      L.circle([z.lat, z.lon], { radius: 1900, color, fillColor: color, fillOpacity: 0.22, weight: 2 })
+        .bindPopup(`<b>${z.zone_name}</b><br/>Type: ${z.zone_type}<br/>Mean Indian AQI: <b>${aqi.toFixed(1)}</b><br/>Peak V/C Ratio: <b>${(z.peak_vc||0).toFixed(2)}</b><br/>OSM Access Score: <b>${z.overall_accessibility_score}/100</b>`)
+        .addTo(layerGroups.zones);
+    });
+  }
+
+  const poiColors = { hospital: '#ef4444', park: '#10b981', school: '#3b82f6', transit: '#a855f7' };
+  const poiMap = { hospital: 'lyrHospitals', park: 'lyrParks', school: 'lyrSchools', transit: 'lyrTransit' };
+  twinData.pois.forEach(p => {
+    const cbId = poiMap[p.category];
+    if (cbId && document.getElementById(cbId)?.checked) {
+      L.circleMarker([p.lat, p.lon], { radius: 4, color: poiColors[p.category] || '#94a3b8', fillOpacity: 0.85, weight: 1 })
+        .bindPopup(`<b>${p.name}</b><br/>Category: ${p.category} (${p.sub_type})`)
+        .addTo(layerGroups[p.category === 'hospital' ? 'hospitals' : p.category === 'park' ? 'parks' : p.category === 'school' ? 'schools' : 'transit']);
+    }
+  });
+
+  if (document.getElementById('lyrAccidents').checked) {
+    twinData.high_risk_segments.forEach(s => {
+      L.circleMarker([s.lat, s.lon], { radius: 4.5, color: '#fb7185', fillColor: '#f43f5e', fillOpacity: 0.75, weight: 1 })
+        .bindPopup(`<b>${s.road_name}</b><br/>Type: ${s.road_type}<br/>Risk Score: <b>${s.accident_risk_score}</b><br/>Lighting: ${s.lighting_condition} | ${s.weather_condition}`)
+        .addTo(layerGroups.accidents);
+    });
+  }
+}
+
+initTwin();
+</script>
+{% endblock %}

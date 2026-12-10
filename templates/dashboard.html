@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% block page_title %}Overview – City Brain Intelligence Engine{% endblock %}
+
+{% block content %}
+<div class="provenance-bar">
+  <div>
+    <span class="badge badge-real">REAL API: Open-Meteo CAMS/ERA5 + OSM + World Bank</span>
+    <span class="badge badge-demo">BENCHMARK DEMO: Traffic, Water, Energy &amp; Road Risk</span>
+    <span style="margin-left:8px;">Composite indices normalize heterogeneous units (0–100) with transparent user-adjustable weights.</span>
+  </div>
+  <span id="brainStatus" class="mono" style="color:var(--accent-cyan);">Loading City Brain...</span>
+</div>
+
+<div class="kpi-grid" id="brainKpis"></div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">City Brain Radar Profile &amp; Adjustable Weights</div>
+        <div class="card-sub">Tune domain priorities to inspect transparent score sensitivity</div>
+      </div>
+      <button class="btn btn-secondary" onclick="resetWeights()">Reset Defaults</button>
+    </div>
+    <div id="brainRadarChart" class="chart-box" style="min-height:310px;"></div>
+    <div class="form-grid" style="margin-top:12px;" id="weightControls"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">7-Day Multi-Domain ML Forecast</div>
+        <div class="card-sub">Live Open-Meteo meteorology coupled with trained AQI, Traffic, Water &amp; Power models</div>
+      </div>
+      <span class="badge badge-cyan">ML Inference</span>
+    </div>
+    <div id="forecastChart" class="chart-box" style="min-height:360px;"></div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Urban Risk Radar Alerts</div>
+        <div class="card-sub">Cross-domain hotspot &amp; Isolation Forest anomaly signals</div>
+      </div>
+      <a href="/recommendations?city={{ selected_city_id }}" class="btn btn-secondary">All Recommendations</a>
+    </div>
+    <div id="riskFeed"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">City Brain Scoring Transparency &amp; Formulas</div>
+        <div class="card-sub">Documented normalization rules &amp; raw diagnostic drivers</div>
+      </div>
+    </div>
+    <div id="formulaBox" style="font-size:12.5px;color:var(--text-secondary);"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const cityId = UI.getCity();
+const defaultW = { environment: 25, mobility: 20, infrastructure: 20, water_energy: 15, safety: 10, sustainability: 10 };
+let weights = { ...defaultW };
+
+function renderWeightSliders() {
+  const container = document.getElementById('weightControls');
+  container.innerHTML = Object.entries(weights).map(([k, v]) => `
+    <div class="slider-row" style="margin-bottom:4px;">
+      <div class="slider-head">
+        <span>${k.replace('_', ' / ').toUpperCase()}</span>
+        <span class="mono" id="lbl_${k}">${v}%</span>
+      </div>
+      <input type="range" min="0" max="50" value="${v}" oninput="weights['${k}']=Number(this.value);document.getElementById('lbl_${k}').textContent=this.value+'%';loadBrain();" />
+    </div>
+  `).join('');
+}
+
+function resetWeights() {
+  weights = { ...defaultW };
+  renderWeightSliders();
+  loadBrain();
+}
+
+async function loadBrain() {
+  const qs = Object.entries(weights).map(([k, v]) => `${k}=${v}`).join('&');
+  const data = await UI.apiGet(`/api/city-brain?city=${cityId}&${qs}`);
+  const idx = data.indices;
+  document.getElementById('brainStatus').textContent = `Intelligence Score: ${idx.overall_city_intelligence_score} / 100`;
+
+  const kpiDefs = [
+    ['Overall City Brain', idx.overall_city_intelligence_score, 'Weighted Composite'],
+    ['Urban Health Index', idx.urban_health_index, 'Env + Infra + Safety'],
+    ['Environmental Health', idx.environmental_health_index, `Mean AQI ${data.raw_metrics.mean_recent_indian_aqi}`],
+    ['Mobility Index', idx.mobility_index, `Peak V/C ${data.raw_metrics.mean_peak_vc_ratio}`],
+    ['Infrastructure Index', idx.infrastructure_index, `OSM Access ${data.raw_metrics.mean_osm_accessibility}`],
+    ['Sustainability Index', idx.sustainability_index, `Water Stress ${data.raw_metrics.mean_water_stress_ratio}`],
+  ];
+  document.getElementById('brainKpis').innerHTML = kpiDefs.map(([lbl, val, foot]) => `
+    <div class="kpi-card">
+      <div class="kpi-label">${lbl}</div>
+      <div class="kpi-value">${val}<span style="font-size:13px;color:var(--text-muted)">/100</span></div>
+      <div class="kpi-foot">${foot}</div>
+    </div>
+  `).join('');
+
+  const rLabels = ['Environmental', 'Mobility', 'Infrastructure', 'Water/Energy', 'Road Safety', 'Sustainability'];
+  const rVals = [idx.environmental_health_index, idx.mobility_index, idx.infrastructure_index, idx.resource_resilience_index, idx.road_safety_index, idx.sustainability_index];
+  Plotly.newPlot('brainRadarChart', [{
+    type: 'scatterpolar', r: [...rVals, rVals[0]], theta: [...rLabels, rLabels[0]],
+    fill: 'toself', fillcolor: 'rgba(34,211,238,0.18)', line: { color: '#22d3ee', width: 2 },
+    name: data.city_name
+  }], {
+    ...UI.plotlyLayout(''),
+    polar: {
+      bgcolor: 'rgba(15,23,42,0.4)',
+      radialaxis: { visible: true, range: [0, 100], gridcolor: 'rgba(148,163,184,0.18)', tickfont: { size: 10 } },
+      angularaxis: { gridcolor: 'rgba(148,163,184,0.18)', tickfont: { color: '#cbd5e1', size: 11 } }
+    },
+    margin: { t: 20, b: 25, l: 45, r: 45 }
+  }, UI.plotlyConfig);
+
+  document.getElementById('formulaBox').innerHTML = Object.entries(data.formula_notes).map(([k, v]) => `
+    <div style="margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(148,163,184,0.1);">
+      <strong style="color:var(--accent-cyan);">${k.replace(/_/g, ' ').toUpperCase()}:</strong><br/>
+      <span class="mono" style="font-size:11.5px;">${v}</span>
+    </div>
+  `).join('');
+}
+
+async function loadForecastAndRadar() {
+  const [fcData, radarData] = await Promise.all([
+    UI.apiGet(`/api/forecast-7d?city=${cityId}`),
+    UI.apiGet(`/api/risk-radar?city=${cityId}`)
+  ]);
+  const fc = fcData.forecast || [];
+  Plotly.newPlot('forecastChart', [
+    { x: fc.map(d => d.date), y: fc.map(d => d.predicted_aqi), name: 'Predicted Indian AQI', type: 'scatter', mode: 'lines+markers', line: { color: '#22d3ee', width: 2.5 } },
+    { x: fc.map(d => d.date), y: fc.map(d => d.electricity_mw / 20), name: 'Electricity (MW / 20)', type: 'bar', marker: { color: 'rgba(59,130,246,0.45)' } },
+    { x: fc.map(d => d.date), y: fc.map(d => d.water_demand_mld / 15), name: 'Water (MLD / 15)', type: 'scatter', mode: 'lines', line: { color: '#14b8a6', dash: 'dot' } }
+  ], UI.plotlyLayout('7-Day Forecast (AQI & Normalized Utility Demand)', { yaxis: { title: 'Index / Scaled Units', gridcolor: 'rgba(148,163,184,0.1)' } }), UI.plotlyConfig);
+
+  document.getElementById('riskFeed').innerHTML = (radarData.risk_alerts || []).slice(0, 5).map(a => `
+    <div class="alert-item ${a.severity}">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+        <strong>${a.title}</strong>
+        <span class="badge ${a.severity === 'Critical' ? 'badge-critical' : 'badge-demo'}">${a.severity} (${a.severity_score}/100)</span>
+      </div>
+      <div style="font-size:12px;color:var(--text-secondary);">${a.trigger}</div>
+    </div>
+  `).join('');
+}
+
+renderWeightSliders();
+loadBrain();
+loadForecastAndRadar();
+</script>
+{% endblock %}

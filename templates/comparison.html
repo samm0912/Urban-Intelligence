@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block page_title %}City Comparison Lab – Multi-Metro Benchmarking{% endblock %}
+
+{% block content %}
+<div class="provenance-bar">
+  <div>
+    <span class="badge badge-real">COMPATIBLE DEFINITIONS &amp; UNITS ONLY</span>
+    <span style="margin-left:8px;">Compares Indian metros on identical observation windows, Open-Meteo ~11 km AQI grid, OSM facility indices, and calibrated utility norms.</span>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;">
+    {% for cid, c in cities.items() %}
+      <label style="font-size:12px;"><input type="checkbox" class="cmpCheck" value="{{ cid }}" {% if cid in ['bengaluru', 'delhi', 'mumbai', 'pune'] %}checked{% endif %} onchange="loadCompare()" /> {{ c.name }}</label>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header"><div class="card-title">City Brain Index Radar Comparison</div></div>
+    <div id="cmpRadar" class="chart-box"></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><div class="card-title">Air Quality vs Facility Accessibility</div></div>
+    <div id="cmpBar" class="chart-box"></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header"><div class="card-title">Compatible Cross-City Indicator Matrix</div></div>
+  <div class="table-wrap" id="cmpTable"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function loadCompare() {
+  const checked = Array.from(document.querySelectorAll('.cmpCheck:checked')).map(el => el.value);
+  if (checked.length < 2) return;
+  const data = await UI.apiGet(`/api/compare?cities=${checked.join(',')}`);
+  const cs = data.cities;
+
+  const rLabels = ['Environmental', 'Mobility', 'Infrastructure', 'Resources', 'Safety', 'Sustainability'];
+  const colors = ['#22d3ee', '#f59e0b', '#10b981', '#8b5cf6', '#f43f5e', '#3b82f6'];
+  Plotly.newPlot('cmpRadar', cs.map((c, i) => {
+    const idx = c.brain_indices;
+    const vals = [idx.environmental_health_index, idx.mobility_index, idx.infrastructure_index, idx.resource_resilience_index, idx.road_safety_index, idx.sustainability_index];
+    return { type: 'scatterpolar', r: [...vals, vals[0]], theta: [...rLabels, rLabels[0]], name: c.city_name, line: { color: colors[i % colors.length], width: 2 } };
+  }), {
+    ...UI.plotlyLayout(''),
+    polar: { bgcolor: 'rgba(15,23,42,0.4)', radialaxis: { range: [0, 100], gridcolor: 'rgba(148,163,184,0.18)' }, angularaxis: { gridcolor: 'rgba(148,163,184,0.18)', tickfont: { color: '#cbd5e1' } } }
+  }, UI.plotlyConfig);
+
+  Plotly.newPlot('cmpBar', [
+    { x: cs.map(c => c.city_name), y: cs.map(c => c.indicators.mean_indian_aqi), name: 'Mean Indian AQI', type: 'bar', marker: { color: '#f59e0b' } },
+    { x: cs.map(c => c.city_name), y: cs.map(c => c.indicators.hospital_access_score), name: 'Hospital Access (0–100)', type: 'bar', marker: { color: '#22d3ee' } },
+    { x: cs.map(c => c.city_name), y: cs.map(c => c.indicators.park_access_score), name: 'Park Access (0–100)', type: 'bar', marker: { color: '#10b981' } }
+  ], UI.plotlyLayout('Environment & Facility Comparison', { barmode: 'group' }), UI.plotlyConfig);
+
+  document.getElementById('cmpTable').innerHTML = `
+    <table>
+      <thead><tr><th>City</th><th>Brain Score</th><th>Mean PM2.5</th><th>Mean AQI</th><th>2025 Pop (M)</th><th>Growth '11–'25</th><th>Hospital</th><th>Transit</th><th>Peak Traffic</th><th>Water (MLD)</th><th>Power (MW)</th></tr></thead>
+      <tbody>
+        ${cs.map(c => {
+          const d = c.indicators;
+          return `<tr>
+            <td><strong>${c.city_name}</strong></td>
+            <td class="mono" style="color:var(--accent-cyan)">${c.brain_indices.overall_city_intelligence_score}</td>
+            <td class="mono">${d.mean_pm25_ug_m3}</td>
+            <td class="mono">${d.mean_indian_aqi}</td>
+            <td class="mono">${d.population_2025_millions}M</td>
+            <td class="mono">+${d.pop_growth_2011_2025_pct}%</td>
+            <td class="mono">${d.hospital_access_score}</td>
+            <td class="mono">${d.transit_access_score}</td>
+            <td class="mono">${d.mean_peak_traffic_vol}</td>
+            <td class="mono">${d.mean_water_demand_mld}</td>
+            <td class="mono">${d.mean_electricity_mw}</td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>
+  `;
+}
+loadCompare();
+</script>
+{% endblock %}

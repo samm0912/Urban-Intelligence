@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Urban Intelligence – AI-Powered City Brain{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar">
+      <div class="brand">
+        <div class="brand-mark">UI</div>
+        <div>
+          <div class="brand-title">URBAN BRAIN</div>
+          <div class="brand-sub">Geospatial AI Platform</div>
+        </div>
+      </div>
+      <nav class="nav-scroll">
+        {% set groups = ['Command', 'ML Modules', 'Geospatial', 'Intelligence', 'Governance'] %}
+        {% for grp in groups %}
+          <div class="nav-group-label">{{ grp }}</div>
+          {% for item in nav_items if item.group == grp %}
+            <a href="{{ item.url }}?city={{ selected_city_id }}"
+               class="nav-link {% if active_page == item.id %}active{% endif %}">
+              <i data-lucide="{{ item.icon }}"></i>
+              <span>{{ item.label }}</span>
+            </a>
+          {% endfor %}
+        {% endfor %}
+      </nav>
+    </aside>
+
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-left" style="display:flex;align-items:center;gap:12px;">
+          <button class="btn btn-secondary mobile-menu-btn" onclick="document.getElementById('appSidebar').classList.toggle('open')">
+            <i data-lucide="menu"></i>
+          </button>
+          <div>
+            <h1>{% block page_title %}Urban Intelligence Command Center{% endblock %}</h1>
+            <div class="topbar-meta">
+              {{ selected_city.name }}, {{ selected_city.state }} &middot; {{ selected_city.climate_zone }} &middot; Area {{ selected_city.area_sq_km }} km&sup2;
+            </div>
+          </div>
+        </div>
+        <div class="topbar-controls">
+          <label for="globalCitySelect" style="font-size:12px;color:var(--text-secondary);">Active City:</label>
+          <select id="globalCitySelect" onchange="UI.switchCity(this.value)">
+            {% for cid, c in cities.items() %}
+              <option value="{{ cid }}" {% if cid == selected_city_id %}selected{% endif %}>{{ c.name }} ({{ c.state }})</option>
+            {% endfor %}
+          </select>
+          <a href="/api/report/pdf?city={{ selected_city_id }}" class="btn btn-secondary">
+            <i data-lucide="download"></i> Export PDF
+          </a>
+        </div>
+      </header>
+
+      <main class="page-body">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block page_title %}Urban Recommendations, Area Suitability &amp; Risk Radar{% endblock %}
+
+{% block content %}
+<div class="provenance-bar">
+  <div>
+    <span class="badge badge-cyan">EXPLAINABLE DECISION SUPPORT</span>
+    <span style="margin-left:8px;">Multi-criteria area suitability, Isolation Forest anomalies, and evidence-bounded smart city interventions.</span>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom:16px;">
+  <div class="card-header">
+    <div>
+      <div class="card-title">Intelligent Urban Area Recommendation Engine</div>
+      <div class="card-sub" id="recObjectiveDesc">Select a planning objective to rank candidate zones with full score attribution</div>
+    </div>
+    <select id="objectiveSelect" onchange="loadAreaRecs()">
+      <option value="new_hospital">Best Area for a New Hospital</option>
+      <option value="new_school">Best Area for a New School</option>
+      <option value="green_park">Best Area for Urban Green Space / Park</option>
+      <option value="residential_livability">Best Residential Livability Zone</option>
+      <option value="transit_expansion">Priority Zone for Public Transit Expansion</option>
+    </select>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:0;">
+    <div id="areaRankChart" class="chart-box" style="min-height:310px;"></div>
+    <div id="areaMap" class="map-box" style="height:310px;"></div>
+  </div>
+  <div id="areaCards" style="margin-top:14px;"></div>
+  <div id="areaDisclaimer" style="margin-top:10px;font-size:11.5px;color:var(--text-muted);"></div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header"><div class="card-title">Smart City Actionable Recommendations</div></div>
+    <div id="smartRecsList"></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><div class="card-title">Isolation Forest Anomaly Detector Feed</div></div>
+    <div id="anomalyTabs" style="display:flex;gap:8px;margin-bottom:10px;">
+      <button class="btn btn-secondary" onclick="showAnom('air_quality')">Air Quality</button>
+      <button class="btn btn-secondary" onclick="showAnom('traffic')">Traffic</button>
+      <button class="btn btn-secondary" onclick="showAnom('water')">Water</button>
+      <button class="btn btn-secondary" onclick="showAnom('energy')">Electricity</button>
+    </div>
+    <div class="table-wrap" id="anomalyTableWrap"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const cityId = UI.getCity();
+let aMap, aLayer, anomCache = {};
+
+async function loadAreaRecs() {
+  const obj = document.getElementById('objectiveSelect').value;
+  const data = await UI.apiGet(`/api/recommendations/areas?city=${cityId}&objective=${obj}`);
+  const res = data.result;
+  document.getElementById('recObjectiveDesc').textContent = res.description;
+  document.getElementById('areaDisclaimer').textContent = res.disclaimer;
+
+  const rz = res.ranked_zones;
+  Plotly.newPlot('areaRankChart', [{
+    x: rz.map(r => r.suitability_score),
+    y: rz.map(r => `#${r.rank} ${r.zone_name.split(' ')[0]}`),
+    type: 'bar', orientation: 'h',
+    marker: { color: rz.map(r => r.rank === 1 ? '#10b981' : '#22d3ee') }
+  }], UI.plotlyLayout('Zone Suitability Ranking (0–100)', { xaxis: { range: [0, 100] }, yaxis: { autorange: 'reversed' }, margin: { l: 130, t: 40, b: 40, r: 20 } }), UI.plotlyConfig);
+
+  if (!aMap) {
+    aMap = L.map('areaMap').setView([{{ selected_city.lat }}, {{ selected_city.lon }}], 11);
+    UI.darkTiles().addTo(aMap);
+    aLayer = L.layerGroup().addTo(aMap);
+  }
+  aLayer.clearLayers();
+  rz.forEach(z => {
+    const col = z.rank === 1 ? '#10b981' : (z.rank === 2 ? '#22d3ee' : '#64748b');
+    L.circle([z.lat, z.lon], { radius: 2000, color: col, fillColor: col, fillOpacity: 0.35 })
+      .bindPopup(`<b>Rank #${z.rank}: ${z.zone_name}</b><br/>Suitability: <b>${z.suitability_score}/100</b><br/>${z.explanation}`)
+      .addTo(aLayer);
+  });
+
+  document.getElementById('areaCards').innerHTML = rz.slice(0, 3).map(z => `
+    <div class="alert-item">
+      <div style="display:flex;justify-content:space-between;">
+        <strong>#${z.rank} ${z.zone_name} (${z.zone_type})</strong>
+        <span class="badge badge-real">Score: ${z.suitability_score}/100</span>
+      </div>
+      <div style="font-size:12px;color:var(--text-secondary);margin-top:4px;">${z.explanation}</div>
+    </div>
+  `).join('');
+}
+
+async function loadRadarAndAnomalies() {
+  const [radar, anoms] = await Promise.all([
+    UI.apiGet(`/api/risk-radar?city=${cityId}`),
+    UI.apiGet(`/api/anomalies?city=${cityId}`)
+  ]);
+  anomCache = anoms;
+
+  document.getElementById('smartRecsList').innerHTML = (radar.recommendations || []).map(r => `
+    <div class="alert-item ${r.priority}">
+      <div style="display:flex;justify-content:space-between;">
+        <strong>${r.title}</strong>
+        <span class="badge ${r.priority==='High'?'badge-critical':'badge-cyan'}">${r.priority}</span>
+      </div>
+      <p style="font-size:12.5px;margin:4px 0;">${r.reason}</p>
+      <div style="font-size:11.5px;color:var(--accent-teal);">Expected: ${r.expected_direction}</div>
+      <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">Limitation: ${r.evidence_limitations}</div>
+    </div>
+  `).join('');
+
+  showAnom('air_quality');
+}
+
+function showAnom(domain) {
+  const rows = anomCache[domain] || [];
+  if (!rows.length) {
+    document.getElementById('anomalyTableWrap').innerHTML = '<p style="color:var(--text-muted);">No anomalies recorded for this filter.</p>';
+    return;
+  }
+  const cols = Object.keys(rows[0]);
+  document.getElementById('anomalyTableWrap').innerHTML = `
+    <table>
+      <thead><tr>${cols.map(c => `<th>${c.replace(/_/g, ' ')}</th>`).join('')}</tr></thead>
+      <tbody>${rows.slice(0, 12).map(r => `<tr>${cols.map(c => `<td class="mono">${typeof r[c]==='number' ? Number(r[c]).toFixed(2) : r[c]}</td>`).join('')}</tr>`).join('')}</tbody>
+    </table>
+  `;
+}
+
+loadAreaRecs();
+loadRadarAndAnomalies();
+</script>
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block page_title %}Water Intelligence – Demand Forecasting &amp; Stress{% endblock %}
+
+{% block content %}
+<div class="provenance-bar">
+  <div>
+    <span class="badge badge-demo">CALIBRATED BENCHMARK DEMO</span>
+    <span style="margin-left:8px;">Daily city-level demand anchored to real Open-Meteo ERA5 temperature, rainfall, humidity &amp; Census/UN population.</span>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header"><div class="card-title">Daily Water Demand vs Supply Capacity (MLD)</div></div>
+    <div id="waterSeriesChart" class="chart-box"></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><div class="card-title">Seasonal Consumption &amp; Water Stress Ratio</div></div>
+    <div id="waterSeasonChart" class="chart-box"></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div>
+      <div class="card-title">Smart Water Demand ML Predictor</div>
+      <div class="card-sub">Trained Random Forest / XGBoost inference</div>
+    </div>
+  </div>
+  <div class="form-grid">
+    <div class="field"><label>Month (1–12)</label><input type="number" id="wMonth" value="4" min="1" max="12" /></div>
+    <div class="field">
+      <label>Season</label>
+      <select id="wSeason"><option>Summer</option><option>Monsoon</option><option>Post-Monsoon</option><option>Winter</option></select>
+    </div>
+    <div class="field"><label>Mean Temp (&deg;C)</label><input type="number" id="wTemp" value="31" /></div>
+    <div class="field"><label>Max Temp (&deg;C)</label><input type="number" id="wTmax" value="37" /></div>
+    <div class="field"><label>Humidity (%)</label><input type="number" id="wHum" value="42" /></div>
+    <div class="field"><label>Rainfall (mm)</label><input type="number" id="wRain" value="0" /></div>
+    <div class="field"><label>Pop Growth Scenario (%)</label><input type="number" id="wPop" value="10" /></div>
+  </div>
+  <button class="btn btn-primary" onclick="runWaterPredict()">Predict Water Demand</button>
+  <div id="waterPredOut" class="prediction-result" style="display:none;"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const cityId = UI.getCity();
+
+async function loadWater() {
+  const data = await UI.apiGet(`/api/water/analytics?city=${cityId}`);
+  const ds = data.daily_series;
+  Plotly.newPlot('waterSeriesChart', [
+    { x: ds.map(r => r.date), y: ds.map(r => r.water_demand_mld), name: 'Water Demand (MLD)', line: { color: '#22d3ee', width: 2 } },
+    { x: ds.map(r => r.date), y: ds.map(r => r.water_supply_mld), name: 'Nominal Supply (MLD)', line: { color: '#10b981', dash: 'dash' } }
+  ], UI.plotlyLayout('Water Demand vs Supply Capacity', { yaxis: { title: 'MLD (Million Liters/Day)' } }), UI.plotlyConfig);
+
+  const ss = data.seasonal_summary;
+  Plotly.newPlot('waterSeasonChart', [
+    { x: ss.map(r => r.season), y: ss.map(r => r.mean_demand), name: 'Mean Demand (MLD)', type: 'bar', marker: { color: '#3b82f6' } },
+    { x: ss.map(r => r.season), y: ss.map(r => r.mean_supply), name: 'Mean Supply (MLD)', type: 'bar', marker: { color: '#14b8a6' } }
+  ], UI.plotlyLayout('Seasonal Water Demand Comparison', { barmode: 'group', yaxis: { title: 'MLD' } }), UI.plotlyConfig);
+}
+
+async function runWaterPredict() {
+  const res = await UI.apiPost('/api/water/predict', {
+    city_id: cityId,
+    month: document.getElementById('wMonth').value,
+    season: document.getElementById('wSeason').value,
+    temp_mean_c: document.getElementById('wTemp').value,
+    temp_max_c: document.getElementById('wTmax').value,
+    humidity_pct: document.getElementById('wHum').value,
+    rainfall_mm: document.getElementById('wRain').value,
+    pop_growth_pct: document.getElementById('wPop').value,
+  });
+  const out = document.getElementById('waterPredOut');
+  out.style.display = 'block';
+  out.innerHTML = `
+    <div><strong>Predicted Demand:</strong> <span class="mono" style="color:var(--accent-cyan);font-size:16px;">${res.predicted_water_demand_mld} MLD</span> | Supply: ${res.current_supply_capacity_mld} MLD</div>
+    <div style="margin-top:6px;"><strong>Supply–Demand Gap:</strong> <span class="mono">${res.supply_demand_gap_mld > 0 ? '+' : ''}${res.supply_demand_gap_mld} MLD</span> | Stress Ratio: <span class="badge ${res.stress_ratio>1.0?'badge-critical':'badge-real'}">${res.stress_ratio}</span></div>
+  `;
+}
+loadWater();
+</script>
+{% endblock %}

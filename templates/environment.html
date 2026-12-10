@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block page_title %}Environmental Intelligence – Air Quality &amp; Meteorology{% endblock %}
+
+{% block content %}
+<div class="provenance-bar">
+  <div>
+    <span class="badge badge-real">REAL API: Open-Meteo CAMS &amp; ERA5</span>
+    <span style="margin-left:8px;">Geographic resolution: Sub-city ~0.1&deg; (~11 km) atmospheric reanalysis grid across 6 zones/city. CPCB Indian AQI calculated deterministically.</span>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <select id="aqZoneFilter" onchange="loadEnv()">
+      <option value="all">All Zones (City Mean)</option>
+      {% for z in selected_city.zones %}<option value="{{ z.id }}">{{ z.name }}</option>{% endfor %}
+    </select>
+    <input type="date" id="aqStart" onchange="loadEnv()" />
+    <input type="date" id="aqEnd" onchange="loadEnv()" />
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header"><div class="card-title">Historical PM2.5, PM10 &amp; Indian AQI Trend</div></div>
+    <div id="aqTrendChart" class="chart-box"></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><div class="card-title">Sub-City Zone Pollutant Comparison</div></div>
+    <div id="aqZoneBarChart" class="chart-box"></div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header"><div class="card-title">Weather–Pollution Correlation Matrix</div></div>
+    <div id="corrHeatmap" class="chart-box"></div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Next-Day Air Quality ML Predictor</div>
+        <div class="card-sub">Trained Random Forest / XGBoost next-day PM2.5, PM10 &amp; AQI prediction</div>
+      </div>
+    </div>
+    <div class="form-grid">
+      <div class="field">
+        <label>Zone</label>
+        <select id="aqPredZone">{% for z in selected_city.zones %}<option value="{{ z.id }}">{{ z.name }}</option>{% endfor %}</select>
+      </div>
+      <div class="field"><label>Current PM2.5 (&micro;g/m&sup3;)</label><input type="number" id="inPm25" value="55" /></div>
+      <div class="field"><label>Current PM10 (&micro;g/m&sup3;)</label><input type="number" id="inPm10" value="105" /></div>
+      <div class="field"><label>Current NO2 (&micro;g/m&sup3;)</label><input type="number" id="inNo2" value="32" /></div>
+      <div class="field"><label>Temp (&deg;C)</label><input type="number" id="inTemp" value="26" /></div>
+      <div class="field"><label>Humidity (%)</label><input type="number" id="inHum" value="58" /></div>
+      <div class="field"><label>Rain (mm)</label><input type="number" id="inRain" value="0" /></div>
+      <div class="field"><label>Wind (km/h)</label><input type="number" id="inWind" value="10" /></div>
+    </div>
+    <button class="btn btn-primary" onclick="runAqPredict()">Predict Next-Day Air Quality</button>
+    <div id="aqPredOut" class="prediction-result" style="display:none;"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const cityId = UI.getCity();
+
+async function loadEnv() {
+  const z = document.getElementById('aqZoneFilter').value;
+  const s = document.getElementById('aqStart').value;
+  const e = document.getElementById('aqEnd').value;
+  const data = await UI.apiGet(`/api/environment/analytics?city=${cityId}&zone=${z}${s ? '&start_date='+s : ''}${e ? '&end_date='+e : ''}`);
+
+  const ds = data.daily_series;
+  Plotly.newPlot('aqTrendChart', [
+    { x: ds.map(r => r.date), y: ds.map(r => r.indian_aqi), name: 'CPCB Indian AQI', line: { color: '#22d3ee', width: 2.2 } },
+    { x: ds.map(r => r.date), y: ds.map(r => r.pm2_5), name: 'PM2.5 (ug/m3)', line: { color: '#f59e0b', width: 1.8 } },
+    { x: ds.map(r => r.date), y: ds.map(r => r.pm10), name: 'PM10 (ug/m3)', line: { color: '#8b5cf6', width: 1.5, dash: 'dot' } }
+  ], UI.plotlyLayout('Daily Pollutant & AQI Trajectory', { yaxis: { title: 'ug/m3 / AQI', gridcolor: 'rgba(148,163,184,0.1)' } }), UI.plotlyConfig);
+
+  const zs = data.zone_summary;
+  Plotly.newPlot('aqZoneBarChart', [
+    { x: zs.map(r => r.zone_name.split(' ')[0]), y: zs.map(r => r.mean_pm25), name: 'Mean PM2.5', type: 'bar', marker: { color: '#22d3ee' } },
+    { x: zs.map(r => r.zone_name.split(' ')[0]), y: zs.map(r => r.mean_pm10), name: 'Mean PM10', type: 'bar', marker: { color: '#3b82f6' } },
+    { x: zs.map(r => r.zone_name.split(' ')[0]), y: zs.map(r => r.mean_aqi), name: 'Mean Indian AQI', type: 'bar', marker: { color: '#f59e0b' } }
+  ], UI.plotlyLayout('Zone-Wise Pollution Profile', { barmode: 'group', yaxis: { title: 'Concentration / AQI', gridcolor: 'rgba(148,163,184,0.1)' } }), UI.plotlyConfig);
+
+  const cm = data.correlation_matrix || {};
+  const cols = Object.keys(cm);
+  if (cols.length) {
+    const zMat = cols.map(r => cols.map(c => cm[r][c]));
+    Plotly.newPlot('corrHeatmap', [{
+      z: zMat, x: cols, y: cols, type: 'heatmap', colorscale: 'RdBu', zmin: -1, zmax: 1
+    }], UI.plotlyLayout('Meteorology vs Pollutant Correlation', { margin: { t: 40, l: 130, b: 90, r: 20 } }), UI.plotlyConfig);
+  }
+}
+
+async function runAqPredict() {
+  const res = await UI.apiPost('/api/environment/predict', {
+    city_id: cityId,
+    zone_id: document.getElementById('aqPredZone').value,
+    pm25_now: document.getElementById('inPm25').value,
+    pm10_now: document.getElementById('inPm10').value,
+    no2_now: document.getElementById('inNo2').value,
+    temp_c: document.getElementById('inTemp').value,
+    humidity_pct: document.getElementById('inHum').value,
+    precip_mm: document.getElementById('inRain').value,
+    wind_kmh: document.getElementById('inWind').value,
+  });
+  const out = document.getElementById('aqPredOut');
+  out.style.display = 'block';
+  out.innerHTML = `
+    <div><strong>Next-Day Forecast:</strong> PM2.5 = <span class="mono" style="color:var(--accent-cyan)">${res.predicted_pm25} &micro;g/m&sup3;</span> | PM10 = <span class="mono">${res.predicted_pm10} &micro;g/m&sup3;</span></div>
+    <div style="margin-top:6px;"><strong>Predicted CPCB AQI:</strong> <span class="mono">${res.predicted_indian_aqi}</span> &nbsp;<span class="badge badge-cyan">${res.predicted_category}</span></div>
+  `;
+}
+
+loadEnv();
+</script>
+{% endblock %}

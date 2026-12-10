@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block page_title %}Infrastructure Accessibility – Geospatial OSM Analysis{% endblock %}
+
+{% block content %}
+<div class="provenance-bar">
+  <div>
+    <span class="badge badge-real">REAL API: OpenStreetMap Overpass POIs</span>
+    <span style="margin-left:8px;">Exact Haversine distances from zone centroids to real mapped Hospitals, Schools, Parks, Transit, Markets &amp; Emergency services + KMeans (k=3) underserved zone clustering.</span>
+  </div>
+  <span id="poiSummary" class="mono" style="color:var(--accent-cyan);"></span>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header"><div class="card-title">Zone Facility Accessibility Matrix (0–100)</div></div>
+    <div id="accessGroupedBar" class="chart-box"></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><div class="card-title">Underserved Cluster Map (KMeans k=3)</div></div>
+    <div id="accessMap" class="map-box" style="height:340px;"></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header"><div class="card-title">Zone-Level Distance &amp; Density Breakdown</div></div>
+  <div class="table-wrap">
+    <table id="accessTable">
+      <thead>
+        <tr>
+          <th>Zone</th><th>Cluster</th><th>Overall</th>
+          <th>Hospital (km / 5km#)</th><th>School (km / 5km#)</th>
+          <th>Park (km / 5km#)</th><th>Transit (km / 5km#)</th><th>Emergency (km)</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const cityId = UI.getCity();
+
+async function loadAccessibility() {
+  const data = await UI.apiGet(`/api/accessibility/analytics?city=${cityId}`);
+  document.getElementById('poiSummary').textContent = `${data.total_pois} Real OSM POIs Analyzed`;
+
+  const zs = data.zones;
+  Plotly.newPlot('accessGroupedBar', [
+    { x: zs.map(r => r.zone_name.split(' ')[0]), y: zs.map(r => r.hospital_access_score), name: 'Hospital', type: 'bar', marker: { color: '#ef4444' } },
+    { x: zs.map(r => r.zone_name.split(' ')[0]), y: zs.map(r => r.school_access_score), name: 'School', type: 'bar', marker: { color: '#3b82f6' } },
+    { x: zs.map(r => r.zone_name.split(' ')[0]), y: zs.map(r => r.park_access_score), name: 'Park', type: 'bar', marker: { color: '#10b981' } },
+    { x: zs.map(r => r.zone_name.split(' ')[0]), y: zs.map(r => r.transit_access_score), name: 'Transit', type: 'bar', marker: { color: '#a855f7' } }
+  ], UI.plotlyLayout('Facility Accessibility Scores by Zone', { barmode: 'group', yaxis: { title: 'Score (0–100)', range: [0, 105] } }), UI.plotlyConfig);
+
+  const map = L.map('accessMap').setView([{{ selected_city.lat }}, {{ selected_city.lon }}], 11);
+  UI.darkTiles().addTo(map);
+  zs.forEach(z => {
+    const cl = z.accessibility_cluster || '';
+    const col = cl.includes('Underserved') ? '#f43f5e' : (cl.includes('Moderate') ? '#f59e0b' : '#10b981');
+    L.circle([z.lat, z.lon], { radius: 2200, color: col, fillColor: col, fillOpacity: 0.35 })
+      .bindPopup(`<b>${z.zone_name}</b><br/>Cluster: <b>${cl}</b><br/>Overall Score: ${z.overall_accessibility_score}/100<br/>Nearest Hospital: ${z.hospital_nearest_km} km`)
+      .addTo(map);
+  });
+
+  document.querySelector('#accessTable tbody').innerHTML = zs.map(z => `
+    <tr>
+      <td><strong>${z.zone_name}</strong></td>
+      <td><span class="badge ${z.accessibility_cluster?.includes('Underserved') ? 'badge-critical' : 'badge-real'}">${z.accessibility_cluster}</span></td>
+      <td class="mono">${z.overall_accessibility_score}</td>
+      <td class="mono">${z.hospital_nearest_km} km (${z.hospital_within_5km})</td>
+      <td class="mono">${z.school_nearest_km} km (${z.school_within_5km})</td>
+      <td class="mono">${z.park_nearest_km} km (${z.park_within_5km})</td>
+      <td class="mono">${z.transit_nearest_km} km (${z.transit_within_5km})</td>
+      <td class="mono">${z.emergency_nearest_km} km</td>
+    </tr>
+  `).join('');
+}
+loadAccessibility();
+</script>
+{% endblock %}

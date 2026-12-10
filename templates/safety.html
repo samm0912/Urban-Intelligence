@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block page_title %}Road Safety – Accident Risk Intelligence{% endblock %}
+
+{% block content %}
+<div class="provenance-bar">
+  <div>
+    <span class="badge badge-demo">CALIBRATED BENCHMARK DEMO</span>
+    <span style="margin-left:8px;">Anchored to real OpenStreetMap arterial road geometry. Clearly distinguishes historical accident frequency from ML-modeled risk probability.</span>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header"><div class="card-title">Modeled Risk by Road Class &amp; Lighting</div></div>
+    <div id="safetyRoadChart" class="chart-box"></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><div class="card-title">Lighting &amp; Weather Risk Impact</div></div>
+    <div id="safetyLightChart" class="chart-box"></div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header"><div class="card-title">High-Risk Road Segment Map</div></div>
+    <div id="safetyMap" class="map-box" style="height:370px;"></div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Road Segment Accident Risk Classifier</div>
+        <div class="card-sub">Predict risk tier from physical road, lighting &amp; weather attributes</div>
+      </div>
+    </div>
+    <div class="form-grid">
+      <div class="field">
+        <label>Road Type</label>
+        <select id="sRoadType">
+          <option value="motorway">Motorway / Expressway</option>
+          <option value="trunk">Trunk Highway</option>
+          <option value="primary" selected>Primary Arterial</option>
+          <option value="secondary">Secondary Road</option>
+        </select>
+      </div>
+      <div class="field"><label>Lanes</label><input type="number" id="sLanes" value="4" min="1" max="8" /></div>
+      <div class="field"><label>Speed Limit (km/h)</label><input type="number" id="sSpeed" value="50" min="20" max="120" /></div>
+      <div class="field"><label>Junction Density (1–10)</label><input type="number" id="sJunc" value="6.5" step="0.5" min="1" max="10" /></div>
+      <div class="field">
+        <label>Lighting Condition</label>
+        <select id="sLight">
+          <option value="Daylight">Daylight</option>
+          <option value="Dusk/Dawn">Dusk / Dawn</option>
+          <option value="Dark - Lit">Dark - Lit</option>
+          <option value="Dark - Unlit" selected>Dark - Unlit</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Weather</label>
+        <select id="sWeather">
+          <option value="Clear">Clear</option>
+          <option value="Rainy" selected>Rainy</option>
+          <option value="Fog/Haze">Fog / Haze</option>
+          <option value="Heavy Rain">Heavy Rain</option>
+        </select>
+      </div>
+      <div class="field"><label>Hour (0–23)</label><input type="number" id="sHour" value="21" min="0" max="23" /></div>
+    </div>
+    <button class="btn btn-primary" onclick="runSafetyPredict()">Classify Accident Risk</button>
+    <div id="safetyPredOut" class="prediction-result" style="display:none;"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const cityId = UI.getCity();
+
+async function loadSafety() {
+  const data = await UI.apiGet(`/api/safety/analytics?city=${cityId}`);
+  const br = data.by_road_type;
+  Plotly.newPlot('safetyRoadChart', [
+    { x: br.map(r => r.road_type), y: br.map(r => r.mean_risk), name: 'Mean Modeled Risk Score', type: 'bar', marker: { color: '#22d3ee' } },
+    { x: br.map(r => r.road_type), y: br.map(r => r.total_hist_accidents / 500), name: 'Historical Count (/500)', type: 'bar', marker: { color: '#f59e0b' } }
+  ], UI.plotlyLayout('Road Class: Modeled Risk vs Historical Count', { barmode: 'group' }), UI.plotlyConfig);
+
+  const bl = data.by_lighting;
+  Plotly.newPlot('safetyLightChart', [{
+    x: bl.map(r => r.lighting_condition), y: bl.map(r => r.mean_risk), type: 'bar',
+    marker: { color: bl.map(r => r.mean_risk > 0.55 ? '#f43f5e' : '#3b82f6') }, name: 'Mean Risk Probability'
+  }], UI.plotlyLayout('Lighting Condition Impact on Modeled Risk', { yaxis: { title: 'Risk Probability (0–1)' } }), UI.plotlyConfig);
+
+  const map = L.map('safetyMap').setView([{{ selected_city.lat }}, {{ selected_city.lon }}], 11);
+  UI.darkTiles().addTo(map);
+  data.hotspots.forEach(h => {
+    const col = h.accident_risk_class === 'High' ? '#f43f5e' : (h.accident_risk_class === 'Moderate' ? '#f59e0b' : '#10b981');
+    L.circleMarker([h.lat, h.lon], { radius: 5, color: col, fillColor: col, fillOpacity: 0.8, weight: 1 })
+      .bindPopup(`<b>${h.road_name}</b><br/>Risk Class: <b>${h.accident_risk_class}</b> (${h.accident_risk_score})<br/>Historical Incidents: ${h.historical_accident_count}<br/>${h.lighting_condition} | ${h.weather_condition}`)
+      .addTo(map);
+  });
+}
+
+async function runSafetyPredict() {
+  const res = await UI.apiPost('/api/safety/predict', {
+    city_id: cityId,
+    road_type: document.getElementById('sRoadType').value,
+    lanes: document.getElementById('sLanes').value,
+    speed_limit_kmh: document.getElementById('sSpeed').value,
+    junction_density: document.getElementById('sJunc').value,
+    lighting_condition: document.getElementById('sLight').value,
+    weather_condition: document.getElementById('sWeather').value,
+    hour: document.getElementById('sHour').value,
+  });
+  const out = document.getElementById('safetyPredOut');
+  out.style.display = 'block';
+  out.innerHTML = `
+    <div><strong>Predicted Risk Tier:</strong> <span class="badge ${res.predicted_risk_class==='High'?'badge-critical':'badge-cyan'}">${res.predicted_risk_class}</span> &nbsp; (High-Risk Prob: <span class="mono">${(res.high_risk_probability*100).toFixed(1)}%</span>)</div>
+    <div style="margin-top:6px;font-size:12px;color:var(--text-secondary);">Probabilities: ${Object.entries(res.class_probabilities).map(([k,v]) => `${k}: ${(v*100).toFixed(1)}%`).join(' | ')}</div>
+  `;
+}
+loadSafety();
+</script>
+{% endblock %}

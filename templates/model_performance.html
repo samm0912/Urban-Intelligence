@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block page_title %}ML Model Performance, Explainability &amp; Validation{% endblock %}
+
+{% block content %}
+<div class="provenance-bar">
+  <div>
+    <span class="badge badge-cyan">TEMPORAL &amp; STRATIFIED VALIDATION</span>
+    <span style="margin-left:8px;">Genuine scikit-learn &amp; XGBoost evaluation metrics, confusion matrices, SHAP feature attributions, and actual-vs-predicted plots.</span>
+  </div>
+  <span id="regDate" class="mono"></span>
+</div>
+
+<div class="card" style="margin-bottom:16px;">
+  <div class="card-header"><div class="card-title">Trained ML Model Registry &amp; Benchmark Comparison</div></div>
+  <div class="table-wrap" id="modelTableWrap"></div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Actual vs Predicted Diagnostic Plot</div>
+      <select id="avpTargetSelect" onchange="renderSelectedTargetCharts()"></select>
+    </div>
+    <div id="avpChart" class="chart-box"></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><div class="card-title">SHAP &amp; Feature Importance Attribution</div></div>
+    <div id="shapChart" class="chart-box"></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div class="card-title">Classification Confusion Matrix</div>
+    <select id="cmTargetSelect" onchange="renderSelectedCm()"></select>
+  </div>
+  <div id="cmChart" class="chart-box" style="min-height:320px;"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let registryData = null;
+const regTargets = [];
+const clfTargets = [];
+
+async function loadModels() {
+  registryData = await UI.apiGet('/api/models/registry');
+  document.getElementById('regDate').textContent = `Trained: ${registryData.generated_at_utc.slice(0, 19)} UTC`;
+
+  const rows = [];
+  Object.entries(registryData.modules).forEach(([modName, mod]) => {
+    if (mod.targets) {
+      Object.entries(mod.targets).forEach(([tName, t]) => {
+        const bm = t.best_metrics || {};
+        const metricStr = t.task_type === 'regression'
+          ? `RMSE=${bm.rmse} | MAE=${bm.mae} | R2=${bm.r2}`
+          : `Acc=${(bm.accuracy*100).toFixed(1)}% | F1=${bm.f1_score} | AUC=${bm.roc_auc ?? 'N/A'}`;
+        rows.push({ modName, tName, provenance: mod.provenance, best: t.best_model, metricStr, split: t.split_date || mod.split_date || 'Stratified 78/22', algos: Object.keys(t.algorithms || {}).join(', ') });
+        if (t.task_type === 'regression' && t.actual_vs_predicted_sample) {
+          regTargets.push({ key: `${modName}:${tName}`, label: `${modName} -> ${tName}`, data: t });
+        }
+        if (t.task_type === 'classification' && bm.confusion_matrix) {
+          clfTargets.push({ key: `${modName}:${tName}`, label: `${modName} -> ${tName}`, data: t });
+        }
+      });
+    } else if (mod.metrics) {
+      rows.push({ modName, tName: 'accessibility_clusters', provenance: mod.provenance, best: mod.algorithm, metricStr: `Silhouette=${mod.metrics.silhouette_score} | DB=${mod.metrics.davies_bouldin_index}`, split: 'Unsupervised (36 zones)', algos: mod.algorithm });
+    }
+  });
+
+  document.getElementById('modelTableWrap').innerHTML = `
+    <table>
+      <thead><tr><th>Module</th><th>Target</th><th>Best Algorithm</th><th>Held-Out Test Metrics</th><th>Validation Split</th><th>Provenance</th></tr></thead>
+      <tbody>
+        ${rows.map(r => `<tr>
+          <td><strong>${r.modName}</strong></td>
+          <td class="mono">${r.tName}</td>
+          <td><span class="badge badge-cyan">${r.best}</span></td>
+          <td class="mono">${r.metricStr}</td>
+          <td>${r.split}</td>
+          <td style="font-size:11.5px;color:var(--text-secondary);">${r.provenance}</td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  `;
+
+  document.getElementById('avpTargetSelect').innerHTML = regTargets.map((t, i) => `<option value="${i}">${t.label}</option>`).join('');
+  document.getElementById('cmTargetSelect').innerHTML = clfTargets.map((t, i) => `<option value="${i}">${t.label}</option>`).join('');
+  renderSelectedTargetCharts();
+  renderSelectedCm();
+}
+
+function renderSelectedTargetCharts() {
+  const idx = document.getElementById('avpTargetSelect').value || 0;
+  const item = regTargets[idx];
+  if (!item) return;
+  const smp = item.data.actual_vs_predicted_sample || [];
+  Plotly.newPlot('avpChart', [{
+    x: smp.map(r => r.actual), y: smp.map(r => r.predicted), mode: 'markers', type: 'scatter',
+    marker: { color: '#22d3ee', size: 6, opacity: 0.7 }, name: 'Test Samples'
+  }], UI.plotlyLayout(`${item.label}: Actual vs Predicted`, { xaxis: { title: 'Actual' }, yaxis: { title: 'Predicted' } }), UI.plotlyConfig);
+
+  const shap = (item.data.shap_summary && item.data.shap_summary.length) ? item.data.shap_summary : (item.data.feature_importance || []);
+  const vals = shap.map(s => s.mean_abs_shap ?? s.importance);
+  Plotly.newPlot('shapChart', [{
+    x: vals, y: shap.map(s => s.feature), type: 'bar', orientation: 'h', marker: { color: '#14b8a6' }
+  }], UI.plotlyLayout('Top Feature Attribution (SHAP / Gain)', { yaxis: { autorange: 'reversed' }, margin: { l: 150, t: 40, b: 40, r: 20 } }), UI.plotlyConfig);
+}
+
+function renderSelectedCm() {
+  const idx = document.getElementById('cmTargetSelect').value || 0;
+  const item = clfTargets[idx];
+  if (!item) return;
+  const bm = item.data.best_metrics;
+  const labels = bm.class_names || bm.labels;
+  Plotly.newPlot('cmChart', [{
+    z: bm.confusion_matrix, x: labels, y: labels, type: 'heatmap', colorscale: 'Teal'
+  }], UI.plotlyLayout(`${item.label} Confusion Matrix`, { xaxis: { title: 'Predicted Class' }, yaxis: { title: 'True Class', autorange: 'reversed' } }), UI.plotlyConfig);
+}
+
+loadModels();
+</script>
+{% endblock %}

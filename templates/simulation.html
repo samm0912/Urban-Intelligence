@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block page_title %}Future City Simulator – What-If Scenario Laboratory{% endblock %}
+
+{% block content %}
+<div class="provenance-bar">
+  <div>
+    <span class="badge badge-cyan">ML SCENARIO ENGINE</span>
+    <span style="margin-left:8px;">Perturbs inputs to trained Water &amp; Electricity ML models and applies documented policy elasticities for Traffic &amp; Air Quality.</span>
+  </div>
+  <div style="display:flex;gap:8px;">
+    <button class="btn btn-secondary" onclick="applyPreset(20, 0, 10, 0, 0, 10, 0)">+20% Pop Growth</button>
+    <button class="btn btn-secondary" onclick="applyPreset(0, -10, -5, 15, 15, -10, 25)">Green &amp; Transit Transition</button>
+    <button class="btn btn-secondary" onclick="applyPreset(0, 0, 0, 0, 0, 0, 0)">Reset</button>
+  </div>
+</div>
+
+<div class="grid-sidebar">
+  <div class="card">
+    <div class="card-header"><div class="card-title">Scenario Policy Levers</div></div>
+    <div id="simSliders"></div>
+    <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px;" onclick="runSim()">Run What-If Simulation</button>
+  </div>
+
+  <div class="card">
+    <div class="card-header"><div class="card-title">Baseline vs Modified Scenario Comparison</div></div>
+    <div id="simChart" class="chart-box" style="min-height:330px;"></div>
+    <div class="table-wrap" style="margin-top:14px;" id="simTable"></div>
+    <p id="simMethod" style="font-size:11.5px;color:var(--text-muted);margin-top:10px;"></p>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const cityId = UI.getCity();
+const levers = [
+  ['pop_growth_pct', 'Population Growth (%)', -10, 50, 15],
+  ['traffic_demand_pct', 'Traffic Demand Change (%)', -40, 50, 0],
+  ['vehicle_growth_pct', 'Private Vehicle Fleet (%)', -30, 50, 5],
+  ['green_cover_pct', 'Green Cover Expansion (%)', -10, 40, 15],
+  ['water_efficiency_pct', 'Water Conservation (%)', 0, 40, 10],
+  ['elec_demand_pct', 'Industrial/Grid Demand Shift (%)', -30, 50, 0],
+  ['public_transport_pct', 'Public Transport Shift (%)', 0, 50, 20],
+];
+const simState = {};
+levers.forEach(([k, _, __, ___, def]) => simState[k] = def);
+
+function renderSliders() {
+  document.getElementById('simSliders').innerHTML = levers.map(([k, lbl, mn, mx]) => `
+    <div class="slider-row">
+      <div class="slider-head"><span>${lbl}</span><span class="mono" id="sl_${k}">${simState[k]}%</span></div>
+      <input type="range" min="${mn}" max="${mx}" value="${simState[k]}" oninput="simState['${k}']=Number(this.value);document.getElementById('sl_${k}').textContent=this.value+'%';" />
+    </div>
+  `).join('');
+}
+
+function applyPreset(pop, tr, veh, grn, wat, el, pt) {
+  simState.pop_growth_pct = pop; simState.traffic_demand_pct = tr; simState.vehicle_growth_pct = veh;
+  simState.green_cover_pct = grn; simState.water_efficiency_pct = wat; simState.elec_demand_pct = el; simState.public_transport_pct = pt;
+  renderSliders();
+  runSim();
+}
+
+async function runSim() {
+  const res = await UI.apiPost('/api/simulate', { city_id: cityId, ...simState });
+  const out = res.outcomes;
+  const keys = Object.keys(out);
+
+  Plotly.newPlot('simChart', [
+    { x: keys.map(k => k.replace(/_/g, ' ')), y: keys.map(k => out[k].pct_change), type: 'bar',
+      marker: { color: keys.map(k => out[k].pct_change <= 0 ? '#10b981' : '#f59e0b') }, name: '% Change vs Baseline' }
+  ], UI.plotlyLayout('Scenario Percentage Impact Across Urban Systems', { yaxis: { title: '% Change' } }), UI.plotlyConfig);
+
+  document.getElementById('simTable').innerHTML = `
+    <table>
+      <thead><tr><th>Modeled Outcome</th><th>Baseline</th><th>Modified Scenario</th><th>Difference</th><th>% Change</th></tr></thead>
+      <tbody>
+        ${keys.map(k => {
+          const o = out[k];
+          return `<tr>
+            <td><strong>${k.replace(/_/g, ' ').toUpperCase()}</strong> <span style="color:var(--text-muted)">(${o.unit})</span></td>
+            <td class="mono">${o.baseline}</td>
+            <td class="mono" style="color:var(--accent-cyan)">${o.scenario}</td>
+            <td class="mono">${o.difference >= 0 ? '+' : ''}${o.difference}</td>
+            <td class="mono">${o.pct_change >= 0 ? '+' : ''}${o.pct_change}%</td>
+          </tr>`;
+        }).join('')}
+      </tbody>
+    </table>
+  `;
+  document.getElementById('simMethod').textContent = res.modeling_methodology;
+}
+
+renderSliders();
+runSim();
+</script>
+{% endblock %}

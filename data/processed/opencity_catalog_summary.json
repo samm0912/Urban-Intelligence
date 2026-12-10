@@ -1,0 +1,22 @@
+{
+  "pune_water": {
+    "packages_found": 0,
+    "error": "403 Client Error: Forbidden for url: https://data.opencity.in/api/3/action/package_search?q=Pune+water+consumption&rows=5",
+    "downloaded_files": []
+  },
+  "bescom_electricity": {
+    "packages_found": 0,
+    "error": "403 Client Error: Forbidden for url: https://data.opencity.in/api/3/action/package_search?q=BESCOM+consumption&rows=5",
+    "downloaded_files": []
+  },
+  "bengaluru_accidents": {
+    "packages_found": 0,
+    "error": "403 Client Error: Forbidden for url: https://data.opencity.in/api/3/action/package_search?q=Bengaluru+road+crashes+accidents&rows=5",
+    "downloaded_files": []
+  },
+  "swachh_survekshan": {
+    "packages_found": 0,
+    "error": "403 Client Error: Forbidden for url: https://data.opencity.in/api/3/action/package_search?q=Swachh+Survekshan&rows=5",
+    "downloaded_files": []
+  }
+}

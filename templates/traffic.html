@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block page_title %}Traffic Intelligence – Volume &amp; Congestion Prediction{% endblock %}
+
+{% block content %}
+<div class="provenance-bar">
+  <div>
+    <span class="badge badge-demo">CALIBRATED BENCHMARK DEMO</span>
+    <span style="margin-left:8px;">Zone-level hourly benchmark anchored to real OpenStreetMap road capacity &amp; Open-Meteo ERA5 weather.</span>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <select id="zoneFilter" onchange="loadTrafficAnalytics()">
+      <option value="all">All City Zones</option>
+      {% for z in selected_city.zones %}
+        <option value="{{ z.id }}">{{ z.name }}</option>
+      {% endfor %}
+    </select>
+    <input type="date" id="startDate" onchange="loadTrafficAnalytics()" />
+    <input type="date" id="endDate" onchange="loadTrafficAnalytics()" />
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header"><div class="card-title">Diurnal Traffic Volume &amp; V/C Profile</div></div>
+    <div id="hourlyTrafficChart" class="chart-box"></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><div class="card-title">Congestion Tier Distribution</div></div>
+    <div id="congestionPieChart" class="chart-box"></div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header"><div class="card-title">Recurring Congestion Hotspot Map</div></div>
+    <div id="trafficMap" class="map-box" style="height:360px;"></div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Live ML Traffic &amp; Congestion Predictor</div>
+        <div class="card-sub">Trained XGBoost / Random Forest inference</div>
+      </div>
+    </div>
+    <div class="form-grid">
+      <div class="field">
+        <label>Zone</label>
+        <select id="predZone">
+          {% for z in selected_city.zones %}<option value="{{ z.id }}">{{ z.name }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="field"><label>Hour (0–23)</label><input type="number" id="predHour" min="0" max="23" value="18" /></div>
+      <div class="field">
+        <label>Day of Week</label>
+        <select id="predDow">
+          <option value="0">Monday</option><option value="2" selected>Wednesday</option><option value="4">Friday</option><option value="6">Sunday</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Holiday?</label>
+        <select id="predHoliday"><option value="0">Working Day</option><option value="1">Public Holiday</option></select>
+      </div>
+      <div class="field"><label>Temp (&deg;C)</label><input type="number" id="predTemp" value="28" /></div>
+      <div class="field"><label>Rainfall (mm)</label><input type="number" id="predRain" value="0" step="0.5" /></div>
+    </div>
+    <button class="btn btn-primary" onclick="runTrafficPredict()">Predict Traffic &amp; Congestion</button>
+    <div id="trafficPredResult" class="prediction-result" style="display:none;"></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header"><div class="card-title">90-Day Daily Mean Traffic Volume Trend</div></div>
+  <div id="trafficTrendChart" class="chart-box"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const cityId = UI.getCity();
+let tMap, tLayer;
+
+async function loadTrafficAnalytics() {
+  const z = document.getElementById('zoneFilter').value;
+  const s = document.getElementById('startDate').value;
+  const e = document.getElementById('endDate').value;
+  const qs = `city=${cityId}&zone=${z}${s ? '&start_date='+s : ''}${e ? '&end_date='+e : ''}`;
+  const data = await UI.apiGet(`/api/traffic/analytics?${qs}`);
+
+  const hr = data.hourly_pattern;
+  Plotly.newPlot('hourlyTrafficChart', [
+    { x: hr.map(r => `${r.hour}:00`), y: hr.map(r => r.avg_volume), name: 'Traffic Volume (veh/hr)', type: 'bar', marker: { color: '#22d3ee' } },
+    { x: hr.map(r => `${r.hour}:00`), y: hr.map(r => r.avg_vc * 2000), name: 'Scaled V/C Ratio (x2000)', type: 'scatter', mode: 'lines+markers', line: { color: '#f59e0b', width: 2.5 } }
+  ], UI.plotlyLayout('Hourly Volume vs Capacity Pressure', { yaxis: { title: 'Vehicles / Hour', gridcolor: 'rgba(148,163,184,0.1)' } }), UI.plotlyConfig);
+
+  const cd = data.congestion_distribution;
+  Plotly.newPlot('congestionPieChart', [{
+    labels: Object.keys(cd), values: Object.values(cd), type: 'pie', hole: 0.5,
+    marker: { colors: ['#10b981', '#22d3ee', '#f59e0b', '#f43f5e'] }
+  }], UI.plotlyLayout('Congestion Level Share'), UI.plotlyConfig);
+
+  const dt = data.daily_trend;
+  Plotly.newPlot('trafficTrendChart', [{
+    x: dt.map(r => r.date), y: dt.map(r => r.traffic_volume), type: 'scatter', fill: 'tozeroy',
+    fillcolor: 'rgba(34,211,238,0.12)', line: { color: '#22d3ee', width: 2 }, name: 'Mean Daily Volume'
+  }], UI.plotlyLayout('Daily Traffic Volume Trajectory', { yaxis: { title: 'Vehicles / Hour', gridcolor: 'rgba(148,163,184,0.1)' } }), UI.plotlyConfig);
+
+  if (!tMap) {
+    tMap = L.map('trafficMap').setView([{{ selected_city.lat }}, {{ selected_city.lon }}], 11);
+    UI.darkTiles().addTo(tMap);
+    tLayer = L.layerGroup().addTo(tMap);
+  }
+  tLayer.clearLayers();
+  data.zone_hotspots.forEach(z => {
+    const col = z.peak_vc > 1.0 ? '#f43f5e' : (z.peak_vc > 0.8 ? '#f59e0b' : '#22d3ee');
+    L.circle([z.lat, z.lon], { radius: 2200, color: col, fillColor: col, fillOpacity: 0.35 })
+      .bindPopup(`<b>${z.zone_name}</b><br/>Avg Volume: ${z.avg_volume} veh/hr<br/>Peak V/C: <b>${z.peak_vc}</b>`)
+      .addTo(tLayer);
+  });
+}
+
+async function runTrafficPredict() {
+  const res = await UI.apiPost('/api/traffic/predict', {
+    city_id: cityId,
+    zone_id: document.getElementById('predZone').value,
+    hour: document.getElementById('predHour').value,
+    day_of_week: document.getElementById('predDow').value,
+    is_holiday: document.getElementById('predHoliday').value,
+    temp_c: document.getElementById('predTemp').value,
+    precip_mm: document.getElementById('predRain').value,
+  });
+  const box = document.getElementById('trafficPredResult');
+  box.style.display = 'block';
+  box.innerHTML = `
+    <div><strong>Predicted Volume:</strong> <span class="mono" style="color:var(--accent-cyan);font-size:16px;">${res.predicted_traffic_volume} veh/hr</span> (Capacity: ${res.road_capacity} | V/C: ${res.vc_ratio})</div>
+    <div style="margin-top:6px;"><strong>Predicted Congestion Tier:</strong> <span class="badge badge-cyan">${res.predicted_congestion}</span></div>
+    <div style="margin-top:6px;font-size:12px;color:var(--text-secondary);">Class Probabilities: ${Object.entries(res.class_probabilities).map(([k,v]) => `${k}: ${(v*100).toFixed(1)}%`).join(' | ')}</div>
+  `;
+}
+
+loadTrafficAnalytics();
+</script>
+{% endblock %}

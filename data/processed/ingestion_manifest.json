@@ -1,0 +1,137 @@
+{
+  "run_timestamp_utc": "2026-12-10T13:30:00.225607+00:00",
+  "datasets": {
+    "weather_daily": {
+      "rows": 6576,
+      "cities": 6,
+      "provenance": "REAL_API"
+    },
+    "air_quality_zone_daily": {
+      "rows": 26316,
+      "zones": 36,
+      "provenance": "REAL_API"
+    },
+    "osm_pois": {
+      "rows": 0,
+      "provenance": "REAL_API"
+    },
+    "osm_roads": {
+      "rows": 0,
+      "provenance": "REAL_API"
+    },
+    "zone_accessibility": {
+      "rows": 36,
+      "provenance": "REAL_API"
+    },
+    "world_bank_india": {
+      "rows": 36,
+      "provenance": "REAL_API"
+    },
+    "city_urban_growth": {
+      "rows": 210,
+      "provenance": "REAL_REFERENCE_SERIES"
+    },
+    "opencity_catalog": {
+      "pune_water": {
+        "packages_found": 0,
+        "error": "403 Client Error: Forbidden for url: https://data.opencity.in/api/3/action/package_search?q=Pune+water+consumption&rows=5",
+        "downloaded_files": []
+      },
+      "bescom_electricity": {
+        "packages_found": 0,
+        "error": "403 Client Error: Forbidden for url: https://data.opencity.in/api/3/action/package_search?q=BESCOM+consumption&rows=5",
+        "downloaded_files": []
+      },
+      "bengaluru_accidents": {
+        "packages_found": 0,
+        "error": "403 Client Error: Forbidden for url: https://data.opencity.in/api/3/action/package_search?q=Bengaluru+road+crashes+accidents&rows=5",
+        "downloaded_files": []
+      },
+      "swachh_survekshan": {
+        "packages_found": 0,
+        "error": "403 Client Error: Forbidden for url: https://data.opencity.in/api/3/action/package_search?q=Swachh+Survekshan&rows=5",
+        "downloaded_files": []
+      }
+    },
+    "ward_geojsons": {
+      "mumbai": "mumbai_wards.geojson",
+      "delhi": "delhi_wards.geojson"
+    },
+    "traffic_demo": {
+      "rows": 118584,
+      "provenance": "CALIBRATED_BENCHMARK_DEMO"
+    },
+    "water_demo": {
+      "rows": 6576,
+      "provenance": "CALIBRATED_BENCHMARK_DEMO"
+    },
+    "energy_demo": {
+      "rows": 6576,
+      "provenance": "CALIBRATED_BENCHMARK_DEMO"
+    },
+    "accidents_demo": {
+      "rows": 4200,
+      "provenance": "CALIBRATED_BENCHMARK_DEMO"
+    }
+  },
+  "eda": {
+    "weather_daily": {
+      "rows": 6576,
+      "cols": 15,
+      "missing_cells": 0,
+      "duplicate_rows": 0,
+      "date_min": "2023-01-01",
+      "date_max": "2025-12-31"
+    },
+    "air_quality_zone_daily": {
+      "rows": 26316,
+      "cols": 28,
+      "missing_cells": 0,
+      "duplicate_rows": 0,
+      "date_min": "2024-01-01",
+      "date_max": "2025-12-31"
+    },
+    "zone_accessibility": {
+      "rows": 36,
+      "cols": 36,
+      "missing_cells": 0,
+      "duplicate_rows": 0
+    },
+    "city_urban_growth": {
+      "rows": 210,
+      "cols": 21,
+      "missing_cells": 30,
+      "duplicate_rows": 0
+    },
+    "traffic_demo": {
+      "rows": 118584,
+      "cols": 22,
+      "missing_cells": 0,
+      "duplicate_rows": 0,
+      "date_min": "2024-07-01",
+      "date_max": "2025-12-31"
+    },
+    "water_demo": {
+      "rows": 6576,
+      "cols": 18,
+      "missing_cells": 0,
+      "duplicate_rows": 0,
+      "date_min": "2023-01-01",
+      "date_max": "2025-12-31"
+    },
+    "energy_demo": {
+      "rows": 6576,
+      "cols": 18,
+      "missing_cells": 0,
+      "duplicate_rows": 0,
+      "date_min": "2023-01-01",
+      "date_max": "2025-12-31"
+    },
+    "accidents_demo": {
+      "rows": 4200,
+      "cols": 17,
+      "missing_cells": 0,
+      "duplicate_rows": 0
+    }
+  }
+}

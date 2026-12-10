@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block page_title %}Energy Intelligence – Electricity Load Forecasting{% endblock %}
+
+{% block content %}
+<div class="provenance-bar">
+  <div>
+    <span class="badge badge-demo">CALIBRATED BENCHMARK DEMO</span>
+    <span style="margin-left:8px;">Daily power load anchored to real ERA5 Cooling Degree Days (CDD), humidity &amp; city population baselines.</span>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header"><div class="card-title">Daily Electricity Load (MW) &amp; Cooling Degree Days</div></div>
+    <div id="energySeriesChart" class="chart-box"></div>
+  </div>
+  <div class="card">
+    <div class="card-header"><div class="card-title">Seasonal Peak vs Mean Load (MW)</div></div>
+    <div id="energySeasonChart" class="chart-box"></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div>
+      <div class="card-title">What-If Electricity Demand Predictor</div>
+      <div class="card-sub">Trained Random Forest / XGBoost load forecasting</div>
+    </div>
+  </div>
+  <div class="form-grid">
+    <div class="field"><label>Month</label><input type="number" id="eMonth" value="5" min="1" max="12" /></div>
+    <div class="field">
+      <label>Season</label>
+      <select id="eSeason"><option>Summer</option><option>Monsoon</option><option>Post-Monsoon</option><option>Winter</option></select>
+    </div>
+    <div class="field">
+      <label>Day Type</label>
+      <select id="eWeekend"><option value="0">Weekday (Commercial Peak)</option><option value="1">Weekend</option></select>
+    </div>
+    <div class="field"><label>Mean Temp (&deg;C)</label><input type="number" id="eTemp" value="32" /></div>
+    <div class="field"><label>Max Temp (&deg;C)</label><input type="number" id="eTmax" value="39" /></div>
+    <div class="field"><label>Humidity (%)</label><input type="number" id="eHum" value="50" /></div>
+    <div class="field"><label>Pop Growth (%)</label><input type="number" id="ePop" value="15" /></div>
+  </div>
+  <button class="btn btn-primary" onclick="runEnergyPredict()">Predict Electricity Load</button>
+  <div id="energyPredOut" class="prediction-result" style="display:none;"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const cityId = UI.getCity();
+
+async function loadEnergy() {
+  const data = await UI.apiGet(`/api/energy/analytics?city=${cityId}`);
+  const ds = data.daily_series;
+  Plotly.newPlot('energySeriesChart', [
+    { x: ds.map(r => r.date), y: ds.map(r => r.electricity_demand_mw), name: 'Electricity Load (MW)', line: { color: '#22d3ee', width: 2 } },
+    { x: ds.map(r => r.date), y: ds.map(r => r.temperature_max_c * 90), name: 'Max Temp (scaled x90)', line: { color: '#f59e0b', dash: 'dot' } }
+  ], UI.plotlyLayout('Daily Electricity Demand Trajectory', { yaxis: { title: 'MW' } }), UI.plotlyConfig);
+
+  const ss = data.seasonal_summary;
+  Plotly.newPlot('energySeasonChart', [
+    { x: ss.map(r => r.season), y: ss.map(r => r.mean_mw), name: 'Mean Load (MW)', type: 'bar', marker: { color: '#3b82f6' } },
+    { x: ss.map(r => r.season), y: ss.map(r => r.max_mw), name: 'Peak Load (MW)', type: 'bar', marker: { color: '#f43f5e' } }
+  ], UI.plotlyLayout('Seasonal Mean vs Peak Power Load', { barmode: 'group', yaxis: { title: 'MW' } }), UI.plotlyConfig);
+}
+
+async function runEnergyPredict() {
+  const res = await UI.apiPost('/api/energy/predict', {
+    city_id: cityId,
+    month: document.getElementById('eMonth').value,
+    season: document.getElementById('eSeason').value,
+    is_weekend: document.getElementById('eWeekend').value,
+    temp_mean_c: document.getElementById('eTemp').value,
+    temp_max_c: document.getElementById('eTmax').value,
+    humidity_pct: document.getElementById('eHum').value,
+    rainfall_mm: 0,
+    pop_growth_pct: document.getElementById('ePop').value,
+  });
+  const out = document.getElementById('energyPredOut');
+  out.style.display = 'block';
+  out.innerHTML = `
+    <div><strong>Predicted Power Load:</strong> <span class="mono" style="color:var(--accent-cyan);font-size:16px;">${res.predicted_electricity_mw} MW</span> &nbsp;|&nbsp; Daily Energy: <span class="mono">${res.predicted_electricity_mwh} MWh</span></div>
+    <div style="margin-top:6px;font-size:12px;color:var(--text-secondary);">Cooling Degree Days (base 23.5&deg;C): ${res.cooling_degree_days}</div>
+  `;
+}
+loadEnergy();
+</script>
+{% endblock %}

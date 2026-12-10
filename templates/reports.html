@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block page_title %}Data Sources, Data Dictionary &amp; Urban Storyteller Reports{% endblock %}
+
+{% block content %}
+<div class="provenance-bar">
+  <div>
+    <span class="badge badge-real">FULL DATA GOVERNANCE</span>
+    <span style="margin-left:8px;">Transparent source URLs, geographic resolutions, units, limitations, and one-click PDF city report generation.</span>
+  </div>
+  <a href="/api/report/pdf?city={{ selected_city_id }}" class="btn btn-primary">Download {{ selected_city.name }} PDF Report</a>
+</div>
+
+<div class="card" style="margin-bottom:16px;">
+  <div class="card-header">
+    <div>
+      <div class="card-title">Urban Data Storyteller – Automated Analytical Brief ({{ selected_city.name }})</div>
+      <div class="card-sub">Evidence-grounded narrative synthesized from City Brain, 7-day forecasts &amp; Isolation Forest anomalies</div>
+    </div>
+  </div>
+  <div id="storyBox"></div>
+</div>
+
+<div class="card">
+  <div class="card-header"><div class="card-title">Platform Data Dictionary &amp; Geographic Resolution Registry</div></div>
+  <div class="table-wrap" id="dictTable"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const cityId = UI.getCity();
+
+async function loadReports() {
+  const [story, dictData] = await Promise.all([
+    UI.apiGet(`/api/story?city=${cityId}`),
+    UI.apiGet('/api/data-dictionary')
+  ]);
+
+  document.getElementById('storyBox').innerHTML = story.sections.map(s => `
+    <div style="margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid rgba(148,163,184,0.1);">
+      <h4 style="color:var(--accent-cyan);margin-bottom:4px;">${s.heading}</h4>
+      <p style="color:var(--text-primary);font-size:13.5px;">${s.narrative}</p>
+    </div>
+  `).join('');
+
+  document.getElementById('dictTable').innerHTML = `
+    <table>
+      <thead><tr><th>Dataset</th><th>Provenance</th><th>Geographic Resolution</th><th>Temporal Coverage</th><th>Limitations</th></tr></thead>
+      <tbody>
+        ${dictData.data_dictionary.map(d => `<tr>
+          <td><strong>${d.name}</strong><br/><span style="font-size:11px;color:var(--accent-cyan)">${d.source_url}</span></td>
+          <td><span class="badge ${d.provenance.includes('DEMO') ? 'badge-demo' : 'badge-real'}">${d.provenance}</span></td>
+          <td>${d.geographic_resolution}</td>
+          <td>${d.temporal_resolution}</td>
+          <td style="font-size:12px;color:var(--text-secondary);">${d.limitations}</td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  `;
+}
+loadReports();
+</script>
+{% endblock %}
