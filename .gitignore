@@ -30,3 +30,7 @@ static/reports/*.pdf
 Thumbs.db
 .vscode/
 .idea/
+.vercel/
+
+.vercel
+.env*
