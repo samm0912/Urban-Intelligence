@@ -120,6 +120,7 @@ async function runSafetyPredict() {
     <div style="margin-top:6px;font-size:12px;color:var(--text-secondary);">Probabilities: ${Object.entries(res.class_probabilities).map(([k,v]) => `${k}: ${(v*100).toFixed(1)}%`).join(' | ')}</div>
   `;
 }
+window.runSafetyPredict = runSafetyPredict;
 loadSafety();
 </script>
 {% endblock %}

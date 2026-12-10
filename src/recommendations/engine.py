@@ -4,7 +4,8 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from config import CITIES, DEMO_DATA_DIR, PROCESSED_DATA_DIR
+from config import CITIES
+from src.data_store import get_demo_df, get_processed_df
 
 
 OBJECTIVE_PROFILES = {
@@ -42,9 +43,9 @@ def recommend_urban_areas(
     custom_weights: dict[str, float] | None = None,
 ) -> dict[str, Any]:
     """Rank zones within a city for a planning objective with transparent multi-criteria explanations."""
-    acc_df = pd.read_parquet(PROCESSED_DATA_DIR / "zone_accessibility.parquet")
-    aq_df = pd.read_parquet(PROCESSED_DATA_DIR / "air_quality_zone_daily.parquet")
-    tr_df = pd.read_parquet(DEMO_DATA_DIR / "traffic_zone_hourly_demo.parquet")
+    acc_df = get_processed_df("zone_accessibility.parquet")
+    aq_df = get_processed_df("air_quality_zone_daily.parquet")
+    tr_df = get_demo_df("traffic_zone_hourly_demo.parquet")
 
     c_acc = acc_df[acc_df["city_id"] == city_id].copy()
     c_aq = aq_df[aq_df["city_id"] == city_id].groupby("zone_id", as_index=False).agg(
@@ -131,10 +132,10 @@ def recommend_urban_areas(
 
 def get_city_anomalies(city_id: str) -> dict[str, Any]:
     """Load Isolation Forest detected anomalies across Air Quality, Traffic, Water & Electricity."""
-    aq_anom = pd.read_parquet(PROCESSED_DATA_DIR / "air_quality_anomalies.parquet")
-    tr_anom = pd.read_parquet(DEMO_DATA_DIR / "traffic_anomalies_demo.parquet")
-    wt_anom = pd.read_parquet(DEMO_DATA_DIR / "water_anomalies_demo.parquet")
-    en_anom = pd.read_parquet(DEMO_DATA_DIR / "energy_anomalies_demo.parquet")
+    aq_anom = get_processed_df("air_quality_anomalies.parquet")
+    tr_anom = get_demo_df("traffic_anomalies_demo.parquet")
+    wt_anom = get_demo_df("water_anomalies_demo.parquet")
+    en_anom = get_demo_df("energy_anomalies_demo.parquet")
 
     def _fmt(df, cols):
         sub = df[df["city_id"] == city_id].head(25)
@@ -151,12 +152,12 @@ def get_city_anomalies(city_id: str) -> dict[str, Any]:
 
 def generate_risk_radar_and_recommendations(city_id: str) -> dict[str, Any]:
     """Generate Urban Risk Radar alerts and Smart City Recommendations grounded in model outputs."""
-    aq_df = pd.read_parquet(PROCESSED_DATA_DIR / "air_quality_zone_daily.parquet")
-    acc_df = pd.read_parquet(PROCESSED_DATA_DIR / "zone_accessibility.parquet")
-    tr_df = pd.read_parquet(DEMO_DATA_DIR / "traffic_zone_hourly_demo.parquet")
-    wt_df = pd.read_parquet(DEMO_DATA_DIR / "water_demand_daily_demo.parquet")
-    en_df = pd.read_parquet(DEMO_DATA_DIR / "electricity_demand_daily_demo.parquet")
-    ac_df = pd.read_parquet(DEMO_DATA_DIR / "road_accidents_demo.parquet")
+    aq_df = get_processed_df("air_quality_zone_daily.parquet")
+    acc_df = get_processed_df("zone_accessibility.parquet")
+    tr_df = get_demo_df("traffic_zone_hourly_demo.parquet")
+    wt_df = get_demo_df("water_demand_daily_demo.parquet")
+    en_df = get_demo_df("electricity_demand_daily_demo.parquet")
+    ac_df = get_demo_df("road_accidents_demo.parquet")
     anomalies = get_city_anomalies(city_id)
 
     alerts = []

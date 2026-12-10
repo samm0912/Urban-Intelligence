@@ -125,6 +125,8 @@ async function loadRealtimeEnv() {
   } catch (e) {}
 }
 
+window.loadEnv = loadEnv;
+window.runAqPredict = runAqPredict;
 loadEnv();
 loadRealtimeEnv();
 </script>

@@ -1,9 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{% block title %}Urban Intelligence – AI-Powered City Brain{% endblock %}</title>
+  <script>
+    (function () {
+      var saved = localStorage.getItem('ui_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', saved);
+    })();
+  </script>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
@@ -12,6 +18,7 @@
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 </head>
 <body>
+  <div id="navProgress" class="nav-progress"></div>
   <div class="app-shell">
     <aside class="sidebar" id="appSidebar">
       <div class="brand">
@@ -27,6 +34,7 @@
           <div class="nav-group-label">{{ grp }}</div>
           {% for item in nav_items if item.group == grp %}
             <a href="{{ item.url }}?city={{ selected_city_id }}"
+               data-nav-url="{{ item.url }}"
                class="nav-link {% if active_page == item.id %}active{% endif %}">
               <i data-lucide="{{ item.icon }}"></i>
               <span>{{ item.label }}</span>
@@ -39,36 +47,42 @@
     <div class="main-content">
       <header class="topbar">
         <div class="topbar-left" style="display:flex;align-items:center;gap:12px;">
-          <button class="btn btn-secondary mobile-menu-btn" onclick="document.getElementById('appSidebar').classList.toggle('open')">
+          <button class="btn btn-secondary mobile-menu-btn" onclick="document.getElementById('appSidebar').classList.toggle('open')" aria-label="Toggle Menu">
             <i data-lucide="menu"></i>
           </button>
           <div>
-            <h1>{% block page_title %}Urban Intelligence Command Center{% endblock %}</h1>
-            <div class="topbar-meta">
+            <h1 id="topbarTitle">{% block page_title %}Urban Intelligence Command Center{% endblock %}</h1>
+            <div class="topbar-meta" id="topbarMeta">
               {{ selected_city.name }}, {{ selected_city.state }} &middot; {{ selected_city.climate_zone }} &middot; Area {{ selected_city.area_sq_km }} km&sup2;
             </div>
           </div>
         </div>
         <div class="topbar-controls">
+          <button type="button" id="themeToggleBtn" class="btn btn-secondary" onclick="UI.toggleTheme()" title="Switch Dark / Light Theme">
+            <i data-lucide="sun" id="themeIcon"></i>
+            <span id="themeLabel">Light</span>
+          </button>
           <label for="globalCitySelect" style="font-size:12px;color:var(--text-secondary);">Active City:</label>
           <select id="globalCitySelect" onchange="UI.switchCity(this.value)">
             {% for cid, c in cities.items() %}
               <option value="{{ cid }}" {% if cid == selected_city_id %}selected{% endif %}>{{ c.name }} ({{ c.state }})</option>
             {% endfor %}
           </select>
-          <a href="/api/report/pdf?city={{ selected_city_id }}" class="btn btn-secondary">
+          <a id="exportPdfBtn" href="/api/report/pdf?city={{ selected_city_id }}" class="btn btn-secondary">
             <i data-lucide="download"></i> Export PDF
           </a>
         </div>
       </header>
 
-      <main class="page-body">
+      <main class="page-body" id="mainPageBody">
         {% block content %}{% endblock %}
       </main>
     </div>
   </div>
 
   <script src="{{ url_for('static', filename='js/common.js') }}"></script>
-  {% block scripts %}{% endblock %}
+  <div id="pageScriptsHost">
+    {% block scripts %}{% endblock %}
+  </div>
 </body>
 </html>

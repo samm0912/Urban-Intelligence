@@ -4,12 +4,14 @@ from flask import Blueprint, jsonify, request
 import numpy as np
 import pandas as pd
 
-from config import CITIES, DEFAULT_CITY_ID, DEMO_DATA_DIR, PROCESSED_DATA_DIR
+from config import CITIES, DEFAULT_CITY_ID, PROCESSED_DATA_DIR
+from src.data_store import get_demo_df, get_processed_df
 from src.prediction.predictor import (
     predict_accident_risk,
     predict_air_quality,
     predict_electricity_demand,
     predict_traffic,
+    predict_urban_growth,
     predict_water_demand,
 )
 
@@ -38,7 +40,7 @@ def _filter_dates(df: pd.DataFrame) -> pd.DataFrame:
 def traffic_analytics():
     city_id = _city_arg()
     zone_id = request.args.get("zone", "all")
-    df = pd.read_parquet(DEMO_DATA_DIR / "traffic_zone_hourly_demo.parquet")
+    df = get_demo_df("traffic_zone_hourly_demo.parquet")
     c_df = _filter_dates(df[df["city_id"] == city_id])
     if zone_id != "all":
         c_df = c_df[c_df["zone_id"] == zone_id]
@@ -88,7 +90,7 @@ def traffic_predict():
 def environment_analytics():
     city_id = _city_arg()
     zone_id = request.args.get("zone", "all")
-    df = pd.read_parquet(PROCESSED_DATA_DIR / "air_quality_zone_daily.parquet")
+    df = get_processed_df("air_quality_zone_daily.parquet")
     c_df = _filter_dates(df[df["city_id"] == city_id])
     if zone_id != "all":
         c_df = c_df[c_df["zone_id"] == zone_id]
@@ -150,7 +152,7 @@ def environment_predict():
 @api_domains_bp.route("/safety/analytics")
 def safety_analytics():
     city_id = _city_arg()
-    df = pd.read_parquet(DEMO_DATA_DIR / "road_accidents_demo.parquet")
+    df = get_demo_df("road_accidents_demo.parquet")
     c_df = df[df["city_id"] == city_id]
 
     by_road = c_df.groupby("road_type", as_index=False).agg(
@@ -202,7 +204,7 @@ def safety_predict():
 @api_domains_bp.route("/water/analytics")
 def water_analytics():
     city_id = _city_arg()
-    df = pd.read_parquet(DEMO_DATA_DIR / "water_demand_daily_demo.parquet")
+    df = get_demo_df("water_demand_daily_demo.parquet")
     c_df = _filter_dates(df[df["city_id"] == city_id]).tail(240)
     c_df["date_str"] = c_df["date"].dt.strftime("%Y-%m-%d")
 
@@ -239,7 +241,7 @@ def water_predict():
 @api_domains_bp.route("/energy/analytics")
 def energy_analytics():
     city_id = _city_arg()
-    df = pd.read_parquet(DEMO_DATA_DIR / "electricity_demand_daily_demo.parquet")
+    df = get_demo_df("electricity_demand_daily_demo.parquet")
     c_df = _filter_dates(df[df["city_id"] == city_id]).tail(240)
     c_df["date_str"] = c_df["date"].dt.strftime("%Y-%m-%d")
 
@@ -276,7 +278,7 @@ def energy_predict():
 @api_domains_bp.route("/growth/analytics")
 def growth_analytics():
     city_id = _city_arg()
-    df = pd.read_parquet(PROCESSED_DATA_DIR / "city_urban_growth.parquet")
+    df = get_processed_df("city_urban_growth.parquet")
     c_df = df[df["city_id"] == city_id].sort_values("year").copy()
     # Fill trailing macro NaNs and convert any remaining NaNs to None for strict browser JSON
     for col in ["india_urban_pct", "india_gdp_per_capita_usd", "india_elec_kwh_per_capita", "india_mean_pm25"]:
@@ -285,8 +287,6 @@ def growth_analytics():
     c_df = c_df.round(2).replace({np.nan: None})
     all_2025 = df[df["year"] == 2025][["city_id", "city_name", "population", "built_up_area_km2", "population_density_per_km2"]].round(2).replace({np.nan: None})
 
-    # Add ML-projected 2030 & 2035 city-level estimates from trained population/built-up models
-    from src.prediction.predictor import predict_urban_growth
     projections = [predict_urban_growth(city_id, yr) for yr in [2026, 2030, 2035]]
 
     return jsonify({
@@ -302,8 +302,8 @@ def growth_analytics():
 @api_domains_bp.route("/accessibility/analytics")
 def accessibility_analytics():
     city_id = _city_arg()
-    acc_df = pd.read_parquet(PROCESSED_DATA_DIR / "zone_accessibility.parquet")
-    pois_df = pd.read_parquet(PROCESSED_DATA_DIR / "osm_pois.parquet") if (PROCESSED_DATA_DIR / "osm_pois.parquet").exists() else pd.DataFrame()
+    acc_df = get_processed_df("zone_accessibility.parquet")
+    pois_df = get_processed_df("osm_pois.parquet") if (PROCESSED_DATA_DIR / "osm_pois.parquet").exists() else pd.DataFrame()
 
     c_acc = acc_df[acc_df["city_id"] == city_id]
     c_pois = pois_df[pois_df["city_id"] == city_id] if not pois_df.empty else pd.DataFrame()

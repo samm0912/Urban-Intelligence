@@ -51,7 +51,7 @@ let map, twinData;
 const layerGroups = {};
 
 async function initTwin() {
-  twinData = await UI.apiGet(`/api/digital-twin?city=${cityId}`);
+  twinData = await UI.apiGet(`/api/digital-twin?city=${cityId}&include_wards=0`);
   const c = twinData.city;
   map = L.map('twinMap').setView([c.lat, c.lon], 12);
   UI.addBaseLayers(map);
@@ -69,9 +69,20 @@ async function initTwin() {
     <p><strong>Zones Loaded:</strong> ${twinData.zones.length}</p>
     <p><strong>Mapped Facilities (POIs):</strong> ${twinData.pois.length}</p>
     <p><strong>High-Risk Segments:</strong> ${twinData.high_risk_segments.length}</p>
-    <p><strong>Ward GeoJSON:</strong> ${twinData.has_ward_geojson ? 'Loaded (Real Municipal Wards)' : 'Using Zone Grid'}</p>
+    <p><strong>Ward GeoJSON:</strong> ${twinData.has_ward_geojson ? 'Loading Municipal Wards...' : 'Using Zone Grid'}</p>
   `;
   renderLayers();
+
+  if (twinData.has_ward_geojson) {
+    UI.apiGet(`/api/digital-twin/wards?city=${cityId}`, 86400000).then((wRes) => {
+      if (wRes && wRes.ward_geojson) {
+        twinData.ward_geojson = wRes.ward_geojson;
+        const p = document.querySelector('#twinStats p:last-child');
+        if (p) p.innerHTML = '<strong>Ward GeoJSON:</strong> Loaded (Real Municipal Wards)';
+        renderLayers();
+      }
+    }).catch(() => {});
+  }
 }
 
 function renderLayers() {
@@ -125,6 +136,7 @@ function renderLayers() {
   }
 }
 
+window.renderLayers = renderLayers;
 initTwin();
 </script>
 {% endblock %}

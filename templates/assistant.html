@@ -59,5 +59,7 @@ async function sendChat() {
   win.innerHTML += `<div class="chat-msg bot">${formatted}${link}</div>`;
   win.scrollTop = win.scrollHeight;
 }
+window.askPreset = askPreset;
+window.sendChat = sendChat;
 </script>
 {% endblock %}

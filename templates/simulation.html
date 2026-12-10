@@ -91,6 +91,9 @@ async function runSim() {
   document.getElementById('simMethod').textContent = res.modeling_methodology;
 }
 
+window.simState = simState;
+window.applyPreset = applyPreset;
+window.runSim = runSim;
 renderSliders();
 runSim();
 </script>

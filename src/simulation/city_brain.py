@@ -4,7 +4,8 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from config import CITIES, DEMO_DATA_DIR, PROCESSED_DATA_DIR
+from config import CITIES
+from src.data_store import get_demo_df, get_processed_df
 from src.prediction.predictor import (
     get_city_baseline_context,
     predict_electricity_demand,
@@ -32,12 +33,12 @@ def compute_city_brain_scores(city_id: str, weights: dict[str, float] | None = N
     w_sum = sum(max(0.0, float(v)) for v in w.values()) or 1.0
     w = {k: round(max(0.0, float(v)) / w_sum, 4) for k, v in w.items()}
 
-    aq_df = pd.read_parquet(PROCESSED_DATA_DIR / "air_quality_zone_daily.parquet")
-    acc_df = pd.read_parquet(PROCESSED_DATA_DIR / "zone_accessibility.parquet")
-    tr_df = pd.read_parquet(DEMO_DATA_DIR / "traffic_zone_hourly_demo.parquet")
-    wt_df = pd.read_parquet(DEMO_DATA_DIR / "water_demand_daily_demo.parquet")
-    en_df = pd.read_parquet(DEMO_DATA_DIR / "electricity_demand_daily_demo.parquet")
-    ac_df = pd.read_parquet(DEMO_DATA_DIR / "road_accidents_demo.parquet")
+    aq_df = get_processed_df("air_quality_zone_daily.parquet")
+    acc_df = get_processed_df("zone_accessibility.parquet")
+    tr_df = get_demo_df("traffic_zone_hourly_demo.parquet")
+    wt_df = get_demo_df("water_demand_daily_demo.parquet")
+    en_df = get_demo_df("electricity_demand_daily_demo.parquet")
+    ac_df = get_demo_df("road_accidents_demo.parquet")
 
     c_aq = aq_df[aq_df["city_id"] == city_id].tail(180)
     c_acc = acc_df[acc_df["city_id"] == city_id]
@@ -234,12 +235,12 @@ def compare_cities(city_ids: list[str]) -> dict[str, Any]:
     if len(valid_ids) < 2:
         valid_ids = ["bengaluru", "delhi"]
 
-    aq_df = pd.read_parquet(PROCESSED_DATA_DIR / "air_quality_zone_daily.parquet")
-    acc_df = pd.read_parquet(PROCESSED_DATA_DIR / "zone_accessibility.parquet")
-    gr_df = pd.read_parquet(PROCESSED_DATA_DIR / "city_urban_growth.parquet")
-    tr_df = pd.read_parquet(DEMO_DATA_DIR / "traffic_zone_hourly_demo.parquet")
-    wt_df = pd.read_parquet(DEMO_DATA_DIR / "water_demand_daily_demo.parquet")
-    en_df = pd.read_parquet(DEMO_DATA_DIR / "electricity_demand_daily_demo.parquet")
+    aq_df = get_processed_df("air_quality_zone_daily.parquet")
+    acc_df = get_processed_df("zone_accessibility.parquet")
+    gr_df = get_processed_df("city_urban_growth.parquet")
+    tr_df = get_demo_df("traffic_zone_hourly_demo.parquet")
+    wt_df = get_demo_df("water_demand_daily_demo.parquet")
+    en_df = get_demo_df("electricity_demand_daily_demo.parquet")
 
     comparison = []
     for cid in valid_ids:

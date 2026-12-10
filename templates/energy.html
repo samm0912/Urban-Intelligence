@@ -85,6 +85,7 @@ async function runEnergyPredict() {
     <div style="margin-top:6px;font-size:12px;color:var(--text-secondary);">Cooling Degree Days (base 23.5&deg;C): ${res.cooling_degree_days}</div>
   `;
 }
+window.runEnergyPredict = runEnergyPredict;
 loadEnergy();
 </script>
 {% endblock %}

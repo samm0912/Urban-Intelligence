@@ -115,8 +115,28 @@ def test_api_endpoints_and_pdf_export(client):
     assert len(growth_resp.get_json()["ml_projections"]) == 3
     assert client.get("/api/accessibility/analytics?city=bengaluru").status_code == 200
     assert client.get("/api/digital-twin?city=bengaluru").status_code == 200
+    assert client.get("/api/digital-twin?city=bengaluru&include_wards=0").status_code == 200
+    assert client.get("/api/digital-twin/wards?city=bengaluru").status_code == 200
     assert client.get("/api/models/registry").status_code == 200
     assert client.get("/api/data-dictionary").status_code == 200
+
+    for ep in [
+        "/api/city-brain?city=bengaluru",
+        "/api/traffic/analytics?city=bengaluru",
+        "/api/environment/analytics?city=bengaluru",
+        "/api/safety/analytics?city=bengaluru",
+        "/api/water/analytics?city=bengaluru",
+        "/api/energy/analytics?city=bengaluru",
+        "/api/growth/analytics?city=bengaluru",
+        "/api/accessibility/analytics?city=bengaluru",
+    ]:
+        r = client.get(ep)
+        assert r.status_code == 200
+        assert "NaN" not in r.get_data(as_text=True)
+
+    home_html = client.get("/?city=bengaluru").get_data(as_text=True)
+    assert "themeToggleBtn" in home_html
+    assert "navProgress" in home_html
 
     pdf_resp = client.get("/api/report/pdf?city=bengaluru")
     assert pdf_resp.status_code == 200

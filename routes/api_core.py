@@ -4,9 +4,10 @@ import json
 from flask import Blueprint, jsonify, request, send_file
 import pandas as pd
 
-from config import CITIES, DEFAULT_CITY_ID, DEMO_DATA_DIR, EXTERNAL_DATA_DIR, PROCESSED_DATA_DIR
+from config import CITIES, DEFAULT_CITY_ID, PROCESSED_DATA_DIR
 from src.data_ingestion.data_dictionary import get_data_dictionary
 from src.data_ingestion.weather_air_quality import fetch_realtime_city_telemetry
+from src.data_store import get_demo_df, get_processed_df, get_ward_geojson
 from src.prediction.predictor import forecast_7_days
 from src.reports.storyteller import export_city_pdf_report, generate_city_story
 from src.simulation.city_brain import compute_city_brain_scores
@@ -58,12 +59,13 @@ def forecast_7d():
 def digital_twin_layers():
     city_id = _get_city_id()
     city = CITIES[city_id]
+    include_wards = request.args.get("include_wards", "1") != "0"
 
-    aq_df = pd.read_parquet(PROCESSED_DATA_DIR / "air_quality_zone_daily.parquet")
-    acc_df = pd.read_parquet(PROCESSED_DATA_DIR / "zone_accessibility.parquet")
-    tr_df = pd.read_parquet(DEMO_DATA_DIR / "traffic_zone_hourly_demo.parquet")
-    pois_df = pd.read_parquet(PROCESSED_DATA_DIR / "osm_pois.parquet") if (PROCESSED_DATA_DIR / "osm_pois.parquet").exists() else pd.DataFrame()
-    ac_df = pd.read_parquet(DEMO_DATA_DIR / "road_accidents_demo.parquet")
+    aq_df = get_processed_df("air_quality_zone_daily.parquet")
+    acc_df = get_processed_df("zone_accessibility.parquet")
+    tr_df = get_demo_df("traffic_zone_hourly_demo.parquet")
+    pois_df = get_processed_df("osm_pois.parquet") if (PROCESSED_DATA_DIR / "osm_pois.parquet").exists() else pd.DataFrame()
+    ac_df = get_demo_df("road_accidents_demo.parquet")
 
     # Zone aggregate layers
     c_aq = aq_df[aq_df["city_id"] == city_id].groupby("zone_id", as_index=False).agg(
@@ -77,33 +79,33 @@ def digital_twin_layers():
     )
     c_acc = acc_df[acc_df["city_id"] == city_id]
     zones_merged = c_acc.merge(c_aq, on="zone_id", how="left").merge(c_tr, on="zone_id", how="left")
+    zones_merged = zones_merged.round(3).where(pd.notna(zones_merged), None)
 
-    # Include all verified city POIs and top 250 high-risk segments for crisp map coverage
     c_pois = pois_df[pois_df["city_id"] == city_id] if not pois_df.empty else pd.DataFrame()
     if len(c_pois) > 400:
         c_pois = c_pois.sample(400, random_state=42)
 
     c_ac = ac_df[(ac_df["city_id"] == city_id) & (ac_df["accident_risk_class"] == "High")].head(250)
 
-    # Optional municipal ward GeoJSON if downloaded
-    ward_geojson = None
-    ward_path = EXTERNAL_DATA_DIR / f"{city_id}_wards.geojson"
-    if ward_path.exists():
-        try:
-            with open(ward_path, "r", encoding="utf-8") as f:
-                ward_geojson = json.load(f)
-        except Exception:
-            ward_geojson = None
+    ward_geojson = get_ward_geojson(city_id) if include_wards else None
+    has_wards = get_ward_geojson(city_id) is not None
 
     return jsonify({
         "city": city,
-        "zones": zones_merged.round(3).to_dict(orient="records"),
+        "zones": zones_merged.to_dict(orient="records"),
         "pois": c_pois[["category", "name", "sub_type", "lat", "lon"]].to_dict(orient="records") if not c_pois.empty else [],
         "high_risk_segments": c_ac[["road_name", "road_type", "lighting_condition", "weather_condition", "accident_risk_score", "historical_accident_count", "lat", "lon"]].to_dict(orient="records"),
-        "has_ward_geojson": ward_geojson is not None,
+        "has_ward_geojson": has_wards,
         "ward_geojson": ward_geojson,
-        "twin_disclaimer": "Interactive 2D/2.5D geospatial digital representation combining real OSM POIs, gridded CAMS AQI (~11 km), and calibrated corridor telemetry.",
+        "twin_disclaimer": "Interactive 2D/2.5D geospatial representation combining mapped facilities, gridded CAMS AQI (~11 km), and calibrated corridor telemetry.",
     })
+
+
+@api_core_bp.route("/digital-twin/wards")
+def digital_twin_wards():
+    city_id = _get_city_id()
+    wg = get_ward_geojson(city_id)
+    return jsonify({"city_id": city_id, "has_ward_geojson": wg is not None, "ward_geojson": wg})
 
 
 @api_core_bp.route("/data-dictionary")

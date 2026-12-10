@@ -119,6 +119,8 @@ function renderSelectedCm() {
   }], UI.plotlyLayout(`${item.label} Confusion Matrix`, { xaxis: { title: 'Predicted Class' }, yaxis: { title: 'True Class', autorange: 'reversed' } }), UI.plotlyConfig);
 }
 
+window.renderSelectedTargetCharts = renderSelectedTargetCharts;
+window.renderSelectedCm = renderSelectedCm;
 loadModels();
 </script>
 {% endblock %}

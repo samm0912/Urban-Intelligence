@@ -1,7 +1,7 @@
 """Urban Intelligence - AI-Powered City Brain Flask Application Entry Point."""
 
 from pathlib import Path
-from flask import Flask, jsonify
+from flask import Flask, jsonify, request
 from config import Config
 from routes.pages import pages_bp
 from routes.api_core import api_core_bp
@@ -23,6 +23,16 @@ def create_app() -> Flask:
     app.register_blueprint(api_core_bp)
     app.register_blueprint(api_domains_bp)
     app.register_blueprint(api_intel_bp)
+
+    @app.after_request
+    def add_cache_headers(response):
+        if request.method == "GET" and response.status_code == 200:
+            p = request.path
+            if p.startswith("/api/digital-twin/wards") or p.startswith("/static/"):
+                response.headers.setdefault("Cache-Control", "public, max-age=86400")
+            elif p.startswith("/api/") and not p.startswith("/api/report/pdf"):
+                response.headers.setdefault("Cache-Control", "public, max-age=300, stale-while-revalidate=600")
+        return response
 
     @app.errorhandler(404)
     def not_found(err):

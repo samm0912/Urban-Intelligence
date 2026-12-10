@@ -2,25 +2,30 @@
 
 from functools import lru_cache
 from datetime import datetime, timedelta
+import time
 import joblib
 import numpy as np
 import pandas as pd
 
 from config import CITIES, DEMO_DATA_DIR, MODELS_DIR, PROCESSED_DATA_DIR
 from src.data_ingestion.weather_air_quality import fetch_live_forecast
+from src.data_store import load_parquet_cached
 from src.utils import compute_cpcb_indian_aqi
 
 
-@lru_cache(maxsize=16)
+@lru_cache(maxsize=24)
 def _load_artifact(rel_path: str):
     return joblib.load(MODELS_DIR / rel_path)
 
 
-@lru_cache(maxsize=8)
 def _load_df(path_str: str) -> pd.DataFrame:
-    return pd.read_parquet(path_str)
+    return load_parquet_cached(path_str)
 
 
+_FORECAST_CACHE: dict[str, tuple[float, dict]] = {}
+
+
+@lru_cache(maxsize=128)
 def get_city_baseline_context(city_id: str, zone_id: str | None = None) -> dict:
     """Return latest observed real & benchmark values for a city/zone as inference context."""
     aq_df = _load_df(str(PROCESSED_DATA_DIR / "air_quality_zone_daily.parquet"))
@@ -373,6 +378,9 @@ def predict_urban_growth(city_id: str, target_year: int = 2030) -> dict:
 
 def forecast_7_days(city_id: str) -> dict:
     """Combine live Open-Meteo 7-day weather forecast with trained ML models for 7-day multi-domain outlook."""
+    cached = _FORECAST_CACHE.get(city_id)
+    if cached and (time.time() - cached[0]) < 900:
+        return cached[1]
     try:
         live = fetch_live_forecast(city_id, days=7)
         daily_wx = live.get("weather", {})
@@ -439,4 +447,6 @@ def forecast_7_days(city_id: str) -> dict:
             "electricity_mw": en_p["predicted_electricity_mw"],
         })
 
-    return {"city_id": city_id, "zone_id": zone_id, "forecast": forecast_rows}
+    res = {"city_id": city_id, "zone_id": zone_id, "forecast": forecast_rows}
+    _FORECAST_CACHE[city_id] = (time.time(), res)
+    return res

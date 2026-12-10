@@ -4,7 +4,8 @@ import re
 from typing import Any
 import pandas as pd
 
-from config import CITIES, DEMO_DATA_DIR, PROCESSED_DATA_DIR
+from config import CITIES
+from src.data_store import get_demo_df, get_processed_df
 from src.prediction.predictor import predict_water_demand, predict_electricity_demand
 from src.recommendations.engine import generate_risk_radar_and_recommendations, get_city_anomalies
 from src.simulation.city_brain import compare_cities, compute_city_brain_scores, simulate_future_city
@@ -27,12 +28,12 @@ def answer_urban_query(query: str, city_id: str = "bengaluru") -> dict[str, Any]
     target_city = mentioned[0]
     city_name = CITIES[target_city]["name"]
 
-    aq_df = pd.read_parquet(PROCESSED_DATA_DIR / "air_quality_zone_daily.parquet")
-    acc_df = pd.read_parquet(PROCESSED_DATA_DIR / "zone_accessibility.parquet")
-    tr_df = pd.read_parquet(DEMO_DATA_DIR / "traffic_zone_hourly_demo.parquet")
-    wt_df = pd.read_parquet(DEMO_DATA_DIR / "water_demand_daily_demo.parquet")
-    en_df = pd.read_parquet(DEMO_DATA_DIR / "electricity_demand_daily_demo.parquet")
-    gr_df = pd.read_parquet(PROCESSED_DATA_DIR / "city_urban_growth.parquet")
+    aq_df = get_processed_df("air_quality_zone_daily.parquet")
+    acc_df = get_processed_df("zone_accessibility.parquet")
+    tr_df = get_demo_df("traffic_zone_hourly_demo.parquet")
+    wt_df = get_demo_df("water_demand_daily_demo.parquet")
+    en_df = get_demo_df("electricity_demand_daily_demo.parquet")
+    gr_df = get_processed_df("city_urban_growth.parquet")
 
     # 1. City Comparison
     if len(mentioned) >= 2 or "compare" in q_low or "versus" in q_low or " vs " in q_low:

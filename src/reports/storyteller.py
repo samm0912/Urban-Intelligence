@@ -7,7 +7,8 @@ import pandas as pd
 from fpdf import FPDF
 from fpdf.enums import XPos, YPos
 
-from config import ARTIFACTS_DIR, CITIES, DEMO_DATA_DIR, PROCESSED_DATA_DIR, REPORTS_DIR
+from config import CITIES, REPORTS_DIR
+from src.data_store import get_demo_df, get_processed_df
 from src.prediction.predictor import forecast_7_days
 from src.recommendations.engine import generate_risk_radar_and_recommendations
 from src.simulation.city_brain import compute_city_brain_scores
@@ -20,10 +21,10 @@ def generate_city_story(city_id: str) -> dict:
     radar = generate_risk_radar_and_recommendations(city_id)
     fc = forecast_7_days(city_id)
 
-    aq_df = pd.read_parquet(PROCESSED_DATA_DIR / "air_quality_zone_daily.parquet")
-    tr_df = pd.read_parquet(DEMO_DATA_DIR / "traffic_zone_hourly_demo.parquet")
-    acc_df = pd.read_parquet(PROCESSED_DATA_DIR / "zone_accessibility.parquet")
-    gr_df = pd.read_parquet(PROCESSED_DATA_DIR / "city_urban_growth.parquet")
+    aq_df = get_processed_df("air_quality_zone_daily.parquet")
+    tr_df = get_demo_df("traffic_zone_hourly_demo.parquet")
+    acc_df = get_processed_df("zone_accessibility.parquet")
+    gr_df = get_processed_df("city_urban_growth.parquet")
 
     c_aq = aq_df[aq_df["city_id"] == city_id]
     c_tr = tr_df[(tr_df["city_id"] == city_id) & (tr_df["hour"].isin([9, 18]))]

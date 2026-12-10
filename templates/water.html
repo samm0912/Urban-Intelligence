@@ -81,6 +81,7 @@ async function runWaterPredict() {
     <div style="margin-top:6px;"><strong>Supply–Demand Gap:</strong> <span class="mono">${res.supply_demand_gap_mld > 0 ? '+' : ''}${res.supply_demand_gap_mld} MLD</span> | Stress Ratio: <span class="badge ${res.stress_ratio>1.0?'badge-critical':'badge-real'}">${res.stress_ratio}</span></div>
   `;
 }
+window.runWaterPredict = runWaterPredict;
 loadWater();
 </script>
 {% endblock %}
